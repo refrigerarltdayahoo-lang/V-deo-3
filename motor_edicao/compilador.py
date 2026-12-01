@@ -579,6 +579,32 @@ def renderizar(projeto: Projeto, arquivo: str | None = None, previa: bool = Fals
         raiz, ext = os.path.splitext(arquivo)
         arquivo = f"{raiz}_previa{ext}"
     os.makedirs(os.path.dirname(arquivo) or ".", exist_ok=True)
+    if projeto.graficos:
+        # camada animada no Remotion: o motor faz a base (sem texto) e o Remotion desenha por cima
+        import copy
+        from . import remotion
+        base_proj = copy.copy(projeto)
+        base_proj.graficos, base_proj.legendas, base_proj.textos = None, None, []
+        base_proj.saida = copy.copy(projeto.saida)
+        base_proj.saida.crf = min(projeto.saida.crf, 14)
+        pasta = tempfile.mkdtemp(prefix="motor_base_")
+        try:
+            base = renderizar(base_proj, os.path.join(pasta, "base.mp4"), previa=previa,
+                              mostrar_comando=mostrar_comando, silencioso=silencioso)
+            from .midia import sondar
+            info = sondar(base)
+            inicio = time.time()
+            inteiro = os.path.join(pasta, "inteiro.mp4") if (de is not None or ate is not None) else arquivo
+            remotion.renderizar(projeto, base, inteiro, info.largura, info.altura, projeto.saida.fps,
+                                silencioso=silencioso, rascunho=previa)
+            if inteiro != arquivo:
+                subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", inteiro, *Compilador._recorte(de, ate),
+                                "-c:v", "libx264", "-crf", "18", "-c:a", "copy", arquivo], check=True)
+            if not silencioso:
+                print(f"  camada gráfica pronta em {time.time() - inicio:.1f}s -> {arquivo}", file=sys.stderr)
+            return arquivo
+        finally:
+            shutil.rmtree(pasta, ignore_errors=True)
     comp = Compilador(projeto, previa=previa)
     inicio = time.time()
     try:

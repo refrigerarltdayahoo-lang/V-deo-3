@@ -194,7 +194,7 @@ def analisar(arquivo: str) -> dict:
 
 def resumo_em_texto(r: dict) -> str:
     c, z, t = r["cortes"], r["zoom"], r["texto_na_tela"]
-    linhas = [f"Referência: {os.path.basename(r['arquivo'])} — {fmt_tempo(r['duracao'])}, {r['resolucao']}",
+    linhas = [f"Referência: {os.path.basename(os.path.normpath(r['arquivo']))} — {fmt_tempo(r['duracao'])}, {r['resolucao']}",
               f"Cortes: {c['quantidade']} ({c['por_minuto']}/min), plano médio {c['plano_medio_s']}s "
               f"(mediana {c['plano_mediano_s']}s)",
               f"Zoom: salto em {z['cortes_com_salto_de_zoom']} cortes ({z['fracao_dos_cortes']:.0%}), nível típico "
@@ -211,3 +211,76 @@ def resumo_em_texto(r: dict) -> str:
                   + (f", destaque {t['cor_destaque']} ({t['cor_destaque_rgb']})" if t["cor_destaque"] else ""))
     linhas.append("Sugestão para o estilo: " + json.dumps(r["sugestao_de_estilo"], ensure_ascii=False))
     return "\n".join(linhas)
+
+
+EXTENSOES = (".mp4", ".mov", ".m4v", ".webm", ".mkv")
+
+
+def analisar_pasta(pasta: str) -> dict:
+    """Junta a análise de várias referências (a pasta de 15-20 edições que combinam entre si)."""
+    import statistics
+    from .transcricao import PASTA_BASE, _assinatura
+    arquivos = sorted(os.path.join(pasta, f) for f in os.listdir(pasta) if f.lower().endswith(EXTENSOES))
+    if not arquivos:
+        raise ValueError(f"nenhum vídeo em {pasta}")
+    cache_dir = os.path.join(PASTA_BASE, "referencias")
+    os.makedirs(cache_dir, exist_ok=True)
+    analises = []
+    for a in arquivos:
+        cache = os.path.join(cache_dir, _assinatura(a, "referencia") + ".json")
+        if os.path.isfile(cache):
+            with open(cache) as f:
+                analises.append(json.load(f))
+            continue
+        print(f"  analisando {os.path.basename(a)}...", flush=True)
+        r = analisar(a)
+        with open(cache, "w") as f:
+            json.dump(r, f)
+        analises.append(r)
+
+    def med(caminho):
+        vals = []
+        for r in analises:
+            v = r
+            for k in caminho:
+                v = v.get(k) if isinstance(v, dict) else None
+            if isinstance(v, (int, float)) and not isinstance(v, bool):
+                vals.append(v)
+        return round(statistics.median(vals), 3) if vals else None
+
+    cores = [r["texto_na_tela"].get("cor_destaque_rgb") for r in analises if r["texto_na_tela"].get("cor_destaque_rgb")]
+    musica = sum(1 for r in analises if r.get("audio", {}).get("musica_de_fundo_provavel"))
+    juntas = {
+        "arquivo": pasta, "videos": len(analises), "duracao": med(["duracao"]), "resolucao": "várias",
+        "cortes": {"quantidade": med(["cortes", "quantidade"]), "por_minuto": med(["cortes", "por_minuto"]),
+                   "plano_medio_s": med(["cortes", "plano_medio_s"]), "plano_mediano_s": med(["cortes", "plano_mediano_s"])},
+        "zoom": {"cortes_com_salto_de_zoom": med(["zoom", "cortes_com_salto_de_zoom"]),
+                 "fracao_dos_cortes": med(["zoom", "fracao_dos_cortes"]) or 0.0,
+                 "nivel_tipico": med(["zoom", "nivel_tipico"]) or 1.0,
+                 "zoom_lento_por_segundo": med(["zoom", "zoom_lento_por_segundo"]) or 0.0},
+        "fala": {"palavras_por_minuto": med(["fala", "palavras_por_minuto"]),
+                 "fracao_do_video_com_voz": med(["fala", "fracao_do_video_com_voz"]) or 0,
+                 "maior_pausa_s": med(["fala", "maior_pausa_s"]) or 0,
+                 "pausas_maiores_que_0_3s": med(["fala", "pausas_maiores_que_0_3s"]) or 0},
+        "audio": {"lufs": med(["audio", "lufs"]), "musica_de_fundo_provavel": musica > len(analises) / 2},
+        "texto_na_tela": {"fracao_dos_quadros": med(["texto_na_tela", "fracao_dos_quadros"]) or 0,
+                          "altura_tipica": med(["texto_na_tela", "altura_tipica"]),
+                          "cor_destaque": max(set(cores), key=cores.count) if cores else None,
+                          "cor_destaque_rgb": max(set(cores), key=cores.count) if cores else None},
+        "por_video": [{"arquivo": os.path.basename(r["arquivo"]), "cortes_por_minuto": r["cortes"]["por_minuto"],
+                       "zoom": r["zoom"]["nivel_tipico"], "musica": r.get("audio", {}).get("musica_de_fundo_provavel")}
+                      for r in analises],
+    }
+    # coerência: se as referências brigam entre si, o estilo fica misturado (o Reels avisa disso)
+    ritmos = [r["cortes"]["por_minuto"] for r in analises]
+    juntas["coerencia"] = ("as referências combinam entre si" if len(ritmos) < 2 or
+                           max(ritmos) <= 2.5 * max(1, min(ritmos)) else
+                           "ATENÇÃO: ritmos muito diferentes entre as referências (o estilo vai sair misturado)")
+    base = dict(analises[0])
+    base.update({k: v for k, v in juntas.items()})
+    base["sugestao_de_estilo"] = analises[0]["sugestao_de_estilo"]
+    sug = base["sugestao_de_estilo"]
+    sug["cortes"]["zoom_alternado"] = [1.0, juntas["zoom"]["nivel_tipico"]] if juntas["zoom"]["fracao_dos_cortes"] >= 0.25 else [1.0]
+    if juntas["texto_na_tela"]["altura_tipica"] is not None:
+        sug.setdefault("legendas", {}).setdefault("estilo", {})["posicao"] = [0.5, juntas["texto_na_tela"]["altura_tipica"]]
+    return base

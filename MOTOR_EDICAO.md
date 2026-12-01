@@ -6,6 +6,11 @@ Você descreve a edição em um `.json` (o "projeto") e o motor monta tudo com o
 
 ## Instalação
 
+Tudo de uma vez: `./instalar.sh` (FFmpeg, Whisper, Remotion e modelos). Veja [INSTALAR.md](INSTALAR.md),
+que tem também o prompt para o Claude Code instalar sozinho.
+
+Pastas do fluxo: `video_bruto/` (gravações), `referencias/` (edições que você curte), `video_pronto/` (saída).
+
 - Python 3.10+ e ffmpeg 6+ (com libass).
 - Fala (transcrição local, cortes que respeitam palavras, legendas automáticas) e efeitos:
   `python3 -m motor_edicao instalar-transcricao` (instala `faster-whisper` e
@@ -256,6 +261,25 @@ presente); estalos; loudness e pico verdadeiro; ganho constante por plano; burac
 texto fora da área segura; e, com `--previa`, diferença entre prévia e final. Separa o que a
 edição causou do que já vem do original e gera `<video>_cortes.png` com antes/depois de cada corte.
 
+## Camada animada no Remotion (`graficos`)
+
+Com `"graficos"` no projeto (o estilo `reels_vidro` já liga), o motor faz a base (cortes, zoom,
+áudio, sem marca d'água) e o Remotion (pasta `remotion/`) desenha por cima, no visual do Reels de
+referência:
+
+| chave | o que desenha |
+|---|---|
+| `destaques` | palavras-chave da legenda em serifa itálica verde-limão (`["editar seus vídeos"]`) |
+| `posicao_legenda` | altura da legenda (a legenda sobe sozinha quando há cartão embaixo) |
+| `capitulos` | pílula "1/4 · PASSO 01 · título" no topo, com barra de progresso |
+| `cartoes` | vidro fosco: `selo`, `lista`, `chips` (cada item aparece na sua fala), `prompt` (digitando), `comentario` |
+| `cenas` | tela cheia com fundo pastel: `pastas` (título + palavra em tarja + janela com pastas que acendem) |
+| `atras` | texto gigante ATRÁS da pessoa (recorte automático da pessoa) |
+| `sons` | pop/whoosh discretos quando cada coisa aparece |
+
+A legenda é palavra a palavra (as que ainda não foram ditas ficam apagadas), sai da frente das telas
+cheias e não repete a palavra que está gigante atrás da pessoa. Todos os tempos aceitam âncoras.
+
 ## Estilos salvos (`estilos/`)
 
 Um estilo guarda um jeito de editar e vale para qualquer projeto: `"estilo": "reels_falado"`.
@@ -277,7 +301,9 @@ No clipe: `"remover_falas": ["ensinar, a"]` tira gaguejadas e repetições pela 
 `"remover": [[26.9, 28.6]]` tira trechos do original. As pontas vão para o vale de energia
 entre as palavras, para não sobrar nem faltar sílaba.
 
-**Estilo a partir de um vídeo de referência:** `python3 -m motor_edicao analisar-referencia ref.mp4`
+**Estilo a partir de referências:** `python3 -m motor_edicao analisar-referencia referencias/` (pasta
+inteira: média das 15-20 edições, avisa se elas não combinam entre si) ou um arquivo só:
+`python3 -m motor_edicao analisar-referencia ref.mp4`
 mede ritmo de cortes, saltos de zoom, zoom lento, velocidade da fala, pausas, música, volume,
 altura e cor da legenda, e sugere os números do estilo (mais uma folha de quadros para olhar).
 

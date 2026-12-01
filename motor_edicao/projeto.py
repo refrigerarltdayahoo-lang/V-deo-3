@@ -232,6 +232,7 @@ class Projeto:
     pastas_fontes: list[str] = field(default_factory=list)
     _palavras: list | None = None
     correcoes: dict = field(default_factory=dict)      # correções de transcrição (nomes, palavras)
+    graficos: dict | None = None                       # camada animada no Remotion (ver remotion.py)
 
     @property
     def duracao(self) -> float:
@@ -391,7 +392,16 @@ def de_dict(dados: dict, caminho: str) -> Projeto:
         from .estilo import aplicar_estilo
         dados = aplicar_estilo(dados, base)
     _conferir_chaves(dados, {"saida", "clipes", "audios", "sobreposicoes", "textos",
-                             "legendas", "efeitos", "fontes", "estilo"}, "projeto")
+                             "legendas", "efeitos", "fontes", "estilo", "graficos"}, "projeto")
+    g = dados.get("graficos")
+    if isinstance(g, dict) and g.get("sons"):
+        # cada coisa que aparece ganha um som discreto no mesmo instante
+        sons = [{"som": "whoosh", "em": c["em"], "volume": 0.3, "duracao": 0.5} for c in g.get("cenas", [])]
+        sons += [{"som": "pop", "em": c["em"], "volume": 0.35} for c in g.get("cartoes", [])]
+        sons += [{"som": "pop", "em": it["em"], "volume": 0.25} for c in g.get("cartoes", [])
+                 for it in c.get("itens", []) if isinstance(it, dict) and "em" in it]
+        sons += [{"som": "whoosh", "em": a["em"], "volume": 0.25, "duracao": 0.45} for a in g.get("atras", [])]
+        dados = {**dados, "audios": list(dados.get("audios", [])) + sons}
     # sobreposição com "som": vira um efeito sonoro no mesmo instante em que ela aparece
     extras = [{"som": s["som"], "em": s.get("em", 0), "volume": s.get("volume_som", 0.5)}
               for s in dados.get("sobreposicoes", []) if isinstance(s, dict) and s.get("som")]
@@ -438,6 +448,10 @@ def de_dict(dados: dict, caminho: str) -> Projeto:
     if dados.get("efeitos"):
         from .efeitos import ler_efeito
         projeto.efeitos = [ler_efeito(e, i, t, projeto) for i, e in enumerate(dados["efeitos"])]
+    if dados.get("graficos"):
+        projeto.graficos = _resolver_tempos(dados["graficos"], t, "graficos")
+        if not projeto.correcoes and isinstance(dados.get("legendas"), dict):
+            projeto.correcoes = dict(dados["legendas"].get("correcoes", {}))
     fontes = dados.get("fontes", [])
     if isinstance(fontes, str):
         fontes = [fontes]
@@ -447,6 +461,25 @@ def de_dict(dados: dict, caminho: str) -> Projeto:
             raise ErroProjeto(f"fontes: pasta não encontrada: {pasta}")
         projeto.pastas_fontes.append(pasta)
     return projeto
+
+
+def _resolver_tempos(obj, t: "Tempos", onde: str):
+    """Resolve âncoras em qualquer profundidade (chaves em/ate e listas realces)."""
+    if isinstance(obj, dict):
+        r = {}
+        for k, v in obj.items():
+            if k in ("em", "ate"):
+                r[k] = t(v, f"{onde}.{k}")
+            elif k == "realces":
+                r[k] = [t(x, f"{onde}.realces") for x in v]
+            elif not k.startswith("_"):
+                r[k] = _resolver_tempos(v, t, f"{onde}.{k}")
+        if "em" in r and "ate" not in r and onde.split(".")[-1].split("[")[0] in ("cartoes", "cenas", "atras"):
+            r["ate"] = t.p.duracao
+        return r
+    if isinstance(obj, list):
+        return [_resolver_tempos(v, t, f"{onde}[{i}]") for i, v in enumerate(obj)]
+    return obj
 
 
 def _ler_saida(s: dict, base: str, caminho_projeto: str) -> Saida:
@@ -466,7 +499,10 @@ def _ler_saida(s: dict, base: str, caminho_projeto: str) -> Saida:
         raise ErroProjeto(f"saida.qualidade: {qualidade!r} não existe. Use {', '.join(QUALIDADES)}")
     preset, crf = QUALIDADES[qualidade]
     nome = os.path.splitext(os.path.basename(caminho_projeto))[0] + ".mp4"
-    arquivo = s.get("arquivo", os.path.join("saida", nome))
+    pronto = os.path.join(os.path.dirname(base), "video_pronto")
+    padrao = os.path.join("..", "video_pronto", nome) if os.path.basename(base) == "projetos" and os.path.isdir(pronto) \
+        else os.path.join("saida", nome)
+    arquivo = s.get("arquivo", padrao)
     cor_fundo = s.get("cor_fundo", "preto")
     cor_ff(cor_fundo, "saida.cor_fundo")
     area = s.get("area_segura", True)

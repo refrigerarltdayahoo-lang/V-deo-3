@@ -7,9 +7,9 @@
     "tratar_voz": true
   },
   "clipes": [
-    {"rotulo": "fala", "arquivo": "../materiais/VID_20261201_1254042142.mp4", "fim": 17.1,
+    {"rotulo": "fala", "arquivo": "../video_bruto/VID_20261201_1254042142.mp4", "fim": 17.1,
      "_nota": "o corte 17.1→17.7 acontece enquanto ele está 'sumido' (só aparece o espaço): tira 0,6 s de pausa sem pulo visível"},
-    {"rotulo": "volta", "arquivo": "../materiais/VID_20261201_1254042142.mp4", "inicio": 17.7}
+    {"rotulo": "volta", "arquivo": "../video_bruto/VID_20261201_1254042142.mp4", "inicio": 17.7}
   ],
   "efeitos": [
     {"tipo": "buraco_negro",

@@ -142,19 +142,16 @@ def achar_frase(palavras: list[Palavra], frase: str, depois_de: float = -1.0,
         return None
     norm = [_normalizar(p.texto) for p in palavras]
     n = len(alvo)
-    achadas = 0
-    melhor = None
-    for i in range(len(palavras) - n + 1):
-        if palavras[i].inicio < depois_de:
-            continue
-        iguais = sum(1 for k in range(n) if norm[i + k] == alvo[k])
-        if iguais == n or (n >= 3 and iguais >= n - 1 and norm[i] == alvo[0]):
-            achadas += 1
-            if achadas == ocorrencia:
+    validos = [i for i in range(len(palavras) - n + 1) if palavras[i].inicio >= depois_de]
+    exatas = [i for i in validos if norm[i:i + n] == alvo]
+    if len(exatas) >= ocorrencia:
+        i = exatas[ocorrencia - 1]
+        return i, i + n - 1
+    if ocorrencia == 1 and n >= 3:      # reconhecimento errou uma palavra: aceita se o resto bater
+        for i in validos:
+            if norm[i] == alvo[0] and sum(1 for k in range(n) if norm[i + k] == alvo[k]) >= n - 1:
                 return i, i + n - 1
-        elif n >= 2 and iguais >= max(1, n - 1) and melhor is None:
-            melhor = (i, i + n - 1)
-    return melhor if ocorrencia == 1 else None
+    return None
 
 
 # --------------------------------------------------------------------------- instalação

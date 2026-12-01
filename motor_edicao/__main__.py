@@ -141,27 +141,56 @@ def _cmd_conferir(args) -> None:
 
 def _cmd_referencia(args) -> None:
     from .ferramentas import folha_de_quadros
-    from .referencia import analisar, resumo_em_texto
-    r = analisar(args.video)
+    from .referencia import analisar, analisar_pasta, resumo_em_texto
+    if os.path.isdir(args.video):
+        r = analisar_pasta(args.video)
+        print(f"{r['videos']} referências — {r['coerencia']}")
+        for v in r["por_video"]:
+            print(f"  {v['arquivo']}: {v['cortes_por_minuto']} cortes/min, zoom {v['zoom']}x, música: {'sim' if v['musica'] else 'não'}")
+    else:
+        r = analisar(args.video)
     print(resumo_em_texto(r))
-    saida = args.saida or os.path.splitext(os.path.abspath(args.video))[0] + "_analise.json"
+    saida = args.saida or (os.path.join(os.path.abspath(args.video), "_analise.json") if os.path.isdir(args.video)
+                           else os.path.splitext(os.path.abspath(args.video))[0] + "_analise.json")
     with open(saida, "w", encoding="utf-8") as f:
         json.dump(r, f, ensure_ascii=False, indent=2)
     folha = os.path.splitext(saida)[0] + "_quadros.png"
-    folha_de_quadros(os.path.abspath(args.video), folha, n=24, largura=220)
+    if not os.path.isdir(args.video):
+        folha_de_quadros(os.path.abspath(args.video), folha, n=24, largura=220)
+    else:
+        folha = "(uma por vídeo: rode analisar-referencia em cada arquivo para ver os quadros)"
     print(f"\nanálise: {saida}\nquadros: {folha}")
 
 
 def _cmd_instalar(args) -> None:
+    """Instala tudo que o motor usa: FFmpeg (confere), Whisper, OpenCV, Remotion e o modelo de recorte."""
+    import shutil
     import subprocess as sp
+    raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    if not shutil.which("ffmpeg"):
+        raise ErroProjeto("FFmpeg não encontrado. Instale com: sudo apt install ffmpeg (Linux) ou brew install ffmpeg (Mac)")
+    print("✓ FFmpeg", sp.run(["ffmpeg", "-version"], capture_output=True, text=True).stdout.split()[2])
     try:
+        import cv2  # noqa: F401
         import faster_whisper  # noqa: F401
+        import onnxruntime  # noqa: F401
     except ImportError:
-        print("instalando faster-whisper (PyPI)...")
-        sp.run([sys.executable, "-m", "pip", "install", "--quiet", "--break-system-packages",
-                "faster-whisper", "opencv-python-headless"], check=True)
+        print("instalando Whisper (faster-whisper), OpenCV e onnxruntime (PyPI)...")
+        sp.run([sys.executable, "-m", "pip", "install", "--quiet", "--break-system-packages", "-r",
+                os.path.join(raiz, "requirements.txt")], check=True)
     from .transcricao import instalar_modelo
-    print(f"modelo pronto em {instalar_modelo()}")
+    print(f"✓ Whisper (modelo em {instalar_modelo()})")
+    from .recorte import instalar_modelo as modelo_recorte
+    print(f"✓ recorte de pessoa (modelo em {modelo_recorte()})")
+    if args.sem_remotion:
+        return
+    if not shutil.which("npm"):
+        raise ErroProjeto("Node.js não encontrado (precisa para o Remotion): https://nodejs.org")
+    print("instalando Remotion (npm)...")
+    sp.run(["npm", "install", "--no-audit", "--no-fund", "--loglevel=error"], cwd=os.path.join(raiz, "remotion"), check=True)
+    from .remotion import chromium
+    print("✓ Remotion" + (f" (navegador: {chromium()})" if chromium() else " (baixa o navegador na 1ª vez)"))
+    print("\ntudo instalado. Teste: python3 -m unittest discover -s tests")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -235,8 +264,10 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("-o", "--saida", help="arquivo .json da análise")
     p.set_defaults(func=_cmd_referencia)
 
-    p = sub.add_parser("instalar-transcricao", help="instala a transcrição local (faster-whisper + modelo)")
-    p.set_defaults(func=_cmd_instalar)
+    for nome in ("instalar", "instalar-transcricao"):
+        p = sub.add_parser(nome, help="instala tudo: FFmpeg (confere), Whisper, OpenCV, Remotion, modelos")
+        p.add_argument("--sem-remotion", action="store_true", help="não instala o Remotion (camada gráfica)")
+        p.set_defaults(func=_cmd_instalar)
 
     args = ap.parse_args(argv)
     try:

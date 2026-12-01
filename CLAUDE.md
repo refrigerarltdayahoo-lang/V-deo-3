@@ -3,15 +3,18 @@
 - Pedidos de edição de vídeo (cortar, juntar, legendar, música, texto, logo) usam o motor
   em `motor_edicao/`: escreva um projeto em `projetos/<nome>.json` e rode
   `python3 -m motor_edicao renderizar projetos/<nome>.json`. Referência: `MOTOR_EDICAO.md`.
-- Material bruto do usuário vai em `materiais/` (fora do git). Comece com
-  `python3 -m motor_edicao transcrever <arquivo>` para saber o que é dito e quando.
+- Pastas do fluxo (como no Reels de referência): `video_bruto/` (gravações do usuário),
+  `referencias/` (edições que ele curte), `video_pronto/` (saída). Vídeos dentro delas ficam fora do git.
+  Comece com `python3 -m motor_edicao transcrever <arquivo>` para saber o que é dito e quando.
+- Instalação completa: `./instalar.sh` (ou `python3 -m motor_edicao instalar`). Veja INSTALAR.md.
 - Prenda textos, sons e efeitos a clipes/falas/estalos (âncoras) em vez de tempos fixos.
-- Vídeo falado de selfie do usuário: use `"estilo": "reels_falado"` por padrão (pedido dele: "sempre
-  editar mais ou menos assim"). Tire o começo/fim que forem instruções para o editor, gaguejadas
-  (`remover_falas`) e marca d'água de app (`marca_dagua: auto`, já no estilo).
-- Quando ele mandar um vídeo de referência: `python3 -m motor_edicao analisar-referencia <arquivo>`,
-  olhe a folha de quadros e ajuste/crie um estilo em `estilos/`. O Reels
-  https://www.instagram.com/reel/DfC0FXtJPtv/ ainda não foi analisado (Instagram bloqueado na rede).
+- Vídeo falado de selfie do usuário: use `"estilo": "reels_vidro"` por padrão (pedido dele: editar
+  "dessa forma", igual ao Reels referencias/reel_DfC0FXtJPtv.mp4). Ele liga a camada animada no
+  Remotion via "graficos": destaques (palavras-chave), capitulos, cartoes, cenas, atras.
+  Exemplo completo: projetos/editar_com_claude_vidro.json. Tire o começo/fim que forem instruções
+  para o editor, gaguejadas (`remover_falas`) e marca d'água de app (já no estilo).
+- Referências novas em `referencias/`: `python3 -m motor_edicao analisar-referencia referencias/`
+  (média de todas; avisa se não combinam) e ajuste o estilo em `estilos/`.
 - Depois de renderizar, leia o que se ouve no arquivo final:
   `python3 -m motor_edicao transcrever <video exportado>` (a conferência compara com o plano; se o
   plano tirar uma palavra por engano, só a leitura mostra).
@@ -20,6 +23,6 @@
 - Se a transcrição não estiver instalada: `python3 -m motor_edicao instalar-transcricao`.
 - Tempos de textos/legendas/áudios são do vídeo final; `python3 -m motor_edicao linha` mostra
   onde cada clipe cai.
-- Vídeos renderizados vão para `saida/` (ignorada pelo git). Só versione um vídeo em
-  `video_final/` se o usuário pedir.
+- Vídeos prontos vão para `video_pronto/` (fora do git). Só versione um vídeo em `video_final/` se o
+  usuário pedir. Render com camada Remotion leva ~5 min para 30 s; use `--previa` para rascunho.
 - Testes: `python3 -m unittest discover -s tests`.

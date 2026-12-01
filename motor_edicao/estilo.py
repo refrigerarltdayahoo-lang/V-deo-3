@@ -65,6 +65,8 @@ def aplicar_estilo(dados: dict, base: str) -> dict:
     for chave in ("sobreposicoes", "textos"):
         if est.get(chave) and d.get(chave):
             d[chave] = [_mesclar(est[chave], item) for item in d[chave]]
+    if est.get("graficos") or d.get("graficos"):
+        d["graficos"] = _mesclar(est.get("graficos", {}), d.get("graficos", {}))
     if est.get("audios"):
         d["audios"] = copy.deepcopy(est["audios"]) + list(d.get("audios", []))
     padrao_clipe = est.get("clipe", {})

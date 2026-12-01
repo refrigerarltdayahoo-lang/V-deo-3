@@ -354,5 +354,43 @@ class TestMotor(unittest.TestCase):
         self.assertIn("sugestao_de_estilo", r)
 
 
+    # ------------------------------------------------------------------ camada animada (Remotion)
+    def _projeto_narrado(self, nome, graficos):
+        narr = os.path.join(self.dir, "narracao2.wav")
+        if not os.path.isfile(narr):
+            ff("-ss", "25.5", "-t", "3", "-i", os.path.join(RAIZ, "video_final", "portas01_final.mp4"), "-vn", narr)
+        return self.projeto({"clipes": [{"arquivo": "foto.png", "duracao": 4}],
+                             "audios": [{"arquivo": "narracao2.wav", "tipo": "voz", "em": 0.5}],
+                             "graficos": graficos}, nome)
+
+    def test_graficos_legenda_com_destaque(self):
+        from motor_edicao import transcricao
+        from motor_edicao.remotion import legendas
+        if not transcricao.disponivel()[0]:
+            self.skipTest("transcrição não instalada")
+        p = self._projeto_narrado("graf.json", {
+            "destaques": ["esconderijos"],
+            "atras": [{"texto": "três", "em": {"fala": "somos três"}, "ate": 3.8}],
+            "cartoes": [{"tipo": "lista", "em": {"fala": "somos"}, "titulo": "x", "itens": [{"texto": "a"}]}]})
+        legs = legendas(p, p.graficos)
+        destaques = [l["destaque"]["texto"].lower() for l in legs if l["destaque"]]
+        self.assertTrue(any("esconderijos" in d for d in destaques), legs)
+        texto = " ".join(w["texto"] for l in legs for w in l["palavras"]).lower()
+        self.assertNotIn("três", texto)                         # está gigante atrás, não repete na legenda
+        self.assertEqual(p.graficos["cartoes"][0]["ate"], p.duracao)   # cartão sem fim vai até o fim
+
+    def test_remotion_desenha_um_quadro(self):
+        from motor_edicao import remotion
+        if not remotion.disponivel()[0]:
+            self.skipTest("Remotion não instalado")
+        p = self.projeto({"clipes": [{"arquivo": "horiz.mp4", "fim": 2, "respeitar_fala": False}],
+                          "graficos": {"capitulos": [{"em": 0, "titulo": "teste"}],
+                                       "cartoes": [{"tipo": "comentario", "em": 0.2, "texto": "OI"}]}}, "rem.json")
+        saida = self.render(p)
+        info = sondar(saida)
+        self.assertAlmostEqual(info.duracao, 2.0, delta=0.1)
+        self.assertTrue(info.tem_audio)
+
+
 if __name__ == "__main__":
     unittest.main()

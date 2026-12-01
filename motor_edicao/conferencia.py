@@ -58,6 +58,8 @@ def _intervalos_esperados(projeto: Projeto, tipos: tuple[str, ...]) -> list[tupl
                 esperados.append((b - c.fade_saida - 0.05, b + 0.05))
     for e in projeto.efeitos:
         esperados.append((e.em - 0.05, e.ate + 0.05))
+    for c in (projeto.graficos or {}).get("cenas", []):     # telas cheias da camada gráfica
+        esperados.append((c["em"] - 0.1, c["ate"] + 0.1))
     return esperados
 
 
@@ -201,6 +203,8 @@ def conferir(projeto: Projeto, arquivo: str, retranscrever: bool = True, folha: 
         r.add(OK, "imagem", f"nenhum quadro branco fora de flash/transição ({len(brancos)} proposital(is))")
     congelados = [(float(x), float(y)) for x, y in
                   re.findall(r"freeze_start: ([\d.]+).*?freeze_end: ([\d.]+)", saida, re.S)]
+    cenas = [(c["em"] - 0.1, c["ate"] + 0.1) for c in (projeto.graficos or {}).get("cenas", [])]
+    congelados = [(x, y) for x, y in congelados if not _dentro(x, y, cenas)]   # tela cheia parada é proposital
     do_original = [(x, y) for x, y in congelados if _congelado_no_original(projeto, x, y)]
     for x, y in congelados:
         if (x, y) not in do_original:
