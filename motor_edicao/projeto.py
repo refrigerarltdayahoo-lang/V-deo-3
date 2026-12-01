@@ -127,6 +127,8 @@ class Clipe:
     rotulo: str = ""
     preservar_interface: bool = True
     ajustes: list[str] = field(default_factory=list)   # o que o motor mudou (e por quê)
+    marcas: list = field(default_factory=list)          # marcas d'água a tirar [(x, y, w, h) frações]
+    modo_marca: str = "auto"
 
 
 @dataclass
@@ -171,6 +173,7 @@ class Sobreposicao:
     redondo: bool
     chroma: str | None
     volume: float
+    animacao: str | None = None
 
 
 @dataclass
@@ -273,7 +276,8 @@ class Projeto:
             if not m:
                 continue
             for p in m.palavras_confiaveis():
-                if p.inicio >= c.inicio - 0.02 and p.fim <= c.fim + 0.15 and p.inicio < c.fim:
+                dentro = min(p.fim, c.fim) - max(p.inicio, c.inicio)
+                if dentro >= 0.5 * (p.fim - p.inicio) or dentro >= 0.15:
                     a = ini + (p.inicio - c.inicio) / c.velocidade
                     b = min(fim, ini + (p.fim - c.inicio) / c.velocidade)
                     if a < fim:
@@ -382,9 +386,17 @@ def carregar(caminho: str) -> Projeto:
 def de_dict(dados: dict, caminho: str) -> Projeto:
     if not isinstance(dados, dict):
         raise ErroProjeto("o projeto precisa ser um objeto JSON { ... }")
-    _conferir_chaves(dados, {"saida", "clipes", "audios", "sobreposicoes", "textos",
-                             "legendas", "efeitos", "fontes"}, "projeto")
     base = os.path.dirname(os.path.abspath(caminho))
+    if dados.get("estilo"):
+        from .estilo import aplicar_estilo
+        dados = aplicar_estilo(dados, base)
+    _conferir_chaves(dados, {"saida", "clipes", "audios", "sobreposicoes", "textos",
+                             "legendas", "efeitos", "fontes", "estilo"}, "projeto")
+    # sobreposição com "som": vira um efeito sonoro no mesmo instante em que ela aparece
+    extras = [{"som": s["som"], "em": s.get("em", 0), "volume": s.get("volume_som", 0.5)}
+              for s in dados.get("sobreposicoes", []) if isinstance(s, dict) and s.get("som")]
+    if extras:
+        dados = {**dados, "audios": list(dados.get("audios", [])) + extras}
 
     def arq(valor, onde):
         if not isinstance(valor, str) or not valor:
@@ -490,7 +502,7 @@ CHAVES_CLIPE = {"arquivo", "inicio", "fim", "duracao", "velocidade", "enquadrar"
                 "recorte", "girar", "espelhar", "reverso", "cor", "filtro", "lut", "volume", "mudo",
                 "fade", "fade_entrada", "fade_saida", "congelar", "transicao", "rotulo", "id",
                 "de_fala", "ate_fala", "depois_de", "respeitar_fala", "respeitar_cenas", "segurar", "antecipar",
-                "preservar_interface"}
+                "preservar_interface", "marca_dagua"}
 
 
 def _ler_clipe(c, i: int, saida: Saida, arq) -> Clipe:
@@ -646,6 +658,25 @@ def _ler_clipe(c, i: int, saida: Saida, arq) -> Clipe:
             d = max(1, round(d * fps)) / fps
             transicao = (xf, d)
 
+    marcas, modo_marca = [], "auto"
+    marca = c.get("marca_dagua")
+    if marca:
+        if isinstance(marca, dict):
+            modo_marca = marca.get("modo", "auto")
+            if modo_marca not in ("auto", "recortar", "apagar"):
+                raise ErroProjeto(f"{onde}.marca_dagua.modo: use \"auto\", \"recortar\" ou \"apagar\"")
+            marca = marca.get("caixas", "auto")
+        if marca == "auto":
+            from .marca_dagua import detectar
+            marcas = detectar(caminho, info.largura, info.altura)
+            ajustes.append(f"marca d'água: {len(marcas)} encontrada(s)" if marcas else
+                           "marca d'água: nenhuma encontrada")
+        else:
+            caixas = marca if marca and isinstance(marca[0], (list, tuple)) else [marca]
+            for cx in caixas:
+                if not (isinstance(cx, (list, tuple)) and len(cx) == 4):
+                    raise ErroProjeto(f"{onde}.marca_dagua: use \"auto\" ou [x, y, largura, altura] em frações")
+                marcas.append(tuple(numero(v, f"{onde}.marca_dagua", 0, 1) for v in cx))
     fx, fy, _ = ancora(c.get("ancora", "centro"), f"{onde}.ancora")
     return Clipe(
         arquivo=caminho, info=info, inicio=round(inicio, 3), fim=round(fim, 3), velocidade=velocidade,
@@ -658,7 +689,7 @@ def _ler_clipe(c, i: int, saida: Saida, arq) -> Clipe:
         fade_entrada=fade_entrada, fade_saida=fade_saida, congelar=congelar,
         transicao=transicao, rotulo=str(c.get("rotulo", c.get("id", ""))),
         preservar_interface=bool(c.get("preservar_interface", True)),
-        ajustes=ajustes,
+        ajustes=ajustes, marcas=marcas, modo_marca=modo_marca,
     )
 
 
@@ -711,9 +742,16 @@ def _ler_audio(a, i: int, arq, t: Tempos) -> Audio:
 
 def _ler_sobreposicao(s, i: int, arq, t: Tempos) -> Sobreposicao:
     onde = f"sobreposicoes[{i}]"
-    _conferir_chaves(s, {"arquivo", "em", "ate", "inicio", "posicao", "largura", "altura",
-                         "margem", "opacidade", "fade", "redondo", "chroma", "volume"}, onde)
-    caminho = arq(s.get("arquivo"), onde)
+    _conferir_chaves(s, {"arquivo", "cartao", "em", "ate", "inicio", "posicao", "largura", "altura",
+                         "margem", "opacidade", "fade", "redondo", "chroma", "volume", "animacao", "som",
+                         "volume_som"}, onde)
+    if s.get("cartao"):
+        from .graficos import arquivo_cartao
+        caminho = arquivo_cartao(s["cartao"], f"{onde}.cartao")
+    else:
+        caminho = arq(s.get("arquivo"), onde)
+    if s.get("animacao") not in (None, "pop"):
+        raise ErroProjeto(f"{onde}.animacao: use \"pop\" ou null")
     info = sondar(caminho)
     if not info.tem_video:
         raise ErroProjeto(f"{onde}: {caminho} não tem imagem")
@@ -741,6 +779,7 @@ def _ler_sobreposicao(s, i: int, arq, t: Tempos) -> Sobreposicao:
         redondo=bool(s.get("redondo", False)),
         chroma=chroma or None,
         volume=numero(s.get("volume", 0), f"{onde}.volume", 0, 10),
+        animacao=s.get("animacao"),
     )
 
 

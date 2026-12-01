@@ -189,6 +189,32 @@ class TestMotor(unittest.TestCase):
                 self.assertIn(trecho, str(ctx.exception))
 
 
+    def test_audio_que_comeca_atrasado_continua_sincronizado(self):
+        """Arquivo com o áudio começando 0,6 s depois do vídeo (comum em editores online)."""
+        import numpy as np
+        d = self.dir
+        ff("-f", "lavfi", "-i", "color=c=black:s=320x568:r=30:d=4,drawbox=c=white:t=fill:enable='between(t,2.0,2.1)'",
+           "-c:v", "libx264", "-preset", "ultrafast", f"{d}/flash.mp4")
+        ff("-f", "lavfi", "-i", "sine=f=1000:d=3.4", "-af", "volume='if(between(t,1.4,1.5),1,0)':eval=frame",
+           f"{d}/bipe.wav")
+        ff("-i", f"{d}/flash.mp4", "-itsoffset", "0.6", "-i", f"{d}/bipe.wav", "-map", "0:v", "-map", "1:a",
+           "-c:v", "copy", "-c:a", "aac", f"{d}/atrasado.mp4")
+        for inicio in (0.0, 1.0):
+            p = self.projeto({"saida": {"normalizar_audio": False},
+                              "clipes": [{"arquivo": "atrasado.mp4", "inicio": inicio, "respeitar_fala": False}]},
+                             f"atraso{inicio}.json")
+            saida = self.render(p)
+            y = subprocess.run(["ffmpeg", "-v", "error", "-i", saida, "-vf", "scale=8:8,format=gray", "-f", "rawvideo",
+                                "-"], capture_output=True).stdout
+            brilho = np.frombuffer(y, np.uint8).reshape(-1, 64).mean(1)
+            t_flash = int(np.argmax(brilho > 128)) / 30
+            pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", saida, "-ac", "1", "-ar", "48000", "-f", "f32le", "-"],
+                                 capture_output=True).stdout
+            a = np.abs(np.frombuffer(pcm, np.float32))
+            t_bipe = int(np.argmax(a > 0.1)) / 48000
+            self.assertAlmostEqual(t_flash, 2.0 - inicio, delta=0.04)
+            self.assertAlmostEqual(t_bipe, t_flash, delta=0.04, msg=f"início {inicio}: som fora de sincronia")
+
     # ------------------------------------------------------------------ montagem editável
     def test_ancora_acompanha_o_clipe(self):
         base = {"clipes": [{"rotulo": "A", "arquivo": "horiz.mp4", "fim": 2},
@@ -266,6 +292,66 @@ class TestMotor(unittest.TestCase):
         t2 = self.projeto(dados, "fala2.json").textos[0].em
         self.assertAlmostEqual(t2 - t1, 1.0, delta=0.02)
         self.assertTrue(1.5 < t1 < 3.0, t1)
+
+
+    # ------------------------------------------------------------------ marca d'água, estilos, cartões, referência
+    def test_marca_dagua_detectada_e_removida(self):
+        from motor_edicao.marca_dagua import detectar, filtros, modo_para
+        d = self.dir
+        # fundo que se mexe o tempo todo (como um vídeo de verdade) e uma marca semitransparente parada
+        ff("-f", "lavfi", "-i", "gradients=s=360x640:r=30:speed=0.08:nb_colors=4", "-t", "4", "-vf",
+           "drawtext=text='meuapp.com':x=w-tw-20:y=h-th-24:fontsize=28:fontcolor=white@0.6", "-c:v", "libx264",
+           "-preset", "ultrafast", f"{d}/com_marca.mp4")
+        caixas = detectar(f"{d}/com_marca.mp4", 360, 640)
+        self.assertEqual(len(caixas), 1, caixas)
+        x, y, w, h = caixas[0]
+        self.assertGreater(x, 0.4)
+        self.assertGreater(y, 0.85)
+        self.assertEqual(modo_para(caixas[0]), "recortar")
+        self.assertTrue(any(f.startswith("crop=") for f in filtros(caixas, 360, 640)))
+        p = self.projeto({"clipes": [{"arquivo": "com_marca.mp4", "marca_dagua": "auto", "respeitar_fala": False}]},
+                         "marca.json")
+        self.assertEqual(len(p.clipes[0].marcas), 1)
+        self.render(p)
+
+    def test_cartoes(self):
+        from PIL import Image
+        from motor_edicao.graficos import arquivo_cartao
+        for c in ({"tipo": "selo", "texto": "Teste", "subtitulo": "sub"},
+                  {"tipo": "lista", "titulo": "Pastas", "itens": ["a", "b"]},
+                  {"tipo": "comentario", "usuario": "você", "texto": "EDITA"},
+                  {"tipo": "texto", "texto": "OI"}):
+            img = Image.open(arquivo_cartao(c))
+            self.assertEqual(img.mode, "RGBA")
+            self.assertEqual(img.getpixel((0, 0))[3], 0)          # canto transparente (cantos arredondados)
+
+    def test_estilo_corta_pausas_e_alterna_zoom(self):
+        from motor_edicao import transcricao
+        if not transcricao.disponivel()[0]:
+            self.skipTest("transcrição não instalada")
+        d = self.dir
+        ff("-ss", "25.4", "-t", "5.5", "-i", os.path.join(RAIZ, "video_final", "portas01_final.mp4"),
+           "-c:v", "libx264", "-preset", "ultrafast", "-c:a", "aac", f"{d}/falado.mp4")
+        with open(f"{d}/meu_estilo.json", "w") as f:
+            json.dump({"saida": {"qualidade": "rascunho", "fps": 24},
+                       "cortes": {"cortar_pausas": True, "pausa_minima": 0.15, "zoom_alternado": [1.0, 1.2]},
+                       "legendas": {"automatico": True, "estilo": {"max_palavras": 2}}}, f)
+        p = self.projeto({"estilo": "meu_estilo.json", "saida": {"fps": 30},
+                          "clipes": [{"arquivo": "falado.mp4", "rotulo": "x"}]}, "estilo.json")
+        self.assertEqual(p.saida.fps, 30)                                  # o projeto vence o estilo
+        self.assertGreaterEqual(len(p.clipes), 2)                          # pausas viraram cortes
+        self.assertEqual({c.zoom_de for c in p.clipes}, {1.0, 1.2})        # zoom alterna
+        self.assertTrue(p.legendas and p.legendas.itens)
+
+    def test_analise_de_referencia(self):
+        from motor_edicao.referencia import analisar
+        d = self.dir
+        ff("-f", "lavfi", "-i", "testsrc2=s=360x640:r=30:d=2", "-f", "lavfi", "-i", "smptebars=s=360x640:r=30:d=2",
+           "-f", "lavfi", "-i", "testsrc=s=360x640:r=30:d=2", "-filter_complex", "[0][1][2]concat=n=3:v=1:a=0",
+           "-c:v", "libx264", "-preset", "ultrafast", f"{d}/tres_planos.mp4")
+        r = analisar(f"{d}/tres_planos.mp4")
+        self.assertEqual(r["cortes"]["quantidade"], 2)
+        self.assertIn("sugestao_de_estilo", r)
 
 
 if __name__ == "__main__":

@@ -23,7 +23,10 @@ from .util import ErroProjeto
 PASTA_BASE = os.path.expanduser(os.environ.get("MOTOR_EDICAO_CACHE", "~/.cache/motor_edicao"))
 MODELO_PADRAO = os.path.join(PASTA_BASE, "modelos", "whisper-small")
 PACOTES_NPM = [f"@tabatajahoda/clapia-whisper-small-p{i}" for i in range(4)]
-VERSAO_CACHE = 2
+# Alguns arquivos (ex.: exportados por editores online) têm o áudio começando depois do vídeo.
+# Decodificar "do primeiro som" deslocaria todos os tempos; isto põe o áudio no tempo do vídeo.
+ALINHAR_AUDIO = "aresample={taxa}:async=1:first_pts=0"
+VERSAO_CACHE = 3   # 3: análise alinhada ao tempo do contêiner (áudio que começa atrasado)
 
 
 @dataclass
@@ -70,7 +73,7 @@ def _assinatura(arquivo: str, idioma: str) -> str:
 def _audio_16k(arquivo: str):
     import numpy as np
     proc = subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-i", arquivo, "-vn", "-ac", "1",
-                           "-ar", "16000", "-f", "f32le", "-"], capture_output=True)
+                           "-af", ALINHAR_AUDIO.format(taxa=16000), "-f", "f32le", "-"], capture_output=True)
     if proc.returncode != 0:
         raise ErroProjeto(f"não consegui ler o áudio de {arquivo}: {proc.stderr.decode()[-300:]}")
     return np.frombuffer(proc.stdout, np.float32)

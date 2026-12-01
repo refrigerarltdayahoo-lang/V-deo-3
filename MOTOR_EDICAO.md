@@ -39,6 +39,7 @@ python3 -m motor_edicao info video.mp4                     # duração, resoluç
 python3 -m motor_edicao novo projetos/x.json --video bruto.mp4 --musica fundo.mp3
 python3 -m motor_edicao silencios bruto.mp4 -o projetos/x.json --zoom-alternado 1.12
 python3 -m motor_edicao quadros saida/x.mp4                # imagem com 8 quadros p/ conferir
+python3 -m motor_edicao analisar-referencia referencia.mp4    # mede o estilo de um vídeo de referência
 python3 -m motor_edicao instalar-transcricao
 ```
 
@@ -49,6 +50,8 @@ Exemplos:
   de 100 PORTAS (Short de 43 s, textos presos aos clipes).
 - [`projetos/buraco_negro.json`](projetos/buraco_negro.json): vídeo de selfie com legendas
   automáticas, buraco negro que nasce no estalo de dedo, some/reaparece e efeito final.
+- [`projetos/reels_editar_com_claude.json`](projetos/reels_editar_com_claude.json): vídeo falado no
+  estilo salvo `reels_falado` (sem pausas, zoom alternado, cartões, sem marca d'água).
 
 ## Como pensar o projeto
 
@@ -252,6 +255,51 @@ cortes dentro de palavra; falas que sumiram (retranscreve o áudio final e confe
 presente); estalos; loudness e pico verdadeiro; ganho constante por plano; buracos de silêncio;
 texto fora da área segura; e, com `--previa`, diferença entre prévia e final. Separa o que a
 edição causou do que já vem do original e gera `<video>_cortes.png` com antes/depois de cada corte.
+
+## Estilos salvos (`estilos/`)
+
+Um estilo guarda um jeito de editar e vale para qualquer projeto: `"estilo": "reels_falado"`.
+O estilo entra como padrão e o que estiver escrito no projeto sempre vence. Chaves do estilo:
+`saida`, `clipe` (padrão de todo clipe), `cortes`, `legendas`, `sobreposicoes`, `textos`, `audios`.
+
+`cortes` faz o jump cut sozinho a partir da voz:
+
+| chave | o que faz |
+|---|---|
+| `cortar_pausas` | corta as pausas da fala (cada trecho falado vira um clipe) |
+| `pausa_minima`, `folga` | pausa a partir da qual corta; respiro mantido em volta da fala |
+| `zoom_alternado` | zoom de cada corte, em ciclo (ex. `[1.0, 1.14]`) |
+| `zoom_lento` | aproximação leve dentro de cada trecho (ex. `0.03`) |
+| `ancora_zoom` | ponto que o zoom mantém (o rosto, ex. `[0.5, 0.32]`) |
+| `trocar_zoom_a_cada` | em fala corrida, troca o enquadramento a cada N s numa fronteira de palavra (sem tirar tempo) |
+
+No clipe: `"remover_falas": ["ensinar, a"]` tira gaguejadas e repetições pela frase, e
+`"remover": [[26.9, 28.6]]` tira trechos do original. As pontas vão para o vale de energia
+entre as palavras, para não sobrar nem faltar sílaba.
+
+**Estilo a partir de um vídeo de referência:** `python3 -m motor_edicao analisar-referencia ref.mp4`
+mede ritmo de cortes, saltos de zoom, zoom lento, velocidade da fala, pausas, música, volume,
+altura e cor da legenda, e sugere os números do estilo (mais uma folha de quadros para olhar).
+
+## Marca d'água
+
+`"marca_dagua": "auto"` no clipe (ou no `clipe` do estilo) acha elementos fixos encostados na borda,
+como "clideo.com" ou "CapCut", inclusive semitransparentes. Se a marca estiver numa faixa da borda,
+o motor recorta essa faixa antes de enquadrar (resultado limpo). Se estiver no meio, preenche com o
+entorno. Para forçar: `{"caixas": [[x, y, largura, altura]], "modo": "apagar"}` em frações.
+Não use em vídeo com interface de propósito (selo, contador): ela também é "fixa".
+
+## Cartões e "pop"
+
+Sobreposição pode ser um cartão desenhado pelo motor em vez de arquivo:
+`"cartao": {"tipo": "selo" | "lista" | "comentario" | "texto", ...}`, com `"animacao": "pop"`
+(entra crescendo com um leve passar do ponto e sai encolhendo) e `"som": "pop"` (efeito sonoro no
+mesmo instante).
+
+## Sincronia de arquivos de editores online
+
+Alguns arquivos (ex.: exportados pelo clideo) têm o áudio começando depois do vídeo (0,6 s no caso
+testado). O motor alinha tudo ao tempo do vídeo: análise de fala, cortes e o som dos clipes.
 
 ## Receitas
 

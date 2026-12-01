@@ -139,6 +139,19 @@ def _cmd_conferir(args) -> None:
     print(rel.texto())
 
 
+def _cmd_referencia(args) -> None:
+    from .ferramentas import folha_de_quadros
+    from .referencia import analisar, resumo_em_texto
+    r = analisar(args.video)
+    print(resumo_em_texto(r))
+    saida = args.saida or os.path.splitext(os.path.abspath(args.video))[0] + "_analise.json"
+    with open(saida, "w", encoding="utf-8") as f:
+        json.dump(r, f, ensure_ascii=False, indent=2)
+    folha = os.path.splitext(saida)[0] + "_quadros.png"
+    folha_de_quadros(os.path.abspath(args.video), folha, n=24, largura=220)
+    print(f"\nanálise: {saida}\nquadros: {folha}")
+
+
 def _cmd_instalar(args) -> None:
     import subprocess as sp
     try:
@@ -216,6 +229,11 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--previa", help="compara também com esta prévia")
     p.add_argument("--rapido", action="store_true", help="não retranscreve o áudio exportado")
     p.set_defaults(func=_cmd_conferir)
+
+    p = sub.add_parser("analisar-referencia", help="mede o estilo de edição de um vídeo de referência")
+    p.add_argument("video")
+    p.add_argument("-o", "--saida", help="arquivo .json da análise")
+    p.set_defaults(func=_cmd_referencia)
 
     p = sub.add_parser("instalar-transcricao", help="instala a transcrição local (faster-whisper + modelo)")
     p.set_defaults(func=_cmd_instalar)

@@ -134,6 +134,9 @@ class Compilador:
         if c.velocidade != 1:
             pre.append(f"setpts=PTS/{fn(c.velocidade)}")
         pre.append(f"fps={F}")
+        if c.marcas:
+            from .marca_dagua import filtros as filtros_marca
+            pre += filtros_marca(c.marcas, c.info.largura, c.info.altura, c.modo_marca)
         if c.recorte:
             rx, ry, rw, rh = (fn(v) for v in c.recorte)
             pre.append(f"crop=w='2*trunc(iw*{rw}/2)':h='2*trunc(ih*{rh}/2)':x='iw*{rx}':y='ih*{ry}'")
@@ -201,7 +204,7 @@ class Compilador:
         if c.mudo or c.volume == 0:
             return self._add([], [f"anullsrc=r={TAXA}:cl=stereo", f"atrim=duration={fn(D)}"],
                              prefixo="a", tipo="a")
-        f = ["asetpts=PTS-STARTPTS", f"aresample={TAXA}",
+        f = [f"aresample={TAXA}:async=1:first_pts=0",
              "aformat=sample_fmts=fltp:channel_layouts=stereo"]
         if c.reverso:
             f.append("areverse")
@@ -237,8 +240,12 @@ class Compilador:
         pistas = []
         for k, c in enumerate(clipes):
             idx = self._entrada_clipe(c)
-            corte_antes = k == 0 or not clipes[k - 1].transicao
-            corte_depois = k == len(clipes) - 1 or not c.transicao
+            def continuo(x, y):   # y começa exatamente onde x termina (mesmo arquivo): som contínuo
+                return (x.arquivo == y.arquivo and abs(x.fim - y.inicio) < 0.002 and x.velocidade == y.velocidade
+                        and not x.reverso and not y.reverso and not x.congelar)
+            corte_antes = (k == 0 or not clipes[k - 1].transicao) and not (k and continuo(clipes[k - 1], c))
+            corte_depois = ((k == len(clipes) - 1 or not c.transicao)
+                            and not (k + 1 < len(clipes) and continuo(c, clipes[k + 1])))
             pistas.append((self._clipe_video(c, idx, k), self._clipe_audio(c, idx, corte_antes, corte_depois),
                            c.duracao))
 
@@ -298,6 +305,12 @@ class Compilador:
                 f.append(f"scale={lw}:{lh}")
             elif self.escala != 1:
                 f.append(f"scale='2*trunc(iw*{fn(self.escala)}/2)':-2")
+            if s.animacao == "pop":
+                # cresce passando um pouco do tamanho (efeito mola) e encolhe ao sair
+                p = f"clip((t-{fn(em)})/0.32,0,1)"
+                q = f"clip(({fn(ate)}-t)/0.18,0,1)"
+                mola = f"(1+2.6*pow({p}-1,3)+1.6*pow({p}-1,2))"
+                f.append(f"scale=w='max(2,2*trunc(iw*max(0.02,{mola}*{q})/2))':h=-2:eval=frame")
             if s.redondo:
                 f.append("geq=r='r(X,Y)':g='g(X,Y)':b='b(X,Y)':"
                          "a='alpha(X,Y)*clip(W/2-hypot(X-W/2+0.5,Y-H/2+0.5),0,1)'")
@@ -315,12 +328,12 @@ class Compilador:
                 y = f"{m}+(H-h-2*{m})*{fn(fy)}"
             else:
                 x, y = f"W*{fn(fx)}-w/2", f"H*{fn(fy)}-h/2"
-            v = self._add([v, img], f"overlay=x='{x}':y='{y}':eof_action=pass:"
+            v = self._add([v, img], f"overlay=x='{x}':y='{y}':eval=frame:eof_action=pass:"
                                     f"enable='between(t,{fn(em)},{fn(ate)})'", prefixo="ov")
             if s.volume > 0 and s.info.tem_audio and not s.info.eh_imagem:
                 ms = round(em * 1000)
                 sons.append(self._add([f"{idx}:a"], [
-                    "asetpts=PTS-STARTPTS", f"aresample={TAXA}",
+                    f"aresample={TAXA}:async=1:first_pts=0",
                     "aformat=sample_fmts=fltp:channel_layouts=stereo", f"volume={fn(s.volume)}",
                     f"atrim=duration={fn(vis)}", f"adelay=delays={ms}:all=1"], prefixo="sa", tipo="a"))
         return v
@@ -379,7 +392,7 @@ class Compilador:
                 print(f"aviso: audios[{k}] não tem nada depois do início (ignorado)", file=sys.stderr)
                 continue
             idx = self._entrada(["-ss", fn(au.inicio), "-t", fn(trecho), "-i", au.arquivo])
-            f = ["asetpts=PTS-STARTPTS", f"aresample={TAXA}", "aformat=sample_fmts=fltp:channel_layouts=stereo"]
+            f = [f"aresample={TAXA}:async=1:first_pts=0", "aformat=sample_fmts=fltp:channel_layouts=stereo"]
             if au.repetir and trecho < disponivel:
                 f.append(f"aloop=loop=-1:size={math.ceil(trecho * TAXA)}")
                 tam = disponivel

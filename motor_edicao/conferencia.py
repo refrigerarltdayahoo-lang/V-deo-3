@@ -39,8 +39,8 @@ class Relatorio:
 
 def _pcm(arquivo: str, taxa: int = 48000):
     import numpy as np
-    proc = subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-i", arquivo, "-vn", "-ac", "1", "-ar", str(taxa),
-                           "-f", "f32le", "-"], capture_output=True)
+    proc = subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-i", arquivo, "-vn", "-ac", "1",
+                           "-af", f"aresample={taxa}:async=1:first_pts=0", "-f", "f32le", "-"], capture_output=True)
     return np.frombuffer(proc.stdout, np.float32)
 
 
@@ -106,8 +106,30 @@ def _salto_vem_do_original(projeto: Projeto, saida_pcm, t0: float, t1: float) ->
 def _pcm_trecho(arquivo: str, inicio: float, dur: float):
     import numpy as np
     proc = subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-ss", fn(max(0.0, inicio)), "-t", fn(dur), "-i",
-                           arquivo, "-vn", "-ac", "1", "-ar", "48000", "-f", "f32le", "-"], capture_output=True)
+                           arquivo, "-vn", "-ac", "1", "-af", "aresample=48000:async=1:first_pts=0", "-f", "f32le", "-"],
+                          capture_output=True)
     return np.frombuffer(proc.stdout, np.float32)
+
+
+def _no_vale(arquivo: str, t: float) -> bool:
+    """O corte cai num vale de energia (junção entre sílabas) e não no meio de um som?"""
+    import numpy as np
+    x = _pcm_trecho(arquivo, t - 0.2, 0.4)
+    if len(x) < 48000 * 0.3:
+        return True
+    q = 480  # 10 ms
+    e = np.array([20 * np.log10(np.sqrt(np.mean(x[i:i + q] ** 2)) + 1e-9) for i in range(0, len(x) - q + 1, q)])
+    centro = len(e) // 2
+    aqui = e[max(0, centro - 2):centro + 3].min()
+    perto = e[max(0, centro - 15):centro + 16]
+    if aqui <= perto.min() + 6 and aqui <= np.median(perto) - 6:
+        return True
+    # ou está numa pausa: bem abaixo do nível da fala em volta (±1 s)
+    largo = _pcm_trecho(arquivo, t - 1.0, 2.0)
+    if len(largo) < q * 20:
+        return False
+    el = np.array([20 * np.log10(np.sqrt(np.mean(largo[i:i + q] ** 2)) + 1e-9) for i in range(0, len(largo) - q + 1, q)])
+    return aqui <= np.percentile(el, 90) - 24
 
 
 def _dentro(a: float, b: float, intervalos) -> bool:
@@ -209,8 +231,13 @@ def conferir(projeto: Projeto, arquivo: str, retranscrever: bool = True, folha: 
     # ---------------------------------------------------------------- fala
     from . import fala
     linha = projeto.linha()
-    ruins = []
-    for k, (c, (ini, fim)) in enumerate(zip(projeto.clipes, linha)):
+    ruins, entre_palavras = [], 0
+    clipes = projeto.clipes
+
+    def continuo(x, y):     # som contínuo: y começa onde x termina no mesmo arquivo (só troca de zoom)
+        return x.arquivo == y.arquivo and abs(x.fim - y.inicio) < 0.002 and x.velocidade == y.velocidade
+
+    for k, (c, (ini, fim)) in enumerate(zip(clipes, linha)):
         if c.mudo or c.info.eh_imagem:
             continue
         m = fala.mapa(c.arquivo)
@@ -219,14 +246,23 @@ def conferir(projeto: Projeto, arquivo: str, retranscrever: bool = True, folha: 
         for lado, t, t_out in (("inicio", c.inicio, ini), ("fim", c.fim, fim)):
             if (lado == "inicio" and t < 0.05) or (lado == "fim" and t > c.info.duracao - 0.05):
                 continue
+            if (lado == "inicio" and k and continuo(clipes[k - 1], c)) or \
+                    (lado == "fim" and k + 1 < len(clipes) and continuo(c, clipes[k + 1])):
+                continue
             _, motivo = m.ajustar_corte(t, lado)
-            if motivo:
+            if not motivo:
+                continue
+            # a transcrição erra o tempo das palavras por ~0,1 s; o som decide: corte em vale = junção
+            if not _no_vale(c.arquivo, t):
                 ruins.append(f"clipe {k} ({c.rotulo or os.path.basename(c.arquivo)}) {lado} em {fmt_tempo(t_out)}")
+            else:
+                entre_palavras += 1
     if ruins:
         for x in ruins:
             r.add(ERRO, "fala", f"corte dentro de palavra: {x}")
     else:
-        r.add(OK, "fala", "nenhum corte cai dentro de palavra")
+        extra = f" ({entre_palavras} corte(s) proposital(is) na fronteira entre duas palavras)" if entre_palavras else ""
+        r.add(OK, "fala", "nenhum corte cai dentro de palavra" + extra)
 
     esperadas = projeto.palavras_saida()
     if retranscrever and esperadas:

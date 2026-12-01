@@ -177,7 +177,8 @@ def estalos(arquivo: str) -> list[tuple[float, float]]:
             return [tuple(x) for x in json.load(f)]
     import subprocess
     proc = subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-i", arquivo, "-vn", "-ac", "1", "-ar", "48000",
-                           "-af", "highpass=f=2500", "-f", "f32le", "-"], capture_output=True)
+                           "-af", transcricao.ALINHAR_AUDIO.format(taxa=48000) + ",highpass=f=2500", "-f", "f32le", "-"],
+                          capture_output=True)
     sinal = np.frombuffer(proc.stdout, np.float32)
     passo = 240  # 5 ms
     n = len(sinal) // passo
@@ -191,6 +192,37 @@ def estalos(arquivo: str) -> list[tuple[float, float]]:
     with open(cache, "w") as f:
         json.dump(picos, f)
     return picos
+
+
+def vale_mais_proximo(arquivo: str, t: float, raio: float = 0.12, antes: float | None = None,
+                      depois: float | None = None) -> float:
+    """Instante de menor energia perto de t (junção entre sílabas): bom lugar para cortar fala corrida.
+
+    antes/depois limitam a busca (ex.: o fim de um trecho removido só pode andar para frente).
+    """
+    import subprocess
+    import numpy as np
+    proc = subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-ss", f"{max(0.0, t - raio - 0.02):.3f}",
+                           "-t", f"{2 * raio + 0.04:.3f}", "-i", arquivo, "-vn", "-ac", "1",
+                           "-af", transcricao.ALINHAR_AUDIO.format(taxa=16000), "-f", "f32le", "-"],
+                          capture_output=True)
+    x = np.frombuffer(proc.stdout, np.float32)
+    q = 160  # 10 ms
+    if len(x) < 4 * q:
+        return t
+    e = np.array([np.mean(x[i:i + q] ** 2) for i in range(0, len(x) - q + 1, q // 2)])
+    e = np.convolve(e, np.ones(3) / 3, mode="same")
+    base = max(0.0, t - raio - 0.02)
+    tempos = base + (np.arange(len(e)) * (q // 2) + q / 2) / 16000
+    validos = np.abs(tempos - t) <= raio          # só dentro da janela pedida (sem a margem de leitura)
+    if antes is not None:
+        validos &= tempos <= t + antes
+    if depois is not None:
+        validos &= tempos >= t - depois
+    if not validos.any():
+        return t
+    k = int(np.argmin(np.where(validos, e, np.inf)))
+    return round(float(tempos[k]), 3)
 
 
 def _unir(regioes: list[tuple[float, float]]) -> list[tuple[float, float]]:

@@ -1,0 +1,67 @@
+{
+  "_sobre": "Estilo para vídeo falado de selfie (Reels/Shorts/TikTok de criador): sem pausas, zoom alternado a cada corte, legenda grossa de 2-3 palavras com destaque, cartões que aparecem com pop e som, sem marca d'água. RASCUNHO: montado com as convenções desse formato porque o Reels de referência ainda não pôde ser baixado. Quando o vídeo de referência chegar: python3 -m motor_edicao analisar-referencia <arquivo> e ajustar os números abaixo.",
+  "_referencia": "https://www.instagram.com/reel/DfC0FXtJPtv/ (pendente)",
+  "saida": {
+    "formato": "vertical",
+    "qualidade": "alta",
+    "tratar_voz": true,
+    "lufs": -14
+  },
+  "clipe": {
+    "marca_dagua": "auto",
+    "cor": {
+      "contraste": 1.06,
+      "saturacao": 1.12,
+      "brilho": 0.01
+    }
+  },
+  "cortes": {
+    "cortar_pausas": true,
+    "pausa_minima": 0.28,
+    "folga": 0.07,
+    "zoom_alternado": [
+      1.0,
+      1.14
+    ],
+    "zoom_lento": 0.03,
+    "trocar_zoom_a_cada": 3.5,
+    "ancora_zoom": [
+      0.5,
+      0.32
+    ]
+  },
+  "legendas": {
+    "automatico": true,
+    "estilo": {
+      "fonte": "Inter Black",
+      "tamanho": 84,
+      "cor": "branco",
+      "destaque": "#FFE14D",
+      "contorno": 9,
+      "sombra": 3,
+      "posicao": [
+        0.5,
+        0.775
+      ],
+      "maiusculas": true,
+      "palavra_por_palavra": true,
+      "max_palavras": 3,
+      "max_caracteres": 16,
+      "animacao": "pop"
+    }
+  },
+  "sobreposicoes": {
+    "animacao": "pop",
+    "som": "pop",
+    "volume_som": 0.55
+  },
+  "textos": {
+    "fonte": "Inter Black",
+    "animacao": "pop",
+    "contorno": 9
+  },
+  "_notas_de_ajuste": [
+    "legenda na altura da camiseta (0.775): em selfie de baixo para cima o rosto fica baixo e 0.66 cobria a boca",
+    "blocos de até 16 letras para caber numa linha só"
+  ]
+}
