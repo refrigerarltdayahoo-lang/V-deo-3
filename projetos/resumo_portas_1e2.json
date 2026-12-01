@@ -1,0 +1,39 @@
+{
+  "_sobre": "Exemplo: resumo das partes 1 e 2 de 100 PORTAS em um Short de ~45s. Renderize com: python3 -m motor_edicao renderizar projetos/resumo_portas_1e2.json",
+  "saida": {
+    "arquivo": "saida/resumo_portas_1e2.mp4",
+    "formato": "vertical",
+    "qualidade": "alta"
+  },
+  "clipes": [
+    {"rotulo": "P1 esconderijos", "arquivo": "../video_final/portas01_final.mp4", "inicio": 25.6, "fim": 29.2,
+     "zoom": {"de": 1.0, "para": 1.08}, "fade_entrada": 0.2},
+    {"rotulo": "P1 decisão", "arquivo": "../video_final/portas01_final.mp4", "inicio": 31.8, "fim": 37.0,
+     "transicao": {"tipo": "dissolver", "duracao": 0.3}},
+    {"rotulo": "P1 escolhe logo", "arquivo": "../video_final/portas01_final.mp4", "inicio": 39.8, "fim": 42.5,
+     "zoom": 1.15, "transicao": "flash"},
+    {"rotulo": "P2 escolheram Luna", "arquivo": "../video_final/portas02_final.mp4", "inicio": 8.0, "fim": 11.8},
+    {"rotulo": "P2 Rafa fica", "arquivo": "../video_final/portas02_final.mp4", "inicio": 16.8, "fim": 24.0,
+     "transicao": {"tipo": "preto", "duracao": 0.4}},
+    {"rotulo": "P2 pessoa errada", "arquivo": "../video_final/portas02_final.mp4", "inicio": 62.8, "fim": 74.6,
+     "zoom": {"de": 1.0, "para": 1.06}},
+    {"rotulo": "P2 tem algo atrás", "arquivo": "../video_final/portas02_final.mp4", "inicio": 91.0, "fim": 96.0,
+     "zoom": {"de": 1.0, "para": 1.2}, "ancora": [0.5, 0.35], "transicao": {"tipo": "preto", "duracao": 0.5}},
+    {"rotulo": "P2 votação", "arquivo": "../video_final/portas02_final.mp4", "inicio": 102.0, "fim": 109.0,
+     "fade_saida": 0.4}
+  ],
+  "sobreposicoes": [
+    {"arquivo": "../video_final/canal/foto_perfil_adrian.png", "posicao": "baixo-direita", "largura": 150,
+     "margem": 40, "redondo": true, "opacidade": 0.95, "em": 0.5, "ate": 38, "fade": 0.4}
+  ],
+  "textos": [
+    {"texto": "RESUMO", "em": 0.15, "ate": 3.2, "posicao": [0.5, 0.17], "tamanho": 120,
+     "cor": "amarelo", "contorno": 9, "animacao": "pop"},
+    {"texto": "100 PORTAS · PARTES 1 E 2", "em": 0.35, "ate": 3.2, "posicao": [0.5, 0.235], "tamanho": 52,
+     "fonte": "Inter", "negrito": true, "caixa": "#000000B4", "animacao": "subir"},
+    {"texto": "NA PARTE 2…", "em": 11.55, "ate": 13.5, "posicao": [0.5, 0.555], "tamanho": 70,
+     "caixa": "#D62828E6", "animacao": "pop"},
+    {"texto": "PARTE 3 EM BREVE", "em": 40.0, "ate": 44.6, "posicao": [0.5, 0.80], "tamanho": 70,
+     "cor": "amarelo", "animacao": "pop"}
+  ]
+}

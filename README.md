@@ -11,3 +11,15 @@ e só existem dois armários para três pessoas. Voto: **A · LUNA** ou **B · R
 `video_final/portas02_final.mp4` (112 s, com vozes). O público escolheu a Luna. O Rafa fica para trás,
 alguém bate na porta 13, uma escrita na porta 20 e uma mensagem de um número desconhecido. Voto: **A · VOLTAR**
 para salvar o Rafa ou **B · CONTINUAR** com a Luna até a porta 100.
+
+## Motor de edição
+
+`motor_edicao/` edita vídeos prontos a partir de um projeto `.json`: cortes, transições,
+velocidade, zoom, textos, legendas palavra por palavra, música que abaixa com a voz,
+narração, logo e corte automático de silêncio. Não gera animação.
+
+```bash
+python3 -m motor_edicao renderizar projetos/resumo_portas_1e2.json
+```
+
+Guia completo em [MOTOR_EDICAO.md](MOTOR_EDICAO.md).

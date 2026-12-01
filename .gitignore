@@ -1,0 +1,5 @@
+# vídeos gerados pelo motor de edição (não versionar)
+saida/
+**/saida/
+__pycache__/
+*.pyc

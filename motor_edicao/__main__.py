@@ -1,0 +1,152 @@
+"""Linha de comando do motor de edição.
+
+    python3 -m motor_edicao renderizar projetos/meu_video.json
+    python3 -m motor_edicao renderizar projetos/meu_video.json --previa
+    python3 -m motor_edicao linha projetos/meu_video.json
+    python3 -m motor_edicao info video.mp4
+    python3 -m motor_edicao novo projetos/novo.json --video bruto.mp4
+    python3 -m motor_edicao silencios bruto.mp4 -o projetos/sem_silencio.json
+    python3 -m motor_edicao quadros saida/meu_video.mp4
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+
+from . import ferramentas
+from .compilador import renderizar
+from .midia import sondar
+from .projeto import FORMATOS, carregar
+from .util import ErroProjeto, fmt_tempo, tempo
+
+
+def _cmd_renderizar(args) -> None:
+    projeto = carregar(args.projeto)
+    de = tempo(args.de, "--de") if args.de else None
+    ate = tempo(args.ate, "--ate") if args.ate else None
+    s = projeto.saida
+    modo = "PRÉVIA (metade da resolução)" if args.previa else f"{s.largura}x{s.altura}"
+    print(f"{os.path.basename(args.projeto)}: {len(projeto.clipes)} clipes, "
+          f"{fmt_tempo(projeto.duracao)}, {modo}", file=sys.stderr)
+    renderizar(projeto, args.saida, previa=args.previa, de=de, ate=ate,
+               mostrar_comando=args.mostrar_comando)
+
+
+def _cmd_linha(args) -> None:
+    ferramentas.imprimir_linha_do_tempo(carregar(args.projeto))
+
+
+def _cmd_info(args) -> None:
+    for arquivo in args.arquivos:
+        i = sondar(os.path.abspath(arquivo))
+        partes = []
+        if i.eh_imagem:
+            partes.append(f"imagem {i.largura}x{i.altura}")
+        else:
+            partes.append(f"{fmt_tempo(i.duracao)} ({i.duracao:.2f}s)")
+            if i.tem_video:
+                partes.append(f"{i.largura}x{i.altura} {i.fps:.2f} fps")
+            partes.append("com áudio" if i.tem_audio else "sem áudio")
+        print(f"{arquivo}: {', '.join(partes)}")
+
+
+def _salvar_json(caminho: str, dados: dict, forcar: bool) -> None:
+    if os.path.exists(caminho) and not forcar:
+        raise ErroProjeto(f"{caminho} já existe (use --forcar para sobrescrever)")
+    os.makedirs(os.path.dirname(os.path.abspath(caminho)), exist_ok=True)
+    with open(caminho, "w", encoding="utf-8") as f:
+        json.dump(dados, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+
+
+def _cmd_novo(args) -> None:
+    dados = ferramentas.projeto_novo(args.projeto, args.video or [], args.formato, args.musica)
+    _salvar_json(args.projeto, dados, args.forcar)
+    print(f"projeto criado: {args.projeto}")
+
+
+def _cmd_silencios(args) -> None:
+    saida = args.saida or os.path.splitext(args.video)[0] + "_sem_silencio.json"
+    dados, original, final = ferramentas.projeto_sem_silencios(
+        args.video, saida, formato=args.formato, zoom_alternado=args.zoom_alternado,
+        limiar_db=args.limiar, minimo=args.minimo, margem=args.margem)
+    _salvar_json(saida, dados, args.forcar)
+    print(f"{len(dados['clipes'])} trechos com fala. {fmt_tempo(original)} -> {fmt_tempo(final)} "
+          f"(tirou {fmt_tempo(original - final)} de silêncio)")
+    print(f"projeto salvo em {saida}")
+
+
+def _cmd_quadros(args) -> None:
+    arquivo = os.path.abspath(args.video)
+    saida = args.saida or os.path.splitext(arquivo)[0] + ("_quadro.png" if args.em else "_quadros.png")
+    em = tempo(args.em, "--em") if args.em else None
+    ferramentas.folha_de_quadros(arquivo, saida, n=args.n, largura=args.largura, em=em)
+    print(saida)
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(prog="python3 -m motor_edicao",
+                                 description="Motor de edição de vídeo (projeto JSON -> vídeo final).")
+    sub = ap.add_subparsers(dest="comando", required=True)
+
+    p = sub.add_parser("renderizar", help="gera o vídeo final a partir do projeto")
+    p.add_argument("projeto")
+    p.add_argument("-o", "--saida", help="arquivo de saída (padrão: saida.arquivo do projeto)")
+    p.add_argument("--previa", action="store_true", help="metade da resolução, bem mais rápido")
+    p.add_argument("--de", help="renderiza só a partir deste tempo do vídeo final")
+    p.add_argument("--ate", help="renderiza só até este tempo do vídeo final")
+    p.add_argument("--mostrar-comando", action="store_true", help="mostra o comando do ffmpeg")
+    p.set_defaults(func=_cmd_renderizar)
+
+    p = sub.add_parser("linha", help="mostra a linha do tempo (onde cada clipe cai no vídeo final)")
+    p.add_argument("projeto")
+    p.set_defaults(func=_cmd_linha)
+
+    p = sub.add_parser("info", help="duração, resolução e fps de arquivos")
+    p.add_argument("arquivos", nargs="+")
+    p.set_defaults(func=_cmd_info)
+
+    p = sub.add_parser("novo", help="cria um projeto inicial")
+    p.add_argument("projeto")
+    p.add_argument("--video", action="append", help="vídeo(s) para a trilha principal (pode repetir)")
+    p.add_argument("--musica")
+    p.add_argument("--formato", default="vertical", choices=sorted(FORMATOS))
+    p.add_argument("--forcar", action="store_true")
+    p.set_defaults(func=_cmd_novo)
+
+    p = sub.add_parser("silencios", help="corta os silêncios de um vídeo falado (gera um projeto)")
+    p.add_argument("video")
+    p.add_argument("-o", "--saida", help="projeto .json a criar")
+    p.add_argument("--limiar", type=float, default=-35, help="volume (dB) abaixo do qual é silêncio [-35]")
+    p.add_argument("--minimo", type=float, default=0.5, help="silêncio mínimo para cortar, em s [0.5]")
+    p.add_argument("--margem", type=float, default=0.12, help="folga mantida antes/depois da fala [0.12]")
+    p.add_argument("--zoom-alternado", type=float, help="zoom nos trechos pares (ex: 1.12) p/ disfarçar cortes")
+    p.add_argument("--formato", default="vertical", choices=sorted(FORMATOS))
+    p.add_argument("--forcar", action="store_true")
+    p.set_defaults(func=_cmd_silencios)
+
+    p = sub.add_parser("quadros", help="imagem com vários quadros do vídeo (para conferir)")
+    p.add_argument("video")
+    p.add_argument("-o", "--saida")
+    p.add_argument("--n", type=int, default=8, help="quantos quadros [8]")
+    p.add_argument("--largura", type=int, default=270, help="largura de cada quadro [270]")
+    p.add_argument("--em", help="um quadro só, neste tempo")
+    p.set_defaults(func=_cmd_quadros)
+
+    args = ap.parse_args(argv)
+    try:
+        args.func(args)
+    except ErroProjeto as e:
+        print(f"erro: {e}", file=sys.stderr)
+        return 1
+    except KeyboardInterrupt:
+        print("\ncancelado", file=sys.stderr)
+        return 130
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
