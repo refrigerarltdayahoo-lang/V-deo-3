@@ -379,6 +379,31 @@ class TestMotor(unittest.TestCase):
         self.assertNotIn("três", texto)                         # está gigante atrás, não repete na legenda
         self.assertEqual(p.graficos["cartoes"][0]["ate"], p.duracao)   # cartão sem fim vai até o fim
 
+    def test_trilha_composta_e_troca_so_do_audio(self):
+        import numpy as np
+        from motor_edicao.compilador import renderizar_so_audio
+        from motor_edicao.musica import compor
+        mix = compor(4.0, "leve")
+        self.assertGreater(len(mix), 4.0 * 48000)
+        final = np.abs(mix[int(3.4 * 48000):int(4.0 * 48000)]).max()
+        self.assertGreater(final, 0.1)                      # o acorde final soa até o último quadro
+        dados = {"clipes": [{"arquivo": "horiz.mp4", "fim": 3, "respeitar_fala": False}],
+                 "audios": [{"trilha": {"clima": "suspense"}, "volume": 0.3}]}
+        p = self.projeto(dict(dados), "trilha.json")
+        self.assertEqual(p.audios[0].tipo, "musica")        # abaixa sozinha com a voz
+        saida = self.render(p)
+        video_antes = subprocess.run(["ffmpeg", "-v", "error", "-i", saida, "-map", "0:v", "-c", "copy", "-f", "md5", "-"],
+                                     capture_output=True, text=True).stdout
+        dados["audios"][0]["volume"] = 0.05                 # "abaixa a música": troca só o áudio
+        p2 = self.projeto(dados, "trilha.json")
+        renderizar_so_audio(p2, saida, silencioso=True)
+        video_depois = subprocess.run(["ffmpeg", "-v", "error", "-i", saida, "-map", "0:v", "-c", "copy", "-f", "md5", "-"],
+                                      capture_output=True, text=True).stdout
+        self.assertEqual(video_antes, video_depois)         # imagem intacta (copiada, sem reencodar)
+        info = sondar(saida)
+        self.assertTrue(info.tem_audio)
+        self.assertAlmostEqual(info.duracao, 3.0, delta=0.1)
+
     def test_remotion_desenha_um_quadro(self):
         from motor_edicao import remotion
         if not remotion.disponivel()[0]:

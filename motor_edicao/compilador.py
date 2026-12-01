@@ -525,7 +525,11 @@ def medir_volume(wav: str) -> tuple[float | None, float | None]:
 
 
 def _finalizar_audio(mix: str, final: str, projeto: Projeto) -> str:
-    """Ganho fixo até o alvo de loudness + limitador de picos (sem compressão que 'bombeia')."""
+    """Ganho fixo até o alvo de loudness + limitador de picos (sem compressão que 'bombeia').
+
+    Depois confere o pico verdadeiro do AAC de verdade (o encoder passa um pouco dos picos em
+    transientes) e, se passar de -1 dBTP, desce o ganho na medida exata e refaz.
+    """
     s = projeto.saida
     ganho = 0.0
     lufs, pico = medir_volume(mix)
@@ -533,13 +537,23 @@ def _finalizar_audio(mix: str, final: str, projeto: Projeto) -> str:
         ganho = s.lufs - lufs
         if pico is not None:   # no máximo 9 dB de limitação em picos curtos (impacto, explosão)
             ganho = min(ganho, 20 * math.log10(LIMITE_PICO) + 9 - pico)
-    # limitador com 4x de amostragem: pega os picos entre amostras (pico verdadeiro)
-    filtro = (f"volume={ganho:.2f}dB,aresample={TAXA * 4},"
-              f"alimiter=limit={LIMITE_PICO}:level=false:attack=4:release=60:latency=1,aresample={TAXA}")
-    proc = subprocess.run(["ffmpeg", "-hide_banner", "-v", "error", "-y", "-nostdin", "-i", mix, "-af", filtro,
-                           "-c:a", "pcm_f32le", final], capture_output=True, text=True)
-    if proc.returncode != 0:
-        raise ErroProjeto("falha ao finalizar o áudio: " + proc.stderr.strip()[-400:])
+    teste = final + ".teste.m4a"
+    for _ in range(3):
+        filtro = (f"volume={ganho:.2f}dB,aresample={TAXA * 4},"
+                  f"alimiter=limit={LIMITE_PICO}:level=false:attack=4:release=60:latency=1,aresample={TAXA}")
+        proc = subprocess.run(["ffmpeg", "-hide_banner", "-v", "error", "-y", "-nostdin", "-i", mix, "-af", filtro,
+                               "-c:a", "pcm_f32le", final], capture_output=True, text=True)
+        if proc.returncode != 0:
+            raise ErroProjeto("falha ao finalizar o áudio: " + proc.stderr.strip()[-400:])
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", final, "-c:a", "aac", "-b:a", f"{s.audio_kbps}k",
+                        "-ar", str(TAXA), "-cutoff", "18000" if s.audio_kbps >= 256 else "17000", teste],
+                       capture_output=True)
+        _, pico_aac = medir_volume(teste)
+        if pico_aac is None or pico_aac <= -1.0:
+            break
+        ganho -= pico_aac + 1.3
+    if os.path.exists(teste):
+        os.remove(teste)
     return final
 
 
@@ -654,6 +668,39 @@ def renderizar(projeto: Projeto, arquivo: str | None = None, previa: bool = Fals
                 print(f"  clipe {k}: interface fixa preservada no zoom ({len(caixas)} elemento(s))",
                       file=sys.stderr)
             print(f"  pronto em {time.time() - inicio:.1f}s -> {arquivo}", file=sys.stderr)
+        return arquivo
+    finally:
+        comp.limpar()
+
+
+def renderizar_so_audio(projeto: Projeto, arquivo: str | None = None, silencioso: bool = False) -> str:
+    """Refaz só o áudio (música, volumes, efeitos) e troca no vídeo já pronto, sem refazer a imagem."""
+    from .midia import sondar
+    arquivo = os.path.abspath(arquivo or projeto.saida.arquivo)
+    if not os.path.isfile(arquivo):
+        raise ErroProjeto(f"{arquivo} ainda não existe: renderize o vídeo inteiro uma vez antes")
+    info = sondar(arquivo)
+    if abs(info.duracao - projeto.duracao) > 0.1:
+        raise ErroProjeto(f"o vídeo pronto tem {info.duracao:.2f}s e o projeto {projeto.duracao:.2f}s: "
+                          "a montagem mudou, renderize o vídeo inteiro")
+    comp = Compilador(projeto)
+    try:
+        comp.montar()
+        log = os.path.join(comp.temp, "ffmpeg.log")
+        mix, wav = os.path.join(comp.temp, "mix.wav"), os.path.join(comp.temp, "final.wav")
+        _rodar(comp.cmd_audio(mix), log, projeto.duracao, silencioso, "áudio      ")
+        _finalizar_audio(mix, wav, projeto)
+        s = projeto.saida
+        tmp = os.path.join(comp.temp, "novo.mp4")
+        proc = subprocess.run(["ffmpeg", "-v", "error", "-y", "-nostdin", "-i", arquivo, "-i", wav, "-map", "0:v",
+                               "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", f"{s.audio_kbps}k", "-ar", str(TAXA),
+                               "-cutoff", "18000" if s.audio_kbps >= 256 else "17000", "-shortest",
+                               "-movflags", "+faststart", tmp], capture_output=True, text=True)
+        if proc.returncode != 0:
+            raise ErroProjeto("falha ao trocar o áudio: " + proc.stderr.strip()[-300:])
+        shutil.move(tmp, arquivo)
+        if not silencioso:
+            print(f"  áudio trocado -> {arquivo}", file=sys.stderr)
         return arquivo
     finally:
         comp.limpar()

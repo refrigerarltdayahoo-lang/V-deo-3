@@ -31,6 +31,10 @@ def _cmd_renderizar(args) -> None:
     modo = "PRÉVIA (metade da resolução)" if args.previa else f"{s.largura}x{s.altura}"
     print(f"{os.path.basename(args.projeto)}: {len(projeto.clipes)} clipes, "
           f"{fmt_tempo(projeto.duracao)}, {modo}", file=sys.stderr)
+    if args.so_audio:
+        from .compilador import renderizar_so_audio
+        renderizar_so_audio(projeto, args.saida)
+        return
     renderizar(projeto, args.saida, previa=args.previa, de=de, ate=ate,
                mostrar_comando=args.mostrar_comando)
 
@@ -205,6 +209,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--de", help="renderiza só a partir deste tempo do vídeo final")
     p.add_argument("--ate", help="renderiza só até este tempo do vídeo final")
     p.add_argument("--mostrar-comando", action="store_true", help="mostra o comando do ffmpeg")
+    p.add_argument("--so-audio", action="store_true",
+                   help="refaz só o áudio (música, volumes) no vídeo já pronto, sem refazer a imagem")
     p.set_defaults(func=_cmd_renderizar)
 
     p = sub.add_parser("linha", help="mostra a linha do tempo (onde cada clipe cai no vídeo final)")

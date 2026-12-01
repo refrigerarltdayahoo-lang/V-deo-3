@@ -8,6 +8,10 @@
      "remover": [[26.93, 28.6]],
      "_nota": "começa em 'Fala galera' (antes eram instruções para o editor); tira a gaguejada, a repetição e a fala fora do roteiro"}
   ],
+  "audios": [
+    {"trilha": {"clima": "leve", "bpm": 100}, "volume": 0.2, "fade_entrada": 0.3,
+     "_nota": "trilha original composta pelo motor (o Music API do ElevenLabs não funciona no plano grátis); abaixa sozinha quando ele fala"}
+  ],
   "legendas": {
     "correcoes": {"Cláudio": "Claude", "Cloud": "Claude", "cloud": "Claude", "de uma rápida": "de forma rápida",
                   "editáveis": "editados", "comenta,": "comenta"}

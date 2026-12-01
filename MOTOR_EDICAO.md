@@ -36,6 +36,7 @@ python3 -m motor_edicao conferir projetos/x.json           # confere o arquivo q
 python3 -m motor_edicao renderizar projetos/meu_video.json            # vídeo final
 python3 -m motor_edicao renderizar projetos/meu_video.json --previa   # metade da resolução, rápido
 python3 -m motor_edicao renderizar projetos/meu_video.json --de 10 --ate 20   # só um trecho
+python3 -m motor_edicao renderizar projetos/meu_video.json --so-audio   # mexeu só em áudio/música: troca o som sem refazer a imagem
 python3 -m motor_edicao conferir projetos/meu_video.json [video.mp4] [--previa p.mp4] [--rapido]
 python3 -m motor_edicao linha projetos/meu_video.json      # onde cada clipe cai no vídeo final
 python3 -m motor_edicao falas projetos/meu_video.json      # falas do vídeo final com tempos
@@ -131,6 +132,7 @@ A transição sobrepõe os dois clipes, então o vídeo fica mais curto pela dur
 |---|---|---|
 | `arquivo` | — | mp3, wav, m4a, ou até um vídeo (usa o som dele) |
 | `som` | — | no lugar de `arquivo`: som sintetizado (`grave`, `zumbido`, `sugar`, `devolver`, `explosao`, `whoosh`, `pop`) |
+| `trilha` | — | no lugar de `arquivo`: música original composta pelo motor, do tamanho exato do vídeo (intro, groove, subida no terço final e acorde final no último quadro). `{"clima": "leve"\|"animado"\|"suspense", "bpm": 100, "semente": 1}` (troque a `semente` para outra variação). Sem serviço pago. |
 | `tipo` | `musica` | `musica` · `voz` (narração, ex. ElevenLabs) · `efeito` |
 | `em` | `0` | quando começa no vídeo final |
 | `ate` | fim do vídeo | quando para |

@@ -733,13 +733,18 @@ def _ler_audio(a, i: int, arq, t: Tempos) -> Audio:
     onde = f"audios[{i}]"
     if isinstance(a, str):
         a = {"arquivo": a}
-    _conferir_chaves(a, {"arquivo", "som", "tipo", "em", "inicio", "fim", "ate", "volume", "repetir",
+    _conferir_chaves(a, {"arquivo", "som", "trilha", "tipo", "em", "inicio", "fim", "ate", "volume", "repetir",
                          "fade", "fade_entrada", "fade_saida", "abaixar_com_voz", "trechos", "nome",
                          "intensidade", "duracao"}, onde)
     if a.get("som"):
         from .sons import arquivo_som
         caminho = arquivo_som(str(a["som"]), a, onde)
         tipo_padrao = "efeito"
+    elif a.get("trilha"):
+        from .musica import arquivo_trilha
+        opcoes = a["trilha"] if isinstance(a["trilha"], dict) else {"clima": str(a["trilha"])}
+        caminho = arquivo_trilha(opcoes, t.p.duracao, f"{onde}.trilha")
+        tipo_padrao = "musica"
     else:
         caminho = arq(a.get("arquivo"), onde)
         tipo_padrao = "musica"

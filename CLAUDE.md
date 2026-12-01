@@ -25,4 +25,6 @@
   onde cada clipe cai.
 - Vídeos prontos vão para `video_pronto/` (fora do git). Só versione um vídeo em `video_final/` se o
   usuário pedir. Render com camada Remotion leva ~5 min para 30 s; use `--previa` para rascunho.
+- Música de fundo: `"audios": [{"trilha": {"clima": "leve"}, "volume": 0.2}]` (composta pelo motor, sem
+  serviço pago; abaixa sozinha com a voz). Mudou só áudio/música? `renderizar ... --so-audio` (não refaz a imagem).
 - Testes: `python3 -m unittest discover -s tests`.
