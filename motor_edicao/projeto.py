@@ -465,7 +465,7 @@ def _fade(d: dict, onde: str) -> tuple[float, float]:
 CHAVES_CLIPE = {"arquivo", "inicio", "fim", "duracao", "velocidade", "enquadrar", "ancora", "zoom",
                 "recorte", "girar", "espelhar", "reverso", "cor", "filtro", "lut", "volume", "mudo",
                 "fade", "fade_entrada", "fade_saida", "congelar", "transicao", "rotulo", "id",
-                "de_fala", "ate_fala", "depois_de", "respeitar_fala", "segurar", "antecipar",
+                "de_fala", "ate_fala", "depois_de", "respeitar_fala", "respeitar_cenas", "segurar", "antecipar",
                 "preservar_interface"}
 
 
@@ -538,6 +538,10 @@ def _ler_clipe(c, i: int, saida: Saida, arq) -> Clipe:
                 if motivo:
                     ajustes.append(f"fim {motivo}")
                     fim = novo
+        if c.get("respeitar_cenas", True) and not info.eh_imagem:
+            from .cenas import ajustar_a_cena
+            inicio, fim, extra = ajustar_a_cena(caminho, inicio, fim, fala=mapa if respeitar else None)
+            ajustes += extra
         if fim > info.duracao + 0.05:
             extra = fim - info.duracao
             congelar += extra

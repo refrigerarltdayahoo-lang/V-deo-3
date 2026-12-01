@@ -127,6 +127,18 @@ def _cmd_falas(args) -> None:
         print(f"[{fmt_tempo(linha[0].inicio)} - {fmt_tempo(linha[-1].fim)}] " + " ".join(p.texto for p in linha))
 
 
+def _cmd_conferir(args) -> None:
+    from .conferencia import conferir
+    projeto = carregar(args.projeto)
+    video = os.path.abspath(args.video or projeto.saida.arquivo)
+    if not os.path.isfile(video):
+        raise ErroProjeto(f"vídeo não encontrado: {video} (renderize antes)")
+    folha = os.path.splitext(video)[0] + "_cortes.png"
+    print(f"conferindo {video}...", file=sys.stderr)
+    rel = conferir(projeto, video, retranscrever=not args.rapido, folha=folha, previa=args.previa)
+    print(rel.texto())
+
+
 def _cmd_instalar(args) -> None:
     import subprocess as sp
     try:
@@ -197,6 +209,13 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("falas", help="falas do vídeo final com os tempos (para âncoras e legendas)")
     p.add_argument("projeto")
     p.set_defaults(func=_cmd_falas)
+
+    p = sub.add_parser("conferir", help="confere o vídeo exportado (imagem, áudio, fala, texto)")
+    p.add_argument("projeto")
+    p.add_argument("video", nargs="?", help="vídeo a conferir (padrão: saida.arquivo do projeto)")
+    p.add_argument("--previa", help="compara também com esta prévia")
+    p.add_argument("--rapido", action="store_true", help="não retranscreve o áudio exportado")
+    p.set_defaults(func=_cmd_conferir)
 
     p = sub.add_parser("instalar-transcricao", help="instala a transcrição local (faster-whisper + modelo)")
     p.set_defaults(func=_cmd_instalar)

@@ -28,7 +28,7 @@ from .util import ErroProjeto, cor_ff, fmt_tempo, fn
 
 TAXA = 48000          # áudio sempre em 48 kHz estéreo
 MICRO_FADE = 0.012    # s; tira o estalo dos cortes secos sem engolir som
-LIMITE_PICO = 0.80    # ~ -1.9 dBFS antes do AAC
+LIMITE_PICO = 0.75    # ~ -2.5 dBFS antes do AAC (o AAC passa um pouco dos picos)
 
 FILTROS_COR = {
     "preto_e_branco": "hue=s=0",
@@ -480,7 +480,9 @@ class Compilador:
         s = self.p.saida
         preset, crf = ("veryfast", 26) if self.previa else (s.preset, s.crf)
         return ["-c:v", "libx264", "-preset", preset, "-crf", str(crf), "-pix_fmt", "yuv420p",
+                # cutoff: o encoder AAC do ffmpeg passa dos picos quando codifica agudos altos
                 "-r", str(self.F), "-c:a", "aac", "-b:a", f"{s.audio_kbps}k", "-ar", str(TAXA),
+                "-cutoff", "18000" if s.audio_kbps >= 256 else "17000",
                 "-movflags", "+faststart", "-shortest"]
 
     def grafo(self) -> str:
@@ -513,7 +515,9 @@ def _finalizar_audio(mix: str, final: str, projeto: Projeto) -> str:
         ganho = s.lufs - lufs
         if pico is not None:   # no máximo 6 dB de limitação nos picos
             ganho = min(ganho, 20 * math.log10(LIMITE_PICO) + 6 - pico)
-    filtro = (f"volume={ganho:.2f}dB,alimiter=limit={LIMITE_PICO}:level=false:attack=4:release=60:latency=1")
+    # limitador com 4x de amostragem: pega os picos entre amostras (pico verdadeiro)
+    filtro = (f"volume={ganho:.2f}dB,aresample={TAXA * 4},"
+              f"alimiter=limit={LIMITE_PICO}:level=false:attack=4:release=60:latency=1,aresample={TAXA}")
     proc = subprocess.run(["ffmpeg", "-hide_banner", "-v", "error", "-y", "-nostdin", "-i", mix, "-af", filtro,
                            "-c:a", "pcm_f32le", final], capture_output=True, text=True)
     if proc.returncode != 0:
