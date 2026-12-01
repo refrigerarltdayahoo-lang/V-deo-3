@@ -1,5 +1,5 @@
 {
-  "_sobre": "Exemplo: resumo das partes 1 e 2 de 100 PORTAS em um Short de ~45s. Renderize com: python3 -m motor_edicao renderizar projetos/resumo_portas_1e2.json",
+  "_sobre": "Exemplo: resumo das partes 1 e 2 de 100 PORTAS em um Short de ~45s. Renderize com: python3 -m motor_edicao renderizar projetos/resumo_portas_1e2.json. Os textos estão presos aos clipes (âncoras), então acompanham qualquer ajuste de corte.",
   "saida": {
     "arquivo": "saida/resumo_portas_1e2.mp4",
     "formato": "vertical",
@@ -24,16 +24,16 @@
   ],
   "sobreposicoes": [
     {"arquivo": "../video_final/canal/foto_perfil_adrian.png", "posicao": "baixo-direita", "largura": 150,
-     "margem": 40, "redondo": true, "opacidade": 0.95, "em": 0.5, "ate": 38, "fade": 0.4}
+     "margem": 40, "redondo": true, "opacidade": 0.95, "em": 0.5, "ate": {"clipe": "P2 votação"}, "fade": 0.4}
   ],
   "textos": [
-    {"texto": "RESUMO", "em": 0.15, "ate": 3.2, "posicao": [0.5, 0.17], "tamanho": 120,
+    {"texto": "RESUMO", "em": 0.15, "ate": {"clipe": "P1 esconderijos", "ponto": "fim", "mais": -0.4}, "posicao": [0.5, 0.17], "tamanho": 120,
      "cor": "amarelo", "contorno": 9, "animacao": "pop"},
-    {"texto": "100 PORTAS · PARTES 1 E 2", "em": 0.35, "ate": 3.2, "posicao": [0.5, 0.235], "tamanho": 52,
+    {"texto": "100 PORTAS · PARTES 1 E 2", "em": 0.35, "ate": {"clipe": "P1 esconderijos", "ponto": "fim", "mais": -0.4}, "posicao": [0.5, 0.235], "tamanho": 52,
      "fonte": "Inter", "negrito": true, "caixa": "#000000B4", "animacao": "subir"},
-    {"texto": "NA PARTE 2…", "em": 11.55, "ate": 13.5, "posicao": [0.5, 0.555], "tamanho": 70,
+    {"texto": "NA PARTE 2…", "em": {"clipe": "P2 escolheram Luna", "mais": 0.55}, "ate": {"clipe": "P2 escolheram Luna", "mais": 2.5}, "posicao": [0.5, 0.555], "tamanho": 70,
      "caixa": "#D62828E6", "animacao": "pop"},
-    {"texto": "PARTE 3 EM BREVE", "em": 40.0, "ate": 44.6, "posicao": [0.5, 0.80], "tamanho": 70,
+    {"texto": "PARTE 3 EM BREVE", "em": {"clipe": "P2 votação", "mais": 2.1}, "ate": {"clipe": "P2 votação", "ponto": "fim", "mais": -0.3}, "posicao": [0.5, 0.80], "tamanho": 70,
      "cor": "amarelo", "animacao": "pop"}
   ]
 }

@@ -87,6 +87,58 @@ def _cmd_quadros(args) -> None:
     print(saida)
 
 
+def _frases(palavras, pausa: float = 0.5):
+    """Agrupa palavras em linhas (quebra em pausa ou fim de frase) para mostrar na tela."""
+    linhas, atual = [], []
+    for p in palavras:
+        if atual and (p.inicio - atual[-1].fim > pausa or atual[-1].texto[-1:] in ".!?…"):
+            linhas.append(atual)
+            atual = []
+        atual.append(p)
+    if atual:
+        linhas.append(atual)
+    return linhas
+
+
+def _cmd_transcrever(args) -> None:
+    from .fala import mapa
+    m = mapa(os.path.abspath(args.arquivo))
+    if m is None:
+        raise ErroProjeto("análise de fala indisponível (python3 -m motor_edicao instalar-transcricao)")
+    palavras = m.palavras_confiaveis()
+    for linha in _frases(palavras):
+        print(f"[{fmt_tempo(linha[0].inicio)} - {fmt_tempo(linha[-1].fim)}] " + " ".join(p.texto for p in linha))
+        if args.palavras:
+            print("    " + " ".join(f"{p.texto}({p.inicio:.2f})" for p in linha))
+    if args.srt:
+        from .legendas import escrever_srt
+        from .projeto import ItemLegenda
+        escrever_srt([ItemLegenda(l[0].inicio, l[-1].fim, " ".join(p.texto for p in l)) for l in _frases(palavras)],
+                     args.srt)
+        print(f"legenda salva em {args.srt}")
+
+
+def _cmd_falas(args) -> None:
+    projeto = carregar(args.projeto)
+    palavras = projeto.palavras_saida()
+    if not palavras:
+        print("nenhuma fala transcrita no vídeo final")
+    for linha in _frases(palavras):
+        print(f"[{fmt_tempo(linha[0].inicio)} - {fmt_tempo(linha[-1].fim)}] " + " ".join(p.texto for p in linha))
+
+
+def _cmd_instalar(args) -> None:
+    import subprocess as sp
+    try:
+        import faster_whisper  # noqa: F401
+    except ImportError:
+        print("instalando faster-whisper (PyPI)...")
+        sp.run([sys.executable, "-m", "pip", "install", "--quiet", "--break-system-packages",
+                "faster-whisper", "opencv-python-headless"], check=True)
+    from .transcricao import instalar_modelo
+    print(f"modelo pronto em {instalar_modelo()}")
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="python3 -m motor_edicao",
                                  description="Motor de edição de vídeo (projeto JSON -> vídeo final).")
@@ -135,6 +187,19 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--largura", type=int, default=270, help="largura de cada quadro [270]")
     p.add_argument("--em", help="um quadro só, neste tempo")
     p.set_defaults(func=_cmd_quadros)
+
+    p = sub.add_parser("transcrever", help="mostra o que é falado num arquivo (com tempos)")
+    p.add_argument("arquivo")
+    p.add_argument("--palavras", action="store_true", help="mostra o tempo de cada palavra")
+    p.add_argument("--srt", help="salva também uma legenda .srt")
+    p.set_defaults(func=_cmd_transcrever)
+
+    p = sub.add_parser("falas", help="falas do vídeo final com os tempos (para âncoras e legendas)")
+    p.add_argument("projeto")
+    p.set_defaults(func=_cmd_falas)
+
+    p = sub.add_parser("instalar-transcricao", help="instala a transcrição local (faster-whisper + modelo)")
+    p.set_defaults(func=_cmd_instalar)
 
     args = ap.parse_args(argv)
     try:

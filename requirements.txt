@@ -1,0 +1,8 @@
+# Dependências do motor de edição (além do ffmpeg 6+ com libass)
+# Transcrição local, ajuste de corte pela fala e legendas automáticas:
+faster-whisper>=1.1
+# Detecção de interface fixa e efeitos quadro a quadro:
+opencv-python-headless>=4.8
+numpy>=1.24
+pillow>=10
+# O modelo de fala é baixado com: python3 -m motor_edicao instalar-transcricao

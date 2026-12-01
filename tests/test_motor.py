@@ -152,7 +152,9 @@ class TestMotor(unittest.TestCase):
         ass = gerar_ass(p)
         dialogos = [l for l in ass.splitlines() if l.startswith("Dialogue")]
         self.assertEqual(len(dialogos), 4)               # uma linha por palavra destacada
-        self.assertIn("UM DOIS", dialogos[0].replace(r"{\1c&H00E0FF&}", "").replace(r"{\1c&HFFFFFF&}", ""))
+        limpo = dialogos[0].replace(r"{\1c&H00E0FF&}", "").replace(r"{\1c&HFFFFFF&}", "").replace(r"\N", " ")
+        self.assertIn("UM DOIS", limpo)
+        self.assertNotIn("TRÊS", limpo)
         self.assertIn(r"\1c&H00E0FF&", dialogos[0])      # destaque amarelo
 
     def test_trecho(self):

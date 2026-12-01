@@ -136,6 +136,8 @@ def imprimir_linha_do_tempo(projeto: Projeto) -> None:
         print(f"{item['indice']:>3}  {fmt_tempo(item['inicio']):>9} - {fmt_tempo(item['fim']):<9} "
               f"{fonte:<21} {os.path.basename(c.arquivo)}"
               + (f"  ({', '.join(extras)})" if extras else ""))
+        for ajuste in c.ajustes:
+            print(f"     · {ajuste}")
         if c.transicao:
             print(f"     └─ transição {c.transicao[0]} ({c.transicao[1]:.2f}s)")
     extras = [f"{len(lista)} {nome}" for nome, lista in (
