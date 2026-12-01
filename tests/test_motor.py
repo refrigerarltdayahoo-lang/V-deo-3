@@ -189,5 +189,84 @@ class TestMotor(unittest.TestCase):
                 self.assertIn(trecho, str(ctx.exception))
 
 
+    # ------------------------------------------------------------------ montagem editável
+    def test_ancora_acompanha_o_clipe(self):
+        base = {"clipes": [{"rotulo": "A", "arquivo": "horiz.mp4", "fim": 2},
+                           {"rotulo": "B", "arquivo": "horiz.mp4", "inicio": 2, "fim": 4}],
+                "textos": [{"texto": "oi", "em": {"clipe": "B", "mais": 0.5},
+                            "ate": {"clipe": "B", "ponto": "fim"}}]}
+        p = self.projeto(json.loads(json.dumps(base)), "ancora1.json")
+        self.assertAlmostEqual(p.textos[0].em, 2.5, places=2)
+        base["clipes"][0]["segurar"] = 1          # "segura esse plano por mais um segundo"
+        p = self.projeto(base, "ancora2.json")
+        self.assertAlmostEqual(p.textos[0].em, 3.5, places=2)
+        self.assertAlmostEqual(p.textos[0].ate, 5.0, places=2)
+
+    def test_volume_por_trecho(self):
+        import numpy as np
+        p = self.projeto({"saida": {"normalizar_audio": False},
+                          "clipes": [{"arquivo": "vertical_sem_audio.mp4", "fim": 4}],
+                          "audios": [{"arquivo": "musica.wav", "volume": 0.5, "repetir": True,
+                                      "trechos": [{"em": 1.5, "ate": 2.5, "volume": 0.05}]}]})
+        saida = self.render(p)
+        pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", saida, "-ac", "1", "-ar", "48000", "-f", "f32le", "-"],
+                             capture_output=True).stdout
+        a = np.frombuffer(pcm, np.float32)
+        nivel = lambda x, y: 20 * np.log10(np.sqrt(np.mean(a[int(x * 48000):int(y * 48000)] ** 2)) + 1e-9)
+        self.assertGreater(nivel(0.5, 1.0) - nivel(1.8, 2.2), 15)   # música abaixou ~20 dB no trecho
+        self.assertLess(abs(nivel(0.5, 1.0) - nivel(3.0, 3.5)), 1.5)
+
+    def test_efeitos_e_sons(self):
+        from motor_edicao.sons import arquivo_som
+        som = arquivo_som("grave", {}, "teste")
+        self.assertAlmostEqual(sondar(som).duracao, 1.8, delta=0.05)
+        p = self.projeto({"clipes": [{"arquivo": "horiz.mp4", "fim": 3}],
+                          "efeitos": [{"tipo": "buraco_negro", "em": 0.3, "de": [0.5, 0.5], "para": [0.7, 0.2],
+                                       "engolir": {"em": 1.0, "duracao": 0.5},
+                                       "devolver": {"em": 1.8, "duracao": 0.5}},
+                                      {"tipo": "tremor", "em": 0.3, "duracao": 0.4},
+                                      {"tipo": "flash", "em": 2.5}],
+                          "audios": [{"som": "grave", "em": 0.3}, {"som": "sugar", "em": 1.0, "duracao": 0.5}]})
+        saida = self.render(p)
+        self.assertAlmostEqual(sondar(saida).duracao, 3.0, delta=0.05)
+
+    def test_ajuste_de_corte_prefere_fim_de_frase(self):
+        from motor_edicao.fala import MapaFala
+        from motor_edicao.transcricao import Palavra
+        m = MapaFala("x", 10.0, voz=[(1.0, 2.4), (2.6, 3.0), (3.15, 5.0)],
+                     palavras=[Palavra("Somos", 1.0, 1.5), Palavra("três!", 1.5, 2.4),
+                               Palavra("Leo,", 2.6, 3.0), Palavra("você", 3.15, 3.5), Palavra("vem.", 3.5, 5.0)])
+        t, motivo = m.ajustar_corte(2.8, "fim")            # dentro do "Leo,"
+        self.assertIsNotNone(motivo)
+        self.assertLess(t, 2.6)                             # termina depois de "três!", não com "Leo," solto
+        self.assertEqual(m.ajustar_corte(2.5, "fim"), (2.5, None))   # já está na pausa
+
+    def test_agrupamento_de_legenda(self):
+        from motor_edicao.legendas import agrupar_palavras
+        from motor_edicao.projeto import ESTILO_LEGENDA
+        from motor_edicao.transcricao import Palavra
+        texto = "apareça um buraco negro depois eu quero que você coloque o efeito final"
+        palavras = [Palavra(w, 0.3 * k, 0.3 * k + 0.28) for k, w in enumerate(texto.split())]
+        blocos = [it.texto for it in agrupar_palavras(palavras, dict(ESTILO_LEGENDA), {}, [], 10)]
+        for b in blocos:
+            self.assertNotIn(b.split()[-1], {"um", "o", "que", "eu"}, blocos)   # não termina em ligação
+        self.assertTrue(all(len(b.split()) > 1 for b in blocos), blocos)        # nada sozinho piscando
+
+    def test_ancora_na_fala(self):
+        from motor_edicao import transcricao
+        if not transcricao.disponivel()[0]:
+            self.skipTest("transcrição não instalada")
+        narr = os.path.join(self.dir, "narracao.wav")
+        ff("-ss", "25.5", "-t", "3", "-i", os.path.join(RAIZ, "video_final", "portas01_final.mp4"), "-vn", narr)
+        dados = {"clipes": [{"arquivo": "foto.png", "duracao": 6}],
+                 "audios": [{"arquivo": "narracao.wav", "tipo": "voz", "em": 1.0}],
+                 "textos": [{"texto": "!", "em": {"fala": "esconderijos"}}]}
+        t1 = self.projeto(json.loads(json.dumps(dados)), "fala1.json").textos[0].em
+        dados["audios"][0]["em"] = 2.0                     # a narração mudou de lugar: o texto acompanha
+        t2 = self.projeto(dados, "fala2.json").textos[0].em
+        self.assertAlmostEqual(t2 - t1, 1.0, delta=0.02)
+        self.assertTrue(1.5 < t1 < 3.0, t1)
+
+
 if __name__ == "__main__":
     unittest.main()

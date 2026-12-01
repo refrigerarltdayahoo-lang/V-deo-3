@@ -1,10 +1,29 @@
 # Motor de edição
 
 Edita vídeos que já existem: corta, junta, acelera, faz transições, coloca texto,
-legenda, música, narração e logo. **Não gera animação.** Você descreve a edição em
-um arquivo `.json` (o "projeto") e o motor monta tudo num único comando do ffmpeg.
+legenda, música, narração, logo e efeitos sobre a filmagem. **Não gera animação.**
+Você descreve a edição em um `.json` (o "projeto") e o motor monta tudo com o ffmpeg.
 
-Precisa de Python 3.10+ e ffmpeg 6+ (com libass). Nada para instalar via pip.
+## Instalação
+
+- Python 3.10+ e ffmpeg 6+ (com libass).
+- Fala (transcrição local, cortes que respeitam palavras, legendas automáticas) e efeitos:
+  `python3 -m motor_edicao instalar-transcricao` (instala `faster-whisper` e
+  `opencv-python-headless` do PyPI e baixa o modelo Whisper *small* do npm; ~240 MB,
+  roda na CPU, sem serviço pago). Sem isso o motor funciona, só não ajusta cortes pela fala.
+- Com acesso ao Hugging Face dá para trocar por um modelo maior e mais preciso:
+  `MOTOR_WHISPER_MODELO=large-v3-turbo`.
+
+## Fluxo de trabalho
+
+```bash
+python3 -m motor_edicao transcrever bruto.mp4              # o que é falado e quando
+python3 -m motor_edicao renderizar projetos/x.json --previa # rascunho rápido (metade da resolução)
+python3 -m motor_edicao linha projetos/x.json              # onde cada clipe caiu e o que o motor ajustou
+python3 -m motor_edicao falas projetos/x.json              # falas no tempo do vídeo final
+python3 -m motor_edicao renderizar projetos/x.json         # exportação final
+python3 -m motor_edicao conferir projetos/x.json           # confere o arquivo que saiu
+```
 
 ## Comandos
 
@@ -12,18 +31,24 @@ Precisa de Python 3.10+ e ffmpeg 6+ (com libass). Nada para instalar via pip.
 python3 -m motor_edicao renderizar projetos/meu_video.json            # vídeo final
 python3 -m motor_edicao renderizar projetos/meu_video.json --previa   # metade da resolução, rápido
 python3 -m motor_edicao renderizar projetos/meu_video.json --de 10 --ate 20   # só um trecho
+python3 -m motor_edicao conferir projetos/meu_video.json [video.mp4] [--previa p.mp4] [--rapido]
 python3 -m motor_edicao linha projetos/meu_video.json      # onde cada clipe cai no vídeo final
+python3 -m motor_edicao falas projetos/meu_video.json      # falas do vídeo final com tempos
+python3 -m motor_edicao transcrever bruto.mp4 [--palavras] [--srt falas.srt]
 python3 -m motor_edicao info video.mp4                     # duração, resolução, fps
 python3 -m motor_edicao novo projetos/x.json --video bruto.mp4 --musica fundo.mp3
 python3 -m motor_edicao silencios bruto.mp4 -o projetos/x.json --zoom-alternado 1.12
 python3 -m motor_edicao quadros saida/x.mp4                # imagem com 8 quadros p/ conferir
-python3 -m motor_edicao quadros saida/x.mp4 --em 12.5      # um quadro só
+python3 -m motor_edicao instalar-transcricao
 ```
 
 Testes: `python3 -m unittest discover -s tests -v`
 
-Exemplo completo: [`projetos/resumo_portas_1e2.json`](projetos/resumo_portas_1e2.json)
-(resumo das partes 1 e 2 de 100 PORTAS num Short de 45 s).
+Exemplos:
+- [`projetos/resumo_portas_1e2.json`](projetos/resumo_portas_1e2.json): resumo das partes 1 e 2
+  de 100 PORTAS (Short de 43 s, textos presos aos clipes).
+- [`projetos/buraco_negro.json`](projetos/buraco_negro.json): vídeo de selfie com legendas
+  automáticas, buraco negro que nasce no estalo de dedo, some/reaparece e efeito final.
 
 ## Como pensar o projeto
 
@@ -52,6 +77,8 @@ Exemplo completo: [`projetos/resumo_portas_1e2.json`](projetos/resumo_portas_1e2
 | `normalizar_audio` | `true` | deixa o volume no padrão do YouTube/TikTok |
 | `lufs` | `-14` | alvo de volume quando normaliza |
 | `cor_fundo` | `preto` | cor das bordas no modo `caber` |
+| `area_segura` | `true` | texto e legenda ficam longe dos botões do app (`false` ou `[esq, dir, topo, baixo]`) |
+| `tratar_voz` | `false` | voz crua de celular: tira ronco e comprime os picos antes de normalizar |
 
 ### `clipes` (trilha principal)
 
@@ -76,7 +103,13 @@ Exemplo completo: [`projetos/resumo_portas_1e2.json`](projetos/resumo_portas_1e2
 | `mudo` | `false` | |
 | `fade`, `fade_entrada`, `fade_saida` | `0` | escurece/clareia (imagem e som) |
 | `transicao` | corte seco | transição para o **próximo** clipe: `"flash"` ou `{"tipo": "dissolver", "duracao": 0.5}` |
-| `rotulo` | — | nome livre, aparece no `linha` |
+| `rotulo` | — | nome do clipe: aparece no `linha` e serve de âncora (`{"clipe": "nome"}`) |
+| `de_fala`, `ate_fala` | — | escolhe o trecho pela frase falada (`"de_fala": "só tem dois", "ate_fala": "somos três"`) |
+| `depois_de` | — | procura a frase só depois deste tempo do arquivo |
+| `segurar` / `antecipar` | `0` | estica o fim / adianta o início em N segundos ("segura esse plano por mais um segundo") |
+| `respeitar_fala` | `true` | corte dentro de palavra vai para a pausa mais próxima (preferindo fim de frase) |
+| `respeitar_cenas` | `true` | corte a poucos quadros de uma troca de cena do original vai para a troca |
+| `preservar_interface` | `true` | com zoom, selo/contador/logo queimados no vídeo ficam no tamanho e lugar originais |
 
 Transições: `dissolver`, `fade`, `preto`, `branco`, `flash`, `deslizar_esquerda/direita/cima/baixo`,
 `empurrar_esquerda/direita/cima/baixo`, `limpar_esquerda/direita/cima/baixo`,
@@ -89,6 +122,7 @@ A transição sobrepõe os dois clipes, então o vídeo fica mais curto pela dur
 | chave | padrão | o que faz |
 |---|---|---|
 | `arquivo` | — | mp3, wav, m4a, ou até um vídeo (usa o som dele) |
+| `som` | — | no lugar de `arquivo`: som sintetizado (`grave`, `zumbido`, `sugar`, `devolver`, `explosao`, `whoosh`, `pop`) |
 | `tipo` | `musica` | `musica` · `voz` (narração, ex. ElevenLabs) · `efeito` |
 | `em` | `0` | quando começa no vídeo final |
 | `ate` | fim do vídeo | quando para |
@@ -97,6 +131,7 @@ A transição sobrepõe os dois clipes, então o vídeo fica mais curto pela dur
 | `repetir` | `true` p/ música | repete até o fim |
 | `fade`, `fade_entrada`, `fade_saida` | `0` | |
 | `abaixar_com_voz` | `true` p/ música | a música abaixa sozinha quando alguém fala (áudio dos clipes + `voz`) |
+| `trechos` | — | volume diferente em trechos: `[{"em": {"fala": "agora"}, "ate": ..., "volume": 0.05}]` ("abaixa a música nessa fala") |
 
 ### `sobreposicoes` (logo, foto, vídeo por cima, green screen)
 
@@ -153,6 +188,70 @@ Com `palavra_por_palavra: false` cada item aparece inteiro.
 
 `"fontes": ["minhas_fontes"]`: pasta(s) com `.ttf`/`.otf` extras. Depois use o nome da
 família em `fonte`.
+
+## Âncoras: tempos que acompanham a edição
+
+Qualquer `em`/`ate` (textos, legendas, áudios, sobreposições, efeitos) pode ser preso a algo:
+
+```json
+"em": {"clipe": "P2 votação", "mais": 2.1}                 // 2,1 s depois que o clipe começa
+"ate": {"clipe": "P2 votação", "ponto": "fim", "mais": -0.3}
+"em": {"fala": "buraco negro", "ponto": "fim"}              // quando a frase termina de ser dita
+"em": {"estalo": true, "depois_de": {"fala": "buraco negro", "ponto": "fim"}}   // estalo de dedo/palma
+```
+
+Se você segurar um plano, trocar uma tomada ou trocar a narração, tudo que está preso a ele
+recalcula sozinho. A transcrição fica em cache e é refeita quando o arquivo muda.
+
+## Fala, cortes e legendas automáticas
+
+- Cada ponto de corte é conferido contra o detector de voz: se cair dentro de palavra, vai para
+  a pausa mais próxima, preferindo fim de frase (evita "...somos três! Leo," com a palavra solta).
+  O `linha` mostra cada ajuste e o motivo.
+- `"legendas": {"automatico": true}` gera as legendas das falas reais do vídeo final, em blocos
+  curtos (quebram em pausa, pontuação e corte; não terminam em "o", "pra", "que"...; nada de
+  palavra sozinha piscando), com a palavra falada destacada no tempo real.
+- `"correcoes": {"esse talo": "nesse estalo", "Leão": "Leo"}` corrige o que o reconhecimento errou
+  (nomes, gírias); acentos e maiúsculas são preservados.
+- `"estilo": {"modelo": "explicacao"}` muda para legenda calma (frase inteira, tarja discreta);
+  o padrão é `shorts` (3 palavras, caixa alta, destaque amarelo).
+- `"ocultar": [{"em": ..., "ate": ...}]` tira a legenda automática de um trecho.
+
+## Áudio
+
+A mixagem sai num WAV, o motor mede a loudness integrada e aplica **um ganho fixo** até o alvo
+(`lufs`, padrão -14) com limitador de picos (pico verdadeiro abaixo de -1 dBTP depois do AAC).
+Não há compressor "bombeando" a música. Cortes secos recebem micro-fades de 12 ms contra estalos.
+
+## Efeitos sobre a filmagem (`efeitos`)
+
+```json
+{"tipo": "buraco_negro",
+ "em": {"estalo": true, "depois_de": {"fala": "buraco negro", "ponto": "fim"}},
+ "de": [0.78, 0.44], "para": [0.72, 0.17], "tamanho": 0.075,
+ "engolir":  {"em": {"fala": "suma"}, "duracao": 1.0},
+ "devolver": {"em": {"fala": "reapareça"}, "duracao": 0.9},
+ "explodir": {"em": {"estalo": true, "depois_de": {"fala": "terminar"}}, "duracao": 1.25}}
+```
+
+`buraco_negro` nasce em `de` (ex.: na mão), vai para `para` preso ao cenário (acompanha o
+movimento da câmera), distorce a luz em volta e tem disco girando. `engolir` suga a cena inteira
+em espiral; `devolver` traz de volta; `explodir` implode, dá clarão, onda de choque, tremor e
+escurece. Também há `tremor` (`intensidade` em px) e `flash` (`cor`, `intensidade`).
+Textos e legendas ficam sempre por cima dos efeitos.
+
+Limite: sem um plano do cenário vazio, o motor não consegue apagar uma pessoa do quadro
+mantendo o fundo; o `engolir` resolve sugando a cena toda. Para um "sumiço" com o cômodo
+vazio, grave 3 s do mesmo enquadramento sem ninguém (celular apoiado).
+
+## Conferência (`conferir`)
+
+Decodifica o arquivo exportado e verifica: duração e formato; telas pretas/brancas fora de
+transição; congelamentos criados pela edição; pedaços de outro plano piscando nos cortes;
+cortes dentro de palavra; falas que sumiram (retranscreve o áudio final e confere com voz
+presente); estalos; loudness e pico verdadeiro; ganho constante por plano; buracos de silêncio;
+texto fora da área segura; e, com `--previa`, diferença entre prévia e final. Separa o que a
+edição causou do que já vem do original e gera `<video>_cortes.png` com antes/depois de cada corte.
 
 ## Receitas
 

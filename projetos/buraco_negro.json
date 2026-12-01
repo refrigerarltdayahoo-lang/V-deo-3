@@ -1,0 +1,38 @@
+{
+  "_sobre": "Primeiro vídeo do usuário editado pelo motor novo. Briefing falado no próprio vídeo: no estalo aparece um buraco negro, depois ele some, reaparece e um efeito final termina o vídeo. Tudo preso às falas/estalos (âncoras): trocar ou aparar o vídeo mantém os efeitos no lugar. Material bruto em materiais/ (fora do git).",
+  "saida": {
+    "arquivo": "saida/buraco_negro.mp4",
+    "formato": "vertical",
+    "qualidade": "alta",
+    "tratar_voz": true
+  },
+  "clipes": [
+    {"rotulo": "fala", "arquivo": "../materiais/VID_20261201_1254042142.mp4", "fim": 17.1,
+     "_nota": "o corte 17.1→17.7 acontece enquanto ele está 'sumido' (só aparece o espaço): tira 0,6 s de pausa sem pulo visível"},
+    {"rotulo": "volta", "arquivo": "../materiais/VID_20261201_1254042142.mp4", "inicio": 17.7}
+  ],
+  "efeitos": [
+    {"tipo": "buraco_negro",
+     "em": {"estalo": true, "depois_de": {"fala": "buraco negro", "ponto": "fim"}},
+     "de": [0.78, 0.44], "para": [0.72, 0.17], "mover_em": 0.35, "mover_duracao": 1.1,
+     "tamanho": 0.075,
+     "engolir": {"em": {"fala": "suma"}, "duracao": 1.0},
+     "devolver": {"em": {"fala": "reapareça"}, "duracao": 0.9},
+     "explodir": {"em": {"estalo": true, "depois_de": {"fala": "terminar o vídeo", "ponto": "fim"}}, "duracao": 1.25}}
+  ],
+  "audios": [
+    {"som": "grave", "em": {"estalo": true, "depois_de": {"fala": "buraco negro", "ponto": "fim"}}, "volume": 0.75},
+    {"som": "zumbido", "tipo": "musica", "duracao": 14, "volume": 0.35, "fade_entrada": 0.6, "fade_saida": 0.4,
+     "em": {"estalo": true, "depois_de": {"fala": "buraco negro", "ponto": "fim"}},
+     "ate": {"estalo": true, "depois_de": {"fala": "terminar o vídeo", "ponto": "fim"}, "mais": 0.3}},
+    {"som": "sugar", "duracao": 1.1, "volume": 0.55, "em": {"fala": "suma", "mais": -0.05}},
+    {"som": "devolver", "duracao": 1.0, "volume": 0.55, "em": {"fala": "reapareça", "mais": -0.1}},
+    {"som": "explosao", "volume": 0.7,
+     "em": {"estalo": true, "depois_de": {"fala": "terminar o vídeo", "ponto": "fim"}, "mais": 0.25}}
+  ],
+  "legendas": {
+    "automatico": true,
+    "correcoes": {"esse talo": "nesse estalo", "confeito": "efeito"},
+    "estilo": {"posicao": [0.5, 0.74]}
+  }
+}

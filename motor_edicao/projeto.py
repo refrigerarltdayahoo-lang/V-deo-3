@@ -96,6 +96,7 @@ class Saida:
     audio_kbps: int
     formato: str = "vertical"
     area_segura: tuple[float, float, float, float] = (0.0, 0.0, 0.0, 0.0)
+    tratar_voz: bool = False
 
 
 @dataclass
@@ -227,6 +228,7 @@ class Projeto:
     efeitos: list[Efeito] = field(default_factory=list)
     pastas_fontes: list[str] = field(default_factory=list)
     _palavras: list | None = None
+    correcoes: dict = field(default_factory=dict)      # correções de transcrição (nomes, palavras)
 
     @property
     def duracao(self) -> float:
@@ -244,6 +246,18 @@ class Projeto:
             resultado.append((t, t + c.duracao))
             t += c.duracao - (c.transicao[1] if c.transicao else 0)
         return resultado
+
+    def estalos_saida(self) -> list[tuple[float, float]]:
+        """Estalos/sons secos do áudio dos clipes, no tempo do vídeo final."""
+        from . import fala
+        resultado = []
+        for c, (ini, fim) in zip(self.clipes, self.linha()):
+            if c.mudo or c.info.eh_imagem or c.reverso:
+                continue
+            for t, forca in fala.estalos(c.arquivo):
+                if c.inicio <= t < c.fim:
+                    resultado.append((round(ini + (t - c.inicio) / c.velocidade, 3), forca))
+        return sorted(resultado)
 
     def palavras_saida(self):
         """Palavras faladas no vídeo final (clipes com som + vozes), com tempo do vídeo final."""
@@ -311,11 +325,20 @@ class Tempos:
             return padrao
         if not isinstance(valor, dict):
             return tempo(valor, campo)
-        _conferir_chaves(valor, {"clipe", "fala", "ponto", "mais", "ocorrencia", "depois_de"}, campo)
+        _conferir_chaves(valor, {"clipe", "fala", "ponto", "mais", "ocorrencia", "depois_de", "estalo",
+                                 "janela"}, campo)
         mais = tempo(valor.get("mais", 0), f"{campo}.mais") or 0.0
         ponto = valor.get("ponto", "inicio")
         if ponto not in ("inicio", "fim"):
             raise ErroProjeto(f"{campo}.ponto: use \"inicio\" ou \"fim\"")
+        if valor.get("estalo"):
+            depois = self(valor.get("depois_de"), f"{campo}.depois_de", 0.0)
+            janela = tempo(valor.get("janela", 1.5), f"{campo}.janela")
+            candidatos = [(forca, t) for t, forca in self.p.estalos_saida() if depois <= t <= depois + janela]
+            if not candidatos:
+                raise ErroProjeto(f"{campo}: não achei estalo/som seco entre {depois:.2f}s e "
+                                  f"{depois + janela:.2f}s do vídeo final")
+            return round(max(candidatos)[1] + mais, 3)
         if "fala" in valor:
             from .transcricao import achar_frase
             palavras = self.p.palavras_saida()
@@ -416,7 +439,8 @@ def de_dict(dados: dict, caminho: str) -> Projeto:
 
 def _ler_saida(s: dict, base: str, caminho_projeto: str) -> Saida:
     _conferir_chaves(s, {"arquivo", "formato", "largura", "altura", "fps", "qualidade",
-                         "normalizar_audio", "lufs", "cor_fundo", "audio_kbps", "area_segura"}, "saida")
+                         "normalizar_audio", "lufs", "cor_fundo", "audio_kbps", "area_segura",
+                         "tratar_voz"}, "saida")
     formato = s.get("formato", "vertical")
     if formato not in FORMATOS:
         raise ErroProjeto(f"saida.formato: {formato!r} não existe. Use {', '.join(FORMATOS)}")
@@ -451,7 +475,7 @@ def _ler_saida(s: dict, base: str, caminho_projeto: str) -> Saida:
         lufs=numero(s.get("lufs", -14), "saida.lufs", -40, -5),
         cor_fundo=cor_fundo,
         audio_kbps=int(numero(s.get("audio_kbps", 192), "saida.audio_kbps", 64, 512)),
-        formato=formato, area_segura=area,
+        formato=formato, area_segura=area, tratar_voz=bool(s.get("tratar_voz", False)),
     )
 
 
@@ -812,6 +836,7 @@ def _ler_legendas(leg, arq, t: Tempos, projeto: Projeto) -> Legendas:
         correcoes = leg.get("correcoes", {})
         if not isinstance(correcoes, dict):
             raise ErroProjeto("legendas.correcoes: use {\"palavra errada\": \"palavra certa\"}")
+        projeto.correcoes = dict(correcoes)
         palavras = projeto.palavras_saida()
         if not palavras:
             raise ErroProjeto("legendas.automatico: não encontrei fala transcrita no vídeo "

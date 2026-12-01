@@ -166,6 +166,33 @@ def _vad(arquivo: str, duracao: float) -> list[tuple[float, float]]:
     return voz
 
 
+def estalos(arquivo: str) -> list[tuple[float, float]]:
+    """Sons secos e curtos (estalo de dedo, palma, batida): [(tempo, força x mediana)]."""
+    import numpy as np
+    pasta = os.path.join(transcricao.PASTA_BASE, "estalos")
+    os.makedirs(pasta, exist_ok=True)
+    cache = os.path.join(pasta, transcricao._assinatura(arquivo, "estalos") + ".json")
+    if os.path.isfile(cache):
+        with open(cache) as f:
+            return [tuple(x) for x in json.load(f)]
+    import subprocess
+    proc = subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-i", arquivo, "-vn", "-ac", "1", "-ar", "48000",
+                           "-af", "highpass=f=2500", "-f", "f32le", "-"], capture_output=True)
+    sinal = np.frombuffer(proc.stdout, np.float32)
+    passo = 240  # 5 ms
+    n = len(sinal) // passo
+    energia = np.sqrt((sinal[: n * passo].reshape(n, passo) ** 2).mean(1)) if n else np.zeros(0)
+    base = float(np.median(energia)) + 1e-9
+    picos = []
+    for i in range(2, n - 2):
+        e = energia[i]
+        if e > 3 * base and e == energia[i - 2:i + 3].max() and e > 2.5 * energia[i - 2]:
+            picos.append((round(i * passo / 48000, 3), round(float(e / base), 1)))
+    with open(cache, "w") as f:
+        json.dump(picos, f)
+    return picos
+
+
 def _unir(regioes: list[tuple[float, float]]) -> list[tuple[float, float]]:
     unidas: list[list[float]] = []
     for a, b in sorted(regioes):

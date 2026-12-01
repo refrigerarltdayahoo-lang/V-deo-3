@@ -108,43 +108,87 @@ def _corrigir(palavras, correcoes: dict) -> list[tuple[float, float, str]]:
     return saida
 
 
+# palavras que não devem fechar um bloco de legenda (ficam com a palavra seguinte)
+LIGACAO = {
+    "a", "o", "as", "os", "um", "uma", "uns", "umas", "de", "do", "da", "dos", "das", "em", "no", "na",
+    "nos", "nas", "pra", "pro", "pras", "pros", "para", "por", "pelo", "pela", "com", "sem", "e", "ou",
+    "mas", "que", "se", "eu", "me", "te", "lhe", "seu", "sua", "meu", "minha", "esse", "essa", "este",
+    "esta", "nesse", "nessa", "neste", "nesta", "isso", "aquele", "aquela", "ao", "aos", "à", "às",
+    "the", "a", "an", "of", "to", "and",
+}
+
+
+def _fraca(texto: str) -> bool:
+    limpo = "".join(ch for ch in texto.lower() if ch.isalnum())   # mantém acento: "é" não é "e"
+    return texto[-1:] not in FIM_DE_FRASE + ",;:" and limpo in LIGACAO
+
+
 def agrupar_palavras(palavras, estilo: dict, correcoes: dict, cortes: list[float], total: float):
-    """Junta as palavras faladas em blocos de legenda curtos e legíveis."""
+    """Junta as palavras faladas em blocos de legenda curtos e legíveis.
+
+    Quebra obrigatória: fim de frase, pausa longa, corte de cena. Quando o bloco enche, escolhe o
+    melhor ponto de quebra (pausa, vírgula) e evita terminar em palavra de ligação.
+    """
     from .projeto import ItemLegenda
     palavras = _corrigir(palavras, correcoes or {})
     max_pal = estilo["max_palavras"]
     max_car = estilo["max_caracteres"] * (1 if estilo["palavra_por_palavra"] else estilo["max_linhas"])
+
+    def cheio(bloco):
+        return len(bloco) > max_pal or len(" ".join(x[2] for x in bloco)) > max_car
+
+    def nota_quebra(bloco, k):          # quebrar entre bloco[k-1] e bloco[k]
+        antes, depois = bloco[k - 1], bloco[k]
+        nota = min(0.4, max(0.0, depois[0] - antes[1])) * 2
+        if antes[2][-1:] in ",;:":
+            nota += 0.5
+        if depois[2][:1].isupper() and not antes[2][:1].isupper():   # frase nova sem ponto
+            nota += 0.6
+        if _fraca(antes[2]):
+            nota -= 0.8
+        nota -= 0.12 * (len(bloco) - 1 - k)      # prefere blocos cheios
+        return nota
+
     blocos: list[list[tuple[float, float, str]]] = []
     atual: list[tuple[float, float, str]] = []
     for w in palavras:
         if atual:
             anterior = atual[-1]
-            junto = " ".join(x[2] for x in atual + [w])
-            quebra = (
-                len(atual) >= max_pal
-                or len(junto) > max_car
-                or w[0] - anterior[1] > 0.45
-                or anterior[2][-1:] in FIM_DE_FRASE
-                or (anterior[2][-1:] in ",;:" and len(atual) >= 2)
-                or any(anterior[1] - 0.05 <= c <= w[0] + 0.05 for c in cortes)
-            )
-            if quebra:
+            frase_nova = w[2] in ("Eu", "E", "Agora", "Depois", "Primeiro", "Então") and anterior[2][:1].islower()
+            if (w[0] - anterior[1] > 0.45 or anterior[2][-1:] in FIM_DE_FRASE or frase_nova
+                    or any(anterior[1] - 0.05 <= c <= w[0] + 0.05 for c in cortes)):
                 blocos.append(atual)
                 atual = []
         atual.append(w)
+        if len(atual) > 1 and cheio(atual):
+            k = max(range(1, len(atual)), key=lambda k: nota_quebra(atual, k))
+            blocos.append(atual[:k])
+            atual = atual[k:]
     if atual:
         blocos.append(atual)
-    # palavra curtinha sozinha (ex. "e", "o") vai para o bloco seguinte, se couber
+
+    # palavra sozinha piscando: junta com o vizinho mais próximo se couber (com folga de 1 palavra)
     k = 0
-    while k < len(blocos) - 1:
+    while k < len(blocos):
         b = blocos[k]
-        if len(b) == 1 and len(b[0][2]) <= 3 and b[0][2][-1:] not in FIM_DE_FRASE \
-                and blocos[k + 1][0][0] - b[0][1] < 0.3 \
-                and len(" ".join(x[2] for x in b + blocos[k + 1])) <= max_car:
-            blocos[k + 1] = b + blocos[k + 1]
-            del blocos[k]
+        if len(b) == 1 and len(blocos) > 1:
+            opcoes = []
+            if k > 0 and b[0][0] - blocos[k - 1][-1][1] < 0.35 and blocos[k - 1][-1][2][-1:] not in FIM_DE_FRASE:
+                opcoes.append((b[0][0] - blocos[k - 1][-1][1], k - 1))
+            if k + 1 < len(blocos) and blocos[k + 1][0][0] - b[0][1] < 0.35 and b[0][2][-1:] not in FIM_DE_FRASE:
+                opcoes.append((blocos[k + 1][0][0] - b[0][1], k + 1))
+            for _, viz in sorted(opcoes):
+                junto = blocos[viz] + b if viz < k else b + blocos[viz]
+                if len(junto) <= max_pal + 1 and len(" ".join(x[2] for x in junto)) <= max_car + 6:
+                    blocos[min(k, viz)] = junto
+                    del blocos[max(k, viz)]
+                    k = max(0, min(k, viz) - 1)
+                    break
+            else:
+                k += 1
             continue
         k += 1
+
     itens = []
     for k, b in enumerate(blocos):
         em = b[0][0]

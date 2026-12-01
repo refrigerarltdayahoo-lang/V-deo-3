@@ -3,3 +3,4 @@ saida/
 **/saida/
 __pycache__/
 *.pyc
+materiais/

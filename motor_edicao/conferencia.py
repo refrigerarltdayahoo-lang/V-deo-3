@@ -230,25 +230,35 @@ def conferir(projeto: Projeto, arquivo: str, retranscrever: bool = True, folha: 
 
     esperadas = projeto.palavras_saida()
     if retranscrever and esperadas:
-        from .transcricao import _normalizar, transcrever
-        ouvidas = transcrever(arquivo, avisar=False)
         import difflib
+        from .transcricao import Palavra, _normalizar, transcrever
+        ouvidas = transcrever(arquivo, avisar=False)
+        if projeto.correcoes:   # as mesmas correções dos dois lados (o reconhecimento erra igual)
+            from .legendas import _corrigir
+            esperadas = [Palavra(t, a, b) for a, b, t in _corrigir(esperadas, projeto.correcoes)]
+            ouvidas = [Palavra(t, a, b) for a, b, t in _corrigir(ouvidas, projeto.correcoes)]
         e_norm = [_normalizar(p.texto) for p in esperadas]
         o_norm = [_normalizar(p.texto) for p in ouvidas]
         sm = difflib.SequenceMatcher(a=e_norm, b=o_norm, autojunk=False)
-        faltando = []
+        voz_exportada = fala._vad(arquivo, T)
+        perdidas, diferentes = [], []
         for op, i1, i2, j1, j2 in sm.get_opcodes():
             if op in ("delete", "replace") and i2 - i1 >= 2:
-                faltando.append((esperadas[i1].inicio, " ".join(p.texto for p in esperadas[i1:i2])))
+                a, b = esperadas[i1].inicio, esperadas[i2 - 1].fim
+                coberto = sum(max(0.0, min(y, b) - max(x, a)) for x, y in voz_exportada)
+                trecho = (a, " ".join(p.texto for p in esperadas[i1:i2]),
+                          " ".join(p.texto for p in ouvidas[j1:j2]))
+                (diferentes if coberto >= 0.6 * (b - a) else perdidas).append(trecho)
         taxa = sm.ratio()
-        if taxa >= 0.85 and not faltando:
-            r.add(OK, "fala", f"o áudio exportado tem as falas esperadas ({taxa:.0%} de concordância "
-                              "com a transcrição dos originais)")
-        else:
-            r.add(AVISO if taxa >= 0.7 else ERRO, "fala",
-                  f"concordância das falas exportadas: {taxa:.0%} (diferenças pequenas costumam ser do reconhecimento)")
-            for t, txt in faltando[:6]:
-                r.add(AVISO, "fala", f"perto de {fmt_tempo(t)} não reconheci \"{txt}\" no arquivo exportado")
+        for t, txt, _ in perdidas:
+            r.add(ERRO, "fala", f"perto de {fmt_tempo(t)} a fala \"{txt}\" sumiu do arquivo exportado")
+        if not perdidas:
+            extra = ""
+            if diferentes:
+                exemplos = "; ".join(f"\"{e}\" ≈ \"{o}\"" for _, e, o in diferentes[:2])
+                extra = f"; {len(diferentes)} trecho(s) com voz mas transcrito diferente ({exemplos})"
+            r.add(OK, "fala", f"todas as falas esperadas estão no áudio exportado ({taxa:.0%} de concordância "
+                              f"na retranscrição{extra})")
 
     # ---------------------------------------------------------------- áudio
     amostras = _pcm(arquivo)
@@ -303,6 +313,14 @@ def conferir(projeto: Projeto, arquivo: str, retranscrever: bool = True, folha: 
             extra = f" ({len(saltos)} variação(ões) forte(s) já existem no original)" if saltos else ""
             r.add(OK, "áudio", "sem mudanças bruscas de volume criadas pela edição" + extra)
     # o ganho aplicado em cada plano deve ser constante (sem compressor "bombeando" a música)
+    somados = []
+    for au in projeto.audios:
+        dur = (au.fim if au.fim is not None else au.info.duracao) - au.inicio
+        fim_au = min(T, au.ate if au.ate is not None else (T if au.repetir else au.em + dur))
+        somados.append((au.em - 0.3, fim_au + 0.3))
+    for sb in projeto.sobreposicoes:
+        if sb.volume > 0:
+            somados.append((sb.em, sb.ate if sb.ate is not None else T))
     variacoes = []
     for k, (c, (ini, fim)) in enumerate(zip(projeto.clipes, linha)):
         if c.mudo or c.info.eh_imagem or c.reverso or c.velocidade != 1:
@@ -312,6 +330,8 @@ def conferir(projeto: Projeto, arquivo: str, retranscrever: bool = True, folha: 
         util_fim = c.duracao - (c.transicao[1] if c.transicao else 0) - c.fade_saida - 0.3
         ganhos = []
         for x in np.arange(util_ini + c.fade_entrada, util_fim, 0.25):
+            if any(a < ini + x + 0.25 and ini + x < b for a, b in somados):
+                continue        # tem som somado (música/efeito): não dá para comparar com o original
             o = amostras[int((ini + x) * 48000):int((ini + x + 0.25) * 48000)]
             f_ = original[int(x * 48000):int((x + 0.25) * 48000)]
             if len(o) == len(f_) == 12000:
@@ -321,6 +341,9 @@ def conferir(projeto: Projeto, arquivo: str, retranscrever: bool = True, folha: 
         if len(ganhos) >= 4:
             g = np.array(ganhos)
             variacoes.append((k, float(np.percentile(g, 95) - np.percentile(g, 5))))
+    if s.tratar_voz:      # compressão de voz é proposital: o ganho varia por desenho
+        variacoes = []
+        r.add(OK, "áudio", "voz tratada com compressor suave (variação de ganho proposital)")
     ruins = [(k, v) for k, v in variacoes if v > 2.5]
     for k, v in ruins:
         r.add(AVISO, "áudio", f"ganho do plano {k} ({projeto.clipes[k].rotulo or ''}) varia {v:.1f} dB: "

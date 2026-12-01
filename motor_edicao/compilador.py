@@ -407,6 +407,11 @@ class Compilador:
                 outros.append(rot)
 
         voz = self._mixar(vozes)
+        if self.p.saida.tratar_voz:
+            # voz crua (celular): tira ronco grave e segura os picos das sílabas com compressão suave,
+            # para a normalização não depender de esmagar cada palavra no limitador
+            voz = self._add([voz], ["highpass=f=75", "acompressor=threshold=0.08:ratio=3:attack=6:release=160:"
+                                                     "knee=3:makeup=1"], prefixo="tv", tipo="a")
         if musicas_abaixar:
             voz_mix, voz_sc = self._rot("vm"), self._rot("vs")
             self._add([voz], "asplit=2", [voz_mix, voz_sc], tipo="a")
@@ -513,8 +518,8 @@ def _finalizar_audio(mix: str, final: str, projeto: Projeto) -> str:
     lufs, pico = medir_volume(mix)
     if s.normalizar_audio and lufs is not None and lufs > -60:
         ganho = s.lufs - lufs
-        if pico is not None:   # no máximo 6 dB de limitação nos picos
-            ganho = min(ganho, 20 * math.log10(LIMITE_PICO) + 6 - pico)
+        if pico is not None:   # no máximo 9 dB de limitação em picos curtos (impacto, explosão)
+            ganho = min(ganho, 20 * math.log10(LIMITE_PICO) + 9 - pico)
     # limitador com 4x de amostragem: pega os picos entre amostras (pico verdadeiro)
     filtro = (f"volume={ganho:.2f}dB,aresample={TAXA * 4},"
               f"alimiter=limit={LIMITE_PICO}:level=false:attack=4:release=60:latency=1,aresample={TAXA}")
@@ -579,20 +584,24 @@ def renderizar(projeto: Projeto, arquivo: str | None = None, previa: bool = Fals
             proc_efeitos = Processador(projeto, comp.W, comp.H, comp.F, comp.escala)
             cru = comp.cmd_video_cru()
             final = comp.cmd_final_de_cru(arquivo, wav, de, ate)
-            final = final[:1] + ["-loglevel", "error", "-nostats", "-progress", "pipe:1"] + final[1:]
+            final = final[:1] + ["-loglevel", "error", "-nostats"] + final[1:]
             with open(log, "a") as erro:
                 leitor = subprocess.Popen(cru[:1] + ["-loglevel", "error"] + cru[1:], stdout=subprocess.PIPE,
                                           stderr=erro)
-                escritor = subprocess.Popen(final, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                escritor = subprocess.Popen(final, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL,
                                             stderr=erro, text=False)
                 try:
                     proc_efeitos.processar_fluxo(leitor.stdout, escritor.stdin, silencioso, projeto.duracao)
                 finally:
-                    escritor.stdin.close()
+                    try:
+                        escritor.stdin.close()
+                    except BrokenPipeError:
+                        pass
                     escritor.wait()
                     leitor.stdout.close()
+                    leitor.kill()
                     leitor.wait()
-            if leitor.returncode not in (0, None) or escritor.returncode != 0:
+            if escritor.returncode != 0:
                 with open(log) as f:
                     detalhes = f.read().strip().splitlines()[-25:]
                 raise ErroProjeto("o ffmpeg falhou nos efeitos:\n  " + "\n  ".join(detalhes))
