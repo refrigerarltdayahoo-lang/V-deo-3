@@ -1,0 +1,15 @@
+{
+  "name": "duas-receitas-o-mesmo-nome",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Minidocumentário vertical (1080x1920, 30 fps) feito em SVG animado quadro a quadro",
+  "scripts": {
+    "frames": "node render.js --workers 3 --out build/frames",
+    "audio": "python3 tools/make_audio.py audio/narracao.mp3 build/audio && python3 tools/mix_audio.py build/audio",
+    "encode": "ffmpeg -y -framerate 30 -i build/frames/f%05d.png -i build/audio/mix.wav -map 0:v -map 1:a -c:v libx264 -preset slow -crf 18 -tune animation -pix_fmt yuv420p -profile:v high -level 4.2 -r 30 -c:a aac -b:a 192k -ar 48000 -movflags +faststart -shortest ../video_final/duas_receitas_o_mesmo_nome.mp4",
+    "build": "npm run frames && npm run audio && npm run encode"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}

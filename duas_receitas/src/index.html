@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Duas receitas, o mesmo nome</title>
+<style>
+@font-face{font-family:'Fraunces';src:url(../assets/fonts/fraunces-latin-400-normal.woff2) format('woff2');font-weight:400;font-style:normal}
+@font-face{font-family:'Fraunces';src:url(../assets/fonts/fraunces-latin-600-normal.woff2) format('woff2');font-weight:600;font-style:normal}
+@font-face{font-family:'Fraunces';src:url(../assets/fonts/fraunces-latin-700-normal.woff2) format('woff2');font-weight:700;font-style:normal}
+@font-face{font-family:'Fraunces';src:url(../assets/fonts/fraunces-latin-600-italic.woff2) format('woff2');font-weight:600;font-style:italic}
+@font-face{font-family:'Caveat';src:url(../assets/fonts/caveat-latin-700-normal.woff2) format('woff2');font-weight:700}
+@font-face{font-family:'Inter';src:url(../assets/fonts/inter-latin-500-normal.woff2) format('woff2');font-weight:500}
+@font-face{font-family:'Inter';src:url(../assets/fonts/inter-latin-600-normal.woff2) format('woff2');font-weight:600}
+@font-face{font-family:'Inter';src:url(../assets/fonts/inter-latin-700-normal.woff2) format('woff2');font-weight:700}
+html,body{margin:0;padding:0;background:#F3ECDD}
+#frame{position:relative;width:1080px;height:1920px;overflow:hidden;background:#F3ECDD}
+#root{position:absolute;left:0;top:0}
+#grain{position:absolute;left:0;top:0;width:1080px;height:1920px;mix-blend-mode:multiply;opacity:.55;pointer-events:none}
+#cap{position:absolute;left:0;right:0;top:262px;display:flex;justify-content:center;pointer-events:none}
+#capBox{background:rgba(28,43,74,.94);color:#F7F1E4;font-family:'Inter',sans-serif;font-weight:600;font-size:47px;line-height:1.2;
+  padding:17px 34px 20px;border-radius:20px;text-align:center;max-width:968px;box-sizing:border-box;box-shadow:0 7px 0 rgba(28,43,74,.16);
+  letter-spacing:-.2px;white-space:nowrap}
+#capBox .hl{color:#F0A96E}
+</style>
+</head>
+<body>
+<div id="frame">
+  <svg id="root" xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920"><defs id="defs"></defs><g id="scenes"></g>
+    <rect id="vignette" width="1080" height="1920" fill="url(#vig)" pointer-events="none"/></svg>
+  <img id="grain" src="../assets/paper_grain.png" alt="">
+  <div id="cap"><div id="capBox"></div></div>
+</div>
+<script src="map_data.js"></script>
+<script src="timeline.js"></script>
+<script src="lib.js"></script>
+<script src="art.js"></script>
+<script src="scenes.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
