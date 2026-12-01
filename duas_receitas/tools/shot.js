@@ -11,7 +11,7 @@ const { serve } = require('./serve');
   p.on('pageerror', (e) => console.error('PAGEERROR', e.message));
   p.on('console', (m) => console.log('console:', m.text()));
   await p.goto(`http://127.0.0.1:${srv.address().port}/${page}`);
-  await p.evaluate(() => document.fonts.ready);
+  await p.evaluate(() => window.READY || document.fonts.ready);
   await p.waitForTimeout(300);
   await p.screenshot({ path: out });
   await b.close(); srv.close();

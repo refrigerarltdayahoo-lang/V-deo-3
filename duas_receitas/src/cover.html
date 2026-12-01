@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Capa — Duas receitas, o mesmo nome</title>
+<style>
+@font-face{font-family:'Fraunces';src:url(../assets/fonts/fraunces-latin-600-normal.woff2) format('woff2');font-weight:600}
+@font-face{font-family:'Fraunces';src:url(../assets/fonts/fraunces-latin-700-normal.woff2) format('woff2');font-weight:700}
+@font-face{font-family:'Fraunces';src:url(../assets/fonts/fraunces-latin-600-italic.woff2) format('woff2');font-weight:600;font-style:italic}
+@font-face{font-family:'Caveat';src:url(../assets/fonts/caveat-latin-700-normal.woff2) format('woff2');font-weight:700}
+@font-face{font-family:'Inter';src:url(../assets/fonts/inter-latin-600-normal.woff2) format('woff2');font-weight:600}
+@font-face{font-family:'Inter';src:url(../assets/fonts/inter-latin-700-normal.woff2) format('woff2');font-weight:700}
+html,body{margin:0;background:#F3ECDD}
+#frame{position:relative;width:1080px;height:1920px;overflow:hidden}
+#grain{position:absolute;left:0;top:0;width:1080px;height:1920px;mix-blend-mode:multiply;opacity:.55}
+</style>
+</head>
+<body>
+<div id="frame">
+<svg id="s" xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<img id="grain" src="../assets/paper_grain.png" alt="">
+</div>
+<script src="lib.js"></script>
+<script src="art.js"></script>
+<script>
+// Capa 1080x1920. Tudo que importa fica entre y=420 e y=1500 (recortes 3:4 e 1:1 da grade).
+const { C, F } = ART;
+let h = `<defs><radialGradient id="vig" cx="50%" cy="50%" r="75%"><stop offset="0.6" stop-color="#1C2B4A" stop-opacity="0"/><stop offset="1" stop-color="#1C2B4A" stop-opacity="0.24"/></radialGradient></defs>`;
+h += ART.counterTop('ct');
+h += `<rect width="1080" height="1920" fill="${C.paper}" opacity="0.18"/>`;
+// título
+h += `<text x="540" y="560" text-anchor="middle" style="${F.serif};font-weight:700;font-size:112px;letter-spacing:-1px" fill="${C.ink}">Duas receitas,</text>`;
+h += `<text x="540" y="685" text-anchor="middle" style="${F.serif};font-weight:700;font-size:112px;letter-spacing:-1px" fill="${C.copper}">o mesmo nome</text>`;
+// receitas
+h += `<g transform="translate(298 1110) rotate(-3) scale(0.95)">${ART.receipt('rA', 'A')}</g>`;
+h += `<g transform="translate(782 1128) rotate(2.5) scale(0.95)">${ART.receipt('rB', 'B')}</g>`;
+h += `<g transform="translate(540 1028)"><circle r="44" fill="${C.sheet}" stroke="${C.copper}" stroke-width="5"/>
+  <path d="M-20 -11 H20 M-20 11 H20" stroke="${C.copper}" stroke-width="8" stroke-linecap="round"/></g>`;
+// selo discreto
+h += `<g transform="translate(540 1478)"><rect x="-205" y="-27" width="410" height="48" rx="24" fill="${C.sheet}" opacity="0.92"/>
+  <text y="6" text-anchor="middle" style="${F.sans};font-weight:700;font-size:21px;letter-spacing:2.5px" fill="${C.ink2}">RECONSTITUIÇÃO ILUSTRADA</text></g>`;
+h += `<rect width="1080" height="1920" fill="url(#vig)"/>`;
+document.getElementById('s').innerHTML = h;
+// sem caneta e sem pilha de formulários na capa (não competem com o título)
+document.querySelectorAll('#ct > g').forEach((g) => g.remove());
+['rA', 'rB'].forEach((id) => document.getElementById(id + '-glow').setAttribute('opacity', '0.28'));
+window.READY = document.fonts.ready.then(() => Promise.all([
+  document.fonts.load('700 40px Fraunces'), document.fonts.load('600 40px Fraunces'), document.fonts.load('italic 600 40px Fraunces'),
+  document.fonts.load('700 40px Caveat'), document.fonts.load('700 40px Inter'), document.fonts.load('600 40px Inter')]))
+  .then(() => { const i = document.getElementById('grain'); return i.complete || new Promise((r) => (i.onload = r)); });
+</script>
+</body>
+</html>

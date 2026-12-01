@@ -73,6 +73,8 @@ ffmpeg -y -framerate 30 -i build/frames/f%05d.png -i build/audio/mix.wav -map 0:
   -c:a aac -b:a 192k -ar 48000 -movflags +faststart -shortest ../video_final/duas_receitas_o_mesmo_nome.mp4
 ```
 
+Capa (1080×1920, título e receitas dentro do recorte 3:4 e 1:1 da grade): `node tools/shot.js src/cover.html capa.png`.
+
 Ou `npm run build`. Para conferir quadros avulsos: `node tools/stills.js <pasta> 12.5 22.9 84.6`.
 Para re-renderizar só um trecho: `node render.js --from 17 --to 25.8`.
 
