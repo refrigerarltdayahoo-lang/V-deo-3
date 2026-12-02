@@ -1,0 +1,4 @@
+node_modules/
+build/
+!build/.gitkeep
+entrega/VIDEO_INTER_FINAL.mp4

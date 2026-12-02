@@ -1,0 +1,1696 @@
+{
+ "_leia": "Cada capítulo tem uma lista de planos. 'em' é a frase da narração (texto original do capítulo) onde o plano começa; o plano dura até o próximo. Placares de SIMULAÇÃO são convertidos em tabela por tools/montar.py com os mesmos critérios de tools/simular.py. Imagens: assets/fotos (créditos em dados/creditos_imagens.json).",
+ "pausas": [
+  {
+   "cap": "c01",
+   "depois": "decretar o seu rebaixamento.",
+   "s": 0.5
+  },
+  {
+   "cap": "c01",
+   "depois": "O Internacional vai conseguir escapar?",
+   "s": 4.6
+  },
+  {
+   "cap": "c02",
+   "depois": "voltar no tempo.",
+   "s": 0.4
+  },
+  {
+   "cap": "c02",
+   "depois": "margem para erro.",
+   "s": 0.6
+  },
+  {
+   "cap": "c04",
+   "depois": "a parte mais importante.",
+   "s": 0.3
+  },
+  {
+   "cap": "c04",
+   "depois": "Arena do Grêmio.",
+   "s": 0.5
+  },
+  {
+   "cap": "c05",
+   "depois": "ao mesmo tempo.",
+   "s": 0.6
+  },
+  {
+   "cap": "c06",
+   "depois": "por cartões? Sim.",
+   "s": 0.4
+  },
+  {
+   "cap": "c06",
+   "depois": "previsto no regulamento.",
+   "s": 0.6
+  },
+  {
+   "cap": "c07",
+   "depois": "inédito no Campeonato Brasileiro.",
+   "s": 0.4
+  },
+  {
+   "cap": "c09",
+   "depois": "existe esperança.",
+   "s": 1.0
+  },
+  {
+   "cap": "c10",
+   "depois": "segundo rebaixamento da sua história?",
+   "s": 1.2
+  }
+ ],
+ "capitulos": {
+  "c01": [
+   {
+    "em": "Um bicampeão da Libertadores.",
+    "tipo": "foto",
+    "img": "beirario_1979.webp",
+    "grade": "glory",
+    "kb": [
+     0.5,
+     0.45,
+     1.18,
+     0.5,
+     0.55,
+     1.06
+    ],
+    "texto": {
+     "t": "BICAMPEÃO DA LIBERTADORES",
+     "sub": "2006 · 2010"
+    },
+    "legenda": "Torcida do Internacional no Beira-Rio, Campeonato Brasileiro de 1979"
+   },
+   {
+    "em": "Campeão mundial.",
+    "tipo": "foto",
+    "img": "inter_mundial_2006.jpg",
+    "grade": "glory",
+    "kb": [
+     0.55,
+     0.4,
+     1.08,
+     0.5,
+     0.38,
+     1.2
+    ],
+    "texto": {
+     "t": "CAMPEÃO MUNDIAL",
+     "sub": "Mundial de Clubes da FIFA · 2006"
+    },
+    "legenda": "20/12/2006: a camisa do Internacional, recém-campeão mundial, é entregue ao presidente da República"
+   },
+   {
+    "em": "Um dos maiores clubes",
+    "tipo": "foto",
+    "img": "torcida_inter_1.jpg",
+    "grade": "red",
+    "kb": [
+     0.4,
+     0.5,
+     1.06,
+     0.6,
+     0.5,
+     1.16
+    ],
+    "legenda": "Torcida colorada no entorno do Beira-Rio antes de jogo da Libertadores, 2015"
+   },
+   {
+    "em": "E agora, a apenas 90 minutos",
+    "tipo": "relogio",
+    "bg": "beirario_2015b.jpg",
+    "t": "90 MINUTOS",
+    "sub": "PARA EVITAR A SÉRIE B"
+   },
+   {
+    "em": "O Internacional chega à última rodada",
+    "tipo": "stat",
+    "valor": "88,8%",
+    "rotulo": "DE RISCO DE REBAIXAMENTO",
+    "fonte": "Probabilidades do Futebol · Departamento de Matemática da UFMG · atualização após a 37ª rodada (29/11/2026)",
+    "bg": "beirario_2016.jpg",
+    "cor": "red"
+   },
+   {
+    "em": "Mas existe um problema ainda maior:",
+    "tipo": "frase",
+    "linhas": [
+     "VENCER PODE",
+     "NÃO BASTAR"
+    ],
+    "cor": "red",
+    "bg": "beirario_2015.jpg"
+   },
+   {
+    "em": "Nesta quarta-feira, o Colorado enfrenta",
+    "tipo": "confronto",
+    "bg": "mineirao_noite.jpg",
+    "casa": "CRU",
+    "fora": "INT",
+    "info": "MINEIRÃO · QUARTA-FEIRA, 2/12 · 21h30",
+    "legenda": "Mineirão, Belo Horizonte"
+   },
+   {
+    "em": "Ao mesmo tempo, outros três jogos",
+    "tipo": "quatro",
+    "jogos": [
+     [
+      "CRU",
+      "INT",
+      "mineirao_noite.jpg",
+      "MINEIRÃO"
+     ],
+     [
+      "GRE",
+      "MIR",
+      "arena_gremio_panorama.jpg",
+      "ARENA DO GRÊMIO"
+     ],
+     [
+      "SAN",
+      "BOT",
+      "vila_belmiro.jpg",
+      "VILA BELMIRO"
+     ],
+     [
+      "REM",
+      "COR",
+      "mangueirao.jpg",
+      "MANGUEIRÃO"
+     ]
+    ]
+   },
+   {
+    "em": "E, por mais inacreditável que pareça,",
+    "tipo": "duas",
+    "a": [
+     "beirario_2015.jpg",
+     "INT",
+     "BEIRA-RIO"
+    ],
+    "b": [
+     "arena_gremio_2024.jpg",
+     "GRE",
+     "ARENA DO GRÊMIO"
+    ],
+    "destaque": "GRE-NAL INDIRETO"
+   },
+   {
+    "em": "O Internacional vai conseguir escapar?",
+    "tipo": "pergunta",
+    "bg": "mineirao_noite.jpg",
+    "t": "O INTERNACIONAL VAI CONSEGUIR ESCAPAR?",
+    "titulo": [
+     "90 MINUTOS",
+     "PARA SOBREVIVER"
+    ]
+   }
+  ],
+  "c02": [
+   {
+    "em": "Para entender a gravidade",
+    "tipo": "foto",
+    "img": "beirario_1960.jpg",
+    "grade": "sepia",
+    "kb": [
+     0.5,
+     0.5,
+     1.04,
+     0.5,
+     0.5,
+     1.14
+    ],
+    "legenda": "Vista aérea do Beira-Rio nos anos 1960 (arquivo, domínio público)"
+   },
+   {
+    "em": "Em 2016, o Internacional sofreu",
+    "tipo": "linha_tempo",
+    "foco": 0,
+    "bg": "torcida_inter_2016.jpg",
+    "legenda": "Torcida colorada no Beira-Rio em outubro de 2016, temporada do primeiro rebaixamento"
+   },
+   {
+    "em": "Em 2017, voltou à elite.",
+    "tipo": "linha_tempo",
+    "foco": 1,
+    "bg": "torcida_inter_2016.jpg"
+   },
+   {
+    "em": "Uma década depois daquela queda,",
+    "tipo": "foto",
+    "img": "beirario_2015b.jpg",
+    "grade": "night",
+    "kb": [
+     0.5,
+     0.55,
+     1.2,
+     0.5,
+     0.5,
+     1.05
+    ],
+    "texto": {
+     "t": "UMA DÉCADA DEPOIS",
+     "sub": "o fantasma volta ao Beira-Rio"
+    }
+   },
+   {
+    "em": "E o alerta não começou agora.",
+    "tipo": "linha_tempo",
+    "foco": 2,
+    "bg": "beirario_2015.jpg"
+   },
+   {
+    "em": "Em 2026, os resultados voltaram a faltar.",
+    "tipo": "numeros",
+    "titulo": "INTERNACIONAL · APÓS 37 RODADAS",
+    "itens": [
+     [
+      "41",
+      "PONTOS"
+     ],
+     [
+      "10",
+      "VITÓRIAS"
+     ],
+     [
+      "−7",
+      "SALDO DE GOLS"
+     ],
+     [
+      "17º",
+      "LUGAR"
+     ]
+    ],
+    "cor": "red",
+    "bg": "torcida_inter_2016.jpg"
+   },
+   {
+    "em": "A derrota mais dolorosa veio",
+    "tipo": "resultado",
+    "casa": "INT",
+    "fora": "VIT",
+    "gc": 2,
+    "gf": 5,
+    "info": "BEIRA-RIO · 23/11/2026 · 36ª RODADA",
+    "manchete": {
+     "t": "Vitória goleia o Internacional no Beira-Rio e afunda rival no Z-4 do Brasileirão",
+     "fonte": "VAVEL Brasil · 24/11/2026 · reprodução do título"
+    },
+    "bg": "beirario_2015.jpg"
+   },
+   {
+    "em": "O primeiro gol saiu aos doze segundos.",
+    "tipo": "cronometro",
+    "valor": 12,
+    "rotulo": "SEGUNDOS: O GOL MAIS RÁPIDO DO BRASILEIRÃO 2026",
+    "bg": "beirario_2015.jpg"
+   },
+   {
+    "em": "Na penúltima rodada, uma pequena esperança.",
+    "tipo": "resultado",
+    "casa": "INT",
+    "fora": "BGT",
+    "gc": 1,
+    "gf": 0,
+    "info": "BEIRA-RIO · 29/11/2026 · 37ª RODADA · GOL: MATHEUS BAHIA, 9'",
+    "manchete": {
+     "t": "Inter vence o Bragantino com gol de Matheus Bahia e segue vivo na luta contra o rebaixamento",
+     "fonte": "Bolavip Brasil · 29/11/2026 · reprodução do título"
+    },
+    "bg": "torcida_inter_2.jpg"
+   },
+   {
+    "em": "Mas a vitória apenas adiou a decisão.",
+    "tipo": "frase",
+    "linhas": [
+     "SÓ A VITÓRIA",
+     "INTERESSA"
+    ],
+    "cor": "red",
+    "bg": "torcida_inter_3.jpg"
+   }
+  ],
+  "c03": [
+   {
+    "em": "Se pudesse escolher um adversário",
+    "tipo": "foto",
+    "img": "mineirao_2022.jpg",
+    "grade": "blue",
+    "kb": [
+     0.5,
+     0.5,
+     1.02,
+     0.52,
+     0.48,
+     1.15
+    ],
+    "escudo": "CRU",
+    "legenda": "Mineirão, Belo Horizonte"
+   },
+   {
+    "em": "A equipe mineira chega com 69 pontos,",
+    "tipo": "numeros",
+    "titulo": "CRUZEIRO · APÓS 37 RODADAS",
+    "itens": [
+     [
+      "69",
+      "PONTOS"
+     ],
+     [
+      "3º",
+      "LUGAR GARANTIDO"
+     ],
+     [
+      "2027",
+      "LIBERTADORES"
+     ]
+    ],
+    "cor": "blue",
+    "bg": "mineirao_2022.jpg"
+   },
+   {
+    "em": "Artur Jorge assumiu o time",
+    "tipo": "subida",
+    "de": [
+     "20º",
+     "4 PONTOS",
+     "9ª RODADA"
+    ],
+    "para": [
+     "3º",
+     "69 PONTOS",
+     "37ª RODADA"
+    ],
+    "rotulo": "O CRUZEIRO DE ARTUR JORGE",
+    "bg": "mineirao_2022.jpg"
+   },
+   {
+    "em": "Hoje, a equipe soma sete vitórias consecutivas,",
+    "tipo": "sequencia",
+    "n": 7,
+    "rotulo": "VITÓRIAS SEGUIDAS",
+    "sub": "a maior sequência do Brasileirão 2026",
+    "bg": "mineirao_noite.jpg"
+   },
+   {
+    "em": "A última foi na sexta-feira:",
+    "tipo": "resultado",
+    "casa": "FLU",
+    "fora": "CRU",
+    "gc": 0,
+    "gf": 1,
+    "info": "MARACANÃ · 27/11/2026 · 37ª RODADA · GOL: KAIO JORGE, 2'",
+    "manchete": {
+     "t": "Kaio Jorge marca, Cruzeiro vence Fluminense e garante 3º lugar do Brasileirão",
+     "fonte": "ESPN · 27/11/2026 · reprodução do título"
+    },
+    "bg": "mineirao_2022.jpg",
+    "cor": "blue"
+   },
+   {
+    "em": "Em casa, o Cruzeiro tem onze vitórias,",
+    "tipo": "campanha",
+    "v": 11,
+    "e": 4,
+    "d": 3,
+    "rotulo": "CRUZEIRO COMO MANDANTE · 18 JOGOS",
+    "bg": "torcida_cruzeiro.jpg"
+   },
+   {
+    "em": "E, no primeiro turno, já havia derrotado",
+    "tipo": "resultado",
+    "casa": "INT",
+    "fora": "CRU",
+    "gc": 1,
+    "gf": 2,
+    "info": "PRIMEIRO TURNO · BRASILEIRÃO 2026",
+    "bg": "beirario_2015.jpg",
+    "cor": "blue"
+   },
+   {
+    "em": "A Raposa não precisa do resultado.",
+    "tipo": "numeros",
+    "titulo": "O QUE O CRUZEIRO AINDA BUSCA",
+    "itens": [
+     [
+      "69",
+      "PONTOS HOJE"
+     ],
+     [
+      "72",
+      "SE VENCER"
+     ]
+    ],
+    "cor": "blue",
+    "bg": "torcida_cruzeiro.jpg"
+   },
+   {
+    "em": "Contar com um Cruzeiro desmotivado",
+    "tipo": "foto",
+    "img": "torcida_cruzeiro.jpg",
+    "grade": "blue",
+    "kb": [
+     0.45,
+     0.5,
+     1.04,
+     0.55,
+     0.5,
+     1.16
+    ],
+    "legenda": "Torcida do Cruzeiro no Mineirão (arquivo, 2009)"
+   }
+  ],
+  "c04": [
+   {
+    "em": "Agora, a parte mais importante.",
+    "tipo": "tabela",
+    "estados": [
+     {
+      "em": "Agora, a parte mais importante.",
+      "base": true,
+      "titulo": "A BRIGA CONTRA O REBAIXAMENTO · ANTES DA 38ª RODADA"
+     },
+     {
+      "em": "Corinthians, 44 pontos.",
+      "base": true,
+      "foco": [
+       "COR"
+      ]
+     },
+     {
+      "em": "Mirassol, também 44.",
+      "base": true,
+      "foco": [
+       "MIR"
+      ]
+     },
+     {
+      "em": "Botafogo, 43.",
+      "base": true,
+      "foco": [
+       "BOT"
+      ]
+     },
+     {
+      "em": "Internacional e Grêmio, 41 cada.",
+      "base": true,
+      "foco": [
+       "INT",
+       "GRE"
+      ]
+     },
+     {
+      "em": "Remo e Chapecoense já estão rebaixados.",
+      "base": true,
+      "nota": "REMO E CHAPECOENSE JÁ ESTÃO REBAIXADOS: 5 CLUBES, 3 VAGAS"
+     }
+    ]
+   },
+   {
+    "em": "Para o Inter, o primeiro cálculo é simples.",
+    "tipo": "tabela",
+    "estados": [
+     {
+      "em": "Para o Inter, o primeiro cálculo é simples.",
+      "base": true,
+      "foco": [
+       "INT"
+      ]
+     },
+     {
+      "em": "Se perder, está rebaixado.",
+      "sim": {
+       "INT": [
+        0,
+        1
+       ]
+      },
+      "foco": [
+       "INT"
+      ],
+      "selo": "DERROTA DO INTER: 41 PONTOS"
+     },
+     {
+      "em": "Se empatar, também.",
+      "sim": {
+       "INT": [
+        1,
+        1
+       ]
+      },
+      "foco": [
+       "INT"
+      ],
+      "selo": "EMPATE DO INTER: 42 PONTOS"
+     },
+     {
+      "em": "Vencendo, o Inter chega aos 44 pontos.",
+      "sim": {
+       "INT": [
+        1,
+        0
+       ]
+      },
+      "foco": [
+       "INT"
+      ],
+      "selo": "VITÓRIA DO INTER: 44 PONTOS",
+      "parcial": true
+     }
+    ]
+   },
+   {
+    "em": "O primeiro jogo que interessa",
+    "tipo": "confronto",
+    "bg": "vila_belmiro.jpg",
+    "casa": "SAN",
+    "fora": "BOT",
+    "info": "VILA BELMIRO · SANTOS",
+    "legenda": "Estádio Urbano Caldeira (Vila Belmiro), Santos"
+   },
+   {
+    "em": "Se o Botafogo perder,",
+    "tipo": "simulacao",
+    "estados": [
+     {
+      "em": "Se o Botafogo perder,",
+      "jogos": {
+       "CRU-INT": [
+        0,
+        1
+       ],
+       "SAN-BOT": [
+        1,
+        0
+       ]
+      },
+      "foco": [
+       "BOT",
+       "INT"
+      ],
+      "parcial": true
+     },
+     {
+      "em": "Se empatar, chega aos mesmos 44,",
+      "jogos": {
+       "CRU-INT": [
+        0,
+        1
+       ],
+       "SAN-BOT": [
+        1,
+        1
+       ]
+      },
+      "foco": [
+       "BOT",
+       "INT"
+      ],
+      "parcial": true
+     },
+     {
+      "em": "Mas, no saldo de gols, o Inter leva vantagem.",
+      "jogos": {
+       "CRU-INT": [
+        0,
+        1
+       ],
+       "SAN-BOT": [
+        1,
+        1
+       ]
+      },
+      "foco": [
+       "BOT",
+       "INT"
+      ],
+      "coluna": "sg",
+      "parcial": true
+     }
+    ]
+   },
+   {
+    "em": "Ou seja: vitória colorada",
+    "tipo": "equacao",
+    "partes": [
+     [
+      "INTER VENCE",
+      "INT"
+     ],
+     [
+      "BOTAFOGO NÃO VENCE",
+      "BOT"
+     ]
+    ],
+    "resultado": "INTER SALVO",
+    "nota": "conferido em todas as combinações de placares de 0 a 5 gols"
+   },
+   {
+    "em": "Mas, se o Botafogo vencer,",
+    "tipo": "foto",
+    "img": "arena_gremio_panorama.jpg",
+    "grade": "neutral",
+    "kb": [
+     0.3,
+     0.5,
+     1.12,
+     0.7,
+     0.5,
+     1.12
+    ],
+    "legenda": "Arena do Grêmio, Porto Alegre"
+   }
+  ],
+  "c05": [
+   {
+    "em": "E aqui o Gre-Nal ganha",
+    "tipo": "duas",
+    "a": [
+     "beirario_2015.jpg",
+     "INT",
+     "BEIRA-RIO"
+    ],
+    "b": [
+     "arena_gremio.jpg",
+     "GRE",
+     "ARENA DO GRÊMIO"
+    ],
+    "destaque": "GRE-NAL INDIRETO"
+   },
+   {
+    "em": "Enquanto o Inter enfrenta o Cruzeiro,",
+    "tipo": "simulacao",
+    "estados": [
+     {
+      "em": "Enquanto o Inter enfrenta o Cruzeiro,",
+      "jogos": {},
+      "base": true,
+      "foco": [
+       "INT",
+       "GRE",
+       "MIR"
+      ],
+      "sem_selo": true
+     },
+     {
+      "em": "O Mirassol tem 44 pontos",
+      "jogos": {},
+      "base": true,
+      "foco": [
+       "MIR"
+      ],
+      "coluna": "sg",
+      "sem_selo": true
+     },
+     {
+      "em": "O Inter também tem saldo negativo de sete.",
+      "jogos": {},
+      "base": true,
+      "foco": [
+       "INT"
+      ],
+      "coluna": "sg",
+      "sem_selo": true
+     },
+     {
+      "em": "O Grêmio, negativo de nove.",
+      "jogos": {},
+      "base": true,
+      "foco": [
+       "GRE"
+      ],
+      "coluna": "sg",
+      "sem_selo": true
+     },
+     {
+      "em": "Se os dois gaúchos vencerem,",
+      "jogos": {
+       "CRU-INT": [
+        0,
+        1
+       ],
+       "GRE-MIR": [
+        1,
+        0
+       ]
+      },
+      "foco": [
+       "INT",
+       "GRE",
+       "MIR"
+      ],
+      "parcial": true
+     },
+     {
+      "em": "Imagine que o Botafogo vença.",
+      "jogos": {
+       "SAN-BOT": [
+        0,
+        1
+       ],
+       "REM-COR": [
+        0,
+        0
+       ]
+      },
+      "foco": [
+       "BOT"
+      ]
+     },
+     {
+      "em": "O Inter ganha do Cruzeiro por um a zero,",
+      "jogos": {
+       "SAN-BOT": [
+        0,
+        1
+       ],
+       "REM-COR": [
+        0,
+        0
+       ],
+       "CRU-INT": [
+        0,
+        1
+       ]
+      },
+      "foco": [
+       "INT"
+      ]
+     },
+     {
+      "em": "e o Grêmio vence o Mirassol pelo mesmo placar.",
+      "jogos": {
+       "SAN-BOT": [
+        0,
+        1
+       ],
+       "REM-COR": [
+        0,
+        0
+       ],
+       "CRU-INT": [
+        0,
+        1
+       ],
+       "GRE-MIR": [
+        1,
+        0
+       ]
+      },
+      "foco": [
+       "GRE",
+       "MIR"
+      ]
+     },
+     {
+      "em": "O Inter fica com o melhor saldo dos três",
+      "jogos": {
+       "SAN-BOT": [
+        0,
+        1
+       ],
+       "REM-COR": [
+        0,
+        0
+       ],
+       "CRU-INT": [
+        0,
+        1
+       ],
+       "GRE-MIR": [
+        1,
+        0
+       ]
+      },
+      "foco": [
+       "INT"
+      ],
+      "coluna": "sg"
+     },
+     {
+      "em": "Mas, se nesse mesmo cenário o Grêmio vencer por três a zero,",
+      "jogos": {
+       "SAN-BOT": [
+        0,
+        1
+       ],
+       "REM-COR": [
+        0,
+        0
+       ],
+       "CRU-INT": [
+        0,
+        1
+       ],
+       "GRE-MIR": [
+        2,
+        0
+       ]
+      },
+      "foco": [
+       "GRE"
+      ]
+     },
+     {
+      "em": "os rivais empatam no saldo.",
+      "jogos": {
+       "SAN-BOT": [
+        0,
+        1
+       ],
+       "REM-COR": [
+        0,
+        0
+       ],
+       "CRU-INT": [
+        0,
+        1
+       ],
+       "GRE-MIR": [
+        3,
+        0
+       ]
+      },
+      "foco": [
+       "GRE",
+       "INT"
+      ],
+      "coluna": "sg"
+     },
+     {
+      "em": "E o Tricolor passa à frente",
+      "jogos": {
+       "SAN-BOT": [
+        0,
+        1
+       ],
+       "REM-COR": [
+        0,
+        0
+       ],
+       "CRU-INT": [
+        0,
+        1
+       ],
+       "GRE-MIR": [
+        3,
+        0
+       ]
+      },
+      "foco": [
+       "GRE",
+       "INT"
+      ],
+      "coluna": "gp"
+     }
+    ]
+   },
+   {
+    "em": "Um gol em Porto Alegre pode decidir",
+    "tipo": "mapa",
+    "cidades": [
+     "POA",
+     "BH"
+    ],
+    "linha": [
+     "POA",
+     "BH"
+    ],
+    "rotulo": "≈ {km} KM EM LINHA RETA"
+   },
+   {
+    "em": "É um Gre-Nal disputado em dois estádios",
+    "tipo": "duas",
+    "a": [
+     "mineirao_noite.jpg",
+     "INT",
+     "MINEIRÃO"
+    ],
+    "b": [
+     "arena_gremio_panorama.jpg",
+     "GRE",
+     "ARENA DO GRÊMIO"
+    ],
+    "destaque": "GRE-NAL INDIRETO"
+   }
+  ],
+  "c06": [
+   {
+    "em": "O rebaixamento pode ser decidido por cartões?",
+    "tipo": "cartoes_intro"
+   },
+   {
+    "em": "Imagine que o Botafogo vença,",
+    "tipo": "simulacao",
+    "estados": [
+     {
+      "em": "Imagine que o Botafogo vença,",
+      "jogos": {
+       "SAN-BOT": [
+        0,
+        1
+       ],
+       "REM-COR": [
+        0,
+        0
+       ]
+      },
+      "foco": [
+       "BOT"
+      ]
+     },
+     {
+      "em": "que o Inter ganhe do Cruzeiro por dois a um",
+      "jogos": {
+       "SAN-BOT": [
+        0,
+        1
+       ],
+       "REM-COR": [
+        0,
+        0
+       ],
+       "CRU-INT": [
+        1,
+        2
+       ]
+      },
+      "foco": [
+       "INT"
+      ]
+     },
+     {
+      "em": "e que o Grêmio vença o Mirassol por três a zero.",
+      "jogos": {
+       "SAN-BOT": [
+        0,
+        1
+       ],
+       "REM-COR": [
+        0,
+        0
+       ],
+       "CRU-INT": [
+        1,
+        2
+       ],
+       "GRE-MIR": [
+        3,
+        0
+       ]
+      },
+      "foco": [
+       "GRE",
+       "INT"
+      ],
+      "coluna": "gp"
+     }
+    ]
+   },
+   {
+    "em": "Os dois gigantes gaúchos terminariam iguais",
+    "tipo": "criterios",
+    "a": "INT",
+    "b": "GRE",
+    "valores": [
+     [
+      "PONTOS",
+      "44",
+      "44"
+     ],
+     [
+      "VITÓRIAS",
+      "11",
+      "11"
+     ],
+     [
+      "SALDO DE GOLS",
+      "−6",
+      "−6"
+     ],
+     [
+      "GOLS MARCADOS",
+      "44",
+      "44"
+     ],
+     [
+      "CONFRONTO DIRETO",
+      "0×0 · 1×1",
+      "0×0 · 1×1"
+     ],
+     [
+      "MENOS CARTÕES VERMELHOS",
+      "?",
+      "?"
+     ],
+     [
+      "MENOS CARTÕES AMARELOS",
+      "?",
+      "?"
+     ],
+     [
+      "SORTEIO",
+      "",
+      ""
+     ]
+    ],
+    "marcos": [
+     {
+      "em": "Os dois gigantes gaúchos terminariam iguais",
+      "ate": 3
+     },
+     {
+      "em": "E os dois Gre-Nais do campeonato",
+      "ate": 4,
+      "grenais": true
+     },
+     {
+      "em": "A vaga iria para os critérios disciplinares:",
+      "ate": 6
+     },
+     {
+      "em": "Como os levantamentos divulgados divergem",
+      "ate": 6,
+      "aviso": "CONTAGEM DISCIPLINAR DO INTER: OFICIAL SÓ PELA CBF"
+     }
+    ]
+   },
+   {
+    "em": "Entre Grêmio e Mirassol, o caso é ainda mais raro.",
+    "tipo": "sorteio",
+    "marcos": [
+     {
+      "em": "Entre Grêmio e Mirassol, o caso é ainda mais raro.",
+      "fase": 0
+     },
+     {
+      "em": "Com uma vitória gremista por um gol,",
+      "fase": 1
+     },
+     {
+      "em": "Cada um tem dez vermelhos.",
+      "fase": 2
+     },
+     {
+      "em": "Nos amarelos, 95 do Mirassol contra 96 do Grêmio.",
+      "fase": 3
+     },
+     {
+      "em": "Se o Mirassol levar exatamente um amarelo a mais",
+      "fase": 4
+     },
+     {
+      "em": "E a vaga iria para o sorteio",
+      "fase": 5
+     }
+    ],
+    "nota": "Só faria diferença se apenas um entre Internacional e Botafogo vencer."
+   },
+   {
+    "em": "Cada detalhe de 38 rodadas",
+    "tipo": "foto",
+    "img": "arena_gremio_panorama.jpg",
+    "grade": "night",
+    "kb": [
+     0.5,
+     0.5,
+     1.04,
+     0.5,
+     0.5,
+     1.14
+    ],
+    "texto": {
+     "t": "38 RODADAS",
+     "sub": "decididas em detalhes"
+    }
+   }
+  ],
+  "c07": [
+   {
+    "em": "Grêmio e Inter podem cair juntos?",
+    "tipo": "duas",
+    "a": [
+     "torcida_inter_2016.jpg",
+     "INT",
+     "INTERNACIONAL"
+    ],
+    "b": [
+     "arena_gremio_2024.jpg",
+     "GRE",
+     "GRÊMIO"
+    ],
+    "destaque": "QUEDA DOS DOIS: INÉDITA",
+    "desce": true
+   },
+   {
+    "em": "Segundo a UFMG,",
+    "tipo": "barras",
+    "titulo": "RISCO DE REBAIXAMENTO",
+    "itens": [
+     [
+      "INTERNACIONAL",
+      88.8,
+      "INT"
+     ],
+     [
+      "GRÊMIO",
+      66.4,
+      "GRE"
+     ],
+     [
+      "OS DOIS JUNTOS",
+      58.1,
+      "DUO"
+     ]
+    ],
+    "foco": 2,
+    "fonte": "Probabilidades do Futebol · UFMG · após a 37ª rodada (29/11/2026)"
+   },
+   {
+    "em": "Basta, por exemplo, que nenhum dos dois vença.",
+    "tipo": "simulacao",
+    "estados": [
+     {
+      "em": "Basta, por exemplo, que nenhum dos dois vença.",
+      "jogos": {
+       "CRU-INT": [
+        1,
+        1
+       ],
+       "GRE-MIR": [
+        1,
+        1
+       ],
+       "SAN-BOT": [
+        1,
+        1
+       ],
+       "REM-COR": [
+        0,
+        0
+       ]
+      },
+      "foco": [
+       "INT",
+       "GRE"
+      ]
+     }
+    ]
+   },
+   {
+    "em": "Mas também existe o caminho oposto.",
+    "tipo": "simulacao",
+    "estados": [
+     {
+      "em": "Mas também existe o caminho oposto.",
+      "jogos": {},
+      "base": true,
+      "foco": [
+       "INT",
+       "GRE"
+      ],
+      "sem_selo": true
+     },
+     {
+      "em": "Se o Inter vencer,",
+      "jogos": {
+       "CRU-INT": [
+        0,
+        1
+       ]
+      },
+      "foco": [
+       "INT"
+      ],
+      "parcial": true
+     },
+     {
+      "em": "o Botafogo não vencer",
+      "jogos": {
+       "CRU-INT": [
+        0,
+        1
+       ],
+       "SAN-BOT": [
+        1,
+        1
+       ]
+      },
+      "foco": [
+       "BOT"
+      ],
+      "parcial": true
+     },
+     {
+      "em": "e o Grêmio ganhar do Mirassol",
+      "jogos": {
+       "CRU-INT": [
+        0,
+        1
+       ],
+       "SAN-BOT": [
+        1,
+        1
+       ],
+       "GRE-MIR": [
+        2,
+        0
+       ],
+       "REM-COR": [
+        0,
+        0
+       ]
+      },
+      "foco": [
+       "GRE",
+       "MIR"
+      ]
+     },
+     {
+      "em": "Botafogo e Mirassol ficam com as vagas",
+      "jogos": {
+       "CRU-INT": [
+        0,
+        1
+       ],
+       "SAN-BOT": [
+        1,
+        1
+       ],
+       "GRE-MIR": [
+        2,
+        0
+       ],
+       "REM-COR": [
+        0,
+        0
+       ]
+      },
+      "foco": [
+       "BOT",
+       "MIR"
+      ]
+     }
+    ]
+   },
+   {
+    "em": "E o Corinthians?",
+    "tipo": "confronto",
+    "bg": "mangueirao.jpg",
+    "casa": "REM",
+    "fora": "COR",
+    "info": "MANGUEIRÃO · BELÉM",
+    "legenda": "Mangueirão, Belém",
+    "nota": "O EMPATE BASTA AO CORINTHIANS"
+   },
+   {
+    "em": "Mesmo perdendo, o saldo de gols zerado",
+    "tipo": "saldos",
+    "itens": [
+     [
+      "COR",
+      0
+     ],
+     [
+      "MIR",
+      -7
+     ],
+     [
+      "INT",
+      -7
+     ],
+     [
+      "GRE",
+      -9
+     ],
+     [
+      "BOT",
+      -12
+     ]
+    ],
+    "foco": "COR"
+   },
+   {
+    "em": "A última rodada transforma quatro partidas",
+    "tipo": "quatro",
+    "jogos": [
+     [
+      "CRU",
+      "INT",
+      "mineirao_noite.jpg",
+      "MINEIRÃO"
+     ],
+     [
+      "GRE",
+      "MIR",
+      "arena_gremio_panorama.jpg",
+      "ARENA DO GRÊMIO"
+     ],
+     [
+      "SAN",
+      "BOT",
+      "vila_belmiro_2021.jpg",
+      "VILA BELMIRO"
+     ],
+     [
+      "REM",
+      "COR",
+      "mangueirao.jpg",
+      "MANGUEIRÃO"
+     ]
+    ]
+   }
+  ],
+  "c08": [
+   {
+    "em": "Do lado colorado,",
+    "tipo": "campo",
+    "time": "INT",
+    "tecnico": "Eduardo Baptista",
+    "formacao": "4-3-3",
+    "linhas": [
+     [
+      "Kauan Jesus"
+     ],
+     [
+      "Ronaldo",
+      "Maripán",
+      "Juninho",
+      "Aguirre"
+     ],
+     [
+      "Villagra",
+      "Thiago Maia",
+      "Matheus Bahia"
+     ],
+     [
+      "Vitinho",
+      "Alerrandro",
+      "Alan Patrick"
+     ]
+    ],
+    "fonte": "Provável escalação segundo Rádio Itatiaia e Terra (01/12/2026). Há variação entre veículos: o Trivela aponta Victor Gabriel no lugar de Ronaldo.",
+    "marcos": [
+     {
+      "em": "Do lado colorado,",
+      "f": 0
+     },
+     {
+      "em": "E com desfalques:",
+      "f": 1,
+      "fora": [
+       "Gabriel Mercado",
+       "Bruno Gomes"
+      ]
+     },
+     {
+      "em": "Alan Patrick deve ser o principal criador",
+      "f": 2,
+      "foco": [
+       "Alan Patrick",
+       "Vitinho",
+       "Alerrandro"
+      ],
+      "setas": [
+       [
+        "Alan Patrick",
+        "Alerrandro"
+       ],
+       [
+        "Alan Patrick",
+        "Vitinho"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "em": "No Cruzeiro, o goleiro Otávio está suspenso,",
+    "tipo": "campo",
+    "time": "CRU",
+    "tecnico": "Artur Jorge",
+    "formacao": "4-3-3",
+    "linhas": [
+     [
+      "Cássio"
+     ],
+     [
+      "Kauã Moraes",
+      "Fabrício Bruno",
+      "Lucas Villalba",
+      "Gabriel Rojas"
+     ],
+     [
+      "Zé Lucas",
+      "Matheus Henrique",
+      "Gerson"
+     ],
+     [
+      "Matheus Pereira",
+      "Kaio Jorge",
+      "Bruno Rodrigues"
+     ]
+    ],
+    "fonte": "Provável escalação segundo O Tempo e Diário Celeste (01/12/2026). Sujeita a confirmação.",
+    "marcos": [
+     {
+      "em": "No Cruzeiro, o goleiro Otávio está suspenso,",
+      "f": 1,
+      "fora": [
+       "Otávio",
+       "Jonathan Jesus"
+      ],
+      "foco": [
+       "Cássio"
+      ]
+     },
+     {
+      "em": "Mas Matheus Pereira e Kaio Jorge",
+      "f": 2,
+      "foco": [
+       "Matheus Pereira",
+       "Kaio Jorge"
+      ],
+      "setas": [
+       [
+        "Matheus Pereira",
+        "Kaio Jorge"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "em": "O Inter precisa controlar a ansiedade,",
+    "tipo": "chaves",
+    "titulo": "O QUE O INTER PRECISA",
+    "itens": [
+     "CONTROLAR A ANSIEDADE",
+     "APROVEITAR AS CHANCES",
+     "EVITAR ERROS ATRÁS"
+    ],
+    "bg": "mineirao_noite.jpg"
+   },
+   {
+    "em": "Um gol sofrido cedo",
+    "tipo": "relogio",
+    "bg": "mineirao_2022.jpg",
+    "t": "CADA MINUTO CONTA",
+    "sub": "UM GOL MUDA A TABELA EM TEMPO REAL",
+    "corre": true
+   }
+  ],
+  "c09": [
+   {
+    "em": "Uma queda não seria apenas",
+    "tipo": "foto",
+    "img": "beirario_2015.jpg",
+    "grade": "night",
+    "kb": [
+     0.5,
+     0.5,
+     1.15,
+     0.5,
+     0.5,
+     1.03
+    ],
+    "texto": {
+     "t": "O PESO DE UMA QUEDA",
+     "sub": ""
+    }
+   },
+   {
+    "em": "A Série B pode significar",
+    "tipo": "chaves",
+    "titulo": "O QUE A SÉRIE B PODE SIGNIFICAR",
+    "itens": [
+     "MENOS RECEITA",
+     "DIFICULDADE PARA MANTER O ELENCO",
+     "MUDANÇAS NO PLANEJAMENTO",
+     "PRESSÃO SOBRE A DIRETORIA"
+    ],
+    "bg": "beirario_2015b.jpg"
+   },
+   {
+    "em": "Um clube campeão do mundo",
+    "tipo": "foto",
+    "img": "inter_mundial_2006.jpg",
+    "grade": "fade",
+    "kb": [
+     0.5,
+     0.4,
+     1.2,
+     0.5,
+     0.42,
+     1.08
+    ],
+    "legenda": "Dezembro de 2006: a camisa do novo campeão mundial"
+   },
+   {
+    "em": "Mas o futebol já mostrou",
+    "tipo": "foto",
+    "img": "torcida_inter_3.jpg",
+    "grade": "red",
+    "kb": [
+     0.5,
+     0.5,
+     1.04,
+     0.45,
+     0.5,
+     1.16
+    ],
+    "legenda": "Torcida colorada no entorno do Beira-Rio, 2015"
+   },
+   {
+    "em": "Enquanto existir uma possibilidade,",
+    "tipo": "frase",
+    "linhas": [
+     "ENQUANTO EXISTIR",
+     "UMA POSSIBILIDADE"
+    ],
+    "cor": "red",
+    "bg": "torcida_inter_1.jpg",
+    "fino": true
+   }
+  ],
+  "c10": [
+   {
+    "em": "Nesta quarta-feira, às nove e meia da noite,",
+    "tipo": "mapa",
+    "cidades": [
+     "BH",
+     "POA",
+     "SAN",
+     "BEL"
+    ],
+    "rotulo": "21h30 · QUATRO ESTÁDIOS CONECTADOS",
+    "marcos": [
+     {
+      "em": "Nesta quarta-feira, às nove e meia da noite,",
+      "foco": null
+     },
+     {
+      "em": "No Mineirão, Cruzeiro e Internacional.",
+      "foco": "BH"
+     },
+     {
+      "em": "Na Vila Belmiro, Santos e Botafogo.",
+      "foco": "SAN"
+     },
+     {
+      "em": "Na Arena do Grêmio, o Tricolor recebe o Mirassol.",
+      "foco": "POA"
+     },
+     {
+      "em": "E em Belém, o Remo enfrenta o Corinthians.",
+      "foco": "BEL"
+     }
+    ]
+   },
+   {
+    "em": "Cada gol pode mudar a classificação.",
+    "tipo": "simulacao",
+    "estados": [
+     {
+      "em": "Cada gol pode mudar a classificação.",
+      "jogos": {
+       "CRU-INT": [
+        0,
+        0
+       ],
+       "GRE-MIR": [
+        0,
+        0
+       ],
+       "SAN-BOT": [
+        0,
+        0
+       ],
+       "REM-COR": [
+        0,
+        0
+       ]
+      },
+      "foco": [],
+      "relogio": true,
+      "selo_texto": "0 A 0 EM TODOS OS JOGOS"
+     }
+    ]
+   },
+   {
+    "em": "O Inter precisa vencer.",
+    "tipo": "frase",
+    "linhas": [
+     "SÓ A VITÓRIA",
+     "INTERESSA"
+    ],
+    "cor": "red",
+    "bg": "mineirao_noite.jpg"
+   },
+   {
+    "em": "As probabilidades são desfavoráveis.",
+    "tipo": "stat",
+    "valor": "88,8%",
+    "rotulo": "DE RISCO DE REBAIXAMENTO",
+    "fonte": "Probabilidades do Futebol · UFMG · após a 37ª rodada (29/11/2026)",
+    "bg": "beirario_2016.jpg",
+    "cor": "red"
+   },
+   {
+    "em": "Mas os jogos ainda não foram disputados.",
+    "tipo": "foto",
+    "img": "mineirao_noite.jpg",
+    "grade": "night",
+    "kb": [
+     0.5,
+     0.5,
+     1.02,
+     0.5,
+     0.5,
+     1.12
+    ],
+    "texto": {
+     "t": "OS JOGOS AINDA NÃO FORAM DISPUTADOS",
+     "sub": ""
+    }
+   },
+   {
+    "em": "O Internacional vai protagonizar",
+    "tipo": "pergunta",
+    "bg": "beirario_rio.jpg",
+    "t": "RECUPERAÇÃO HISTÓRICA OU SEGUNDA QUEDA?",
+    "escudo": "INT"
+   },
+   {
+    "em": "Deixe nos comentários",
+    "tipo": "cta"
+   },
+   {
+    "em": "Inscreva-se no canal",
+    "tipo": "fim"
+   }
+  ]
+ }
+}

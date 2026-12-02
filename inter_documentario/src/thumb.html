@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Miniatura</title>
+<style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script src="timeline.js"></script><script src="lib.js"></script>
+<script>
+(async function () {
+  const fam = [[700,'barlow-condensed-latin-700-normal'],[800,'barlow-condensed-latin-800-normal'],[900,'barlow-condensed-latin-900-normal']];
+  await Promise.all(fam.map(([w,f]) => new FontFace('Barlow Condensed', `url(../assets/fonts/${f}.woff2)`, {weight: String(w)}).load().then(ff => document.fonts.add(ff))));
+  await Promise.all(['beirario_2016.jpg','escudo_inter.png','escudo_cruzeiro.png'].map(n => new Promise(ok => { const im = new Image(); im.onload = () => { IMG[n] = im; ok(); }; im.src = '../assets/fotos/' + n; })));
+  prepararGrao();
+  const ctx = document.getElementById('c').getContext('2d');
+  foto(ctx, 'beirario_2016.jpg', 'red', 0, [0.62, 0.55, 1.15, 0.62, 0.55, 1.15]);
+  const g = ctx.createLinearGradient(0, 0, W * 0.75, 0);
+  g.addColorStop(0, 'rgba(8,4,5,0.95)'); g.addColorStop(0.55, 'rgba(8,4,5,0.75)'); g.addColorStop(1, 'rgba(8,4,5,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ret(ctx, 60, 70, 830, 92, 8, COR.inter);
+  texto(ctx, '90 MINUTOS PARA SOBREVIVER', 475, 140, { tam: 66, peso: 900, al: 'center', esp: 2 });
+  texto(ctx, '88,8%', 50, 610, { tam: 430, peso: 900, cor: '#FFFFFF', esp: -6, sombra: 30 });
+  texto(ctx, 'DE RISCO DE QUEDA', 80, 752, { tam: 118, peso: 900, cor: '#FFFFFF', esp: 2, sombra: 20 });
+  ctx.fillStyle = COR.inter; ctx.fillRect(80, 785, 760, 16);
+  texto(ctx, 'SEGUNDO A UFMG · ÚLTIMA RODADA DO BRASILEIRÃO', 82, 852, { tam: 40, peso: 800, cor: '#F1D6D6', esp: 3 });
+  ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.7)'; ctx.shadowBlur = 40;
+  selo(ctx, 'INT', 1490, 470, 290); ctx.restore();
+  ret(ctx, 1290, 840, 420, 150, 14, 'rgba(10,12,16,0.85)');
+  selo(ctx, 'CRU', 1380, 915, 56);
+  texto(ctx, '× CRUZEIRO', 1450, 940, { tam: 64, peso: 900 });
+  acabamento(ctx, 3);
+  window.PRONTO = true;
+})();
+</script></body></html>
