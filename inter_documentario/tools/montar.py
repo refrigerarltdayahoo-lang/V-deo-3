@@ -327,7 +327,7 @@ def gerar_srt(pals):
         fim_frase = p["w"][-1] in ".?!" or (prox is not None and prox["cap"] != p["cap"])
         pausa = prox is not None and prox["a"] - p["b"] > 0.55
         virgula = p["w"][-1] in ",:;" and len(txt) > 38
-        if fim_frase or pausa or virgula or len(txt) > 70 or prox is None:
+        if fim_frase or pausa or virgula or len(txt) > 84 or prox is None:
             if len(txt) < 14 and not (fim_frase or pausa) and prox is not None:
                 continue
             # não termina legenda em palavra fraca (artigo, preposição, conjunção): ela passa para a próxima
@@ -336,25 +336,42 @@ def gerar_srt(pals):
                 sobra.insert(0, atual.pop())
             fecha()
             atual.extend(sobra)
-    # legenda curta demais (ex.: "Sim.") se junta à seguinte quando elas estão coladas
-    juntas = []
-    for c in cues:
-        if juntas:
-            ant = juntas[-1]
-            dur_ant = ant[-1]["b"] - ant[0]["a"]
-            if dur_ant < 0.85 and c[0]["a"] - ant[-1]["b"] < 0.35 and len(" ".join(x["w"] for x in ant + c)) <= 84:
-                juntas[-1] = ant + c
+    def cabe(ws):
+        t = " ".join(x["w"] for x in ws)
+        return len(t) <= 42 or "\n" in quebrar(t)
+
+    def dividir(ws):
+        """Parte uma legenda que não cabe em duas linhas de 42 caracteres (prefere vírgula perto do meio)."""
+        if cabe(ws) or len(ws) < 4:
+            return [ws]
+        meio = len(" ".join(x["w"] for x in ws)) / 2
+        melhor, custo = None, 1e9
+        acum = 0
+        for k in range(1, len(ws)):
+            acum += len(ws[k - 1]["w"]) + 1
+            c = abs(acum - meio) - (30 if ws[k - 1]["w"][-1] in ",;:" else 0) + (40 if norm(ws[k - 1]["w"]) in FRACAS else 0)
+            if c < custo:
+                custo, melhor = c, k
+        return dividir(ws[:melhor]) + dividir(ws[melhor:])
+
+    cues = [p for c in cues for p in dividir(c)]
+    # legenda curta demais (ex.: "Sim.") se junta à vizinha: à anterior se couber, senão à seguinte
+    mudou = True
+    while mudou:
+        mudou = False
+        for k, c in enumerate(cues):
+            if c[-1]["b"] - c[0]["a"] >= 0.85 or len(cues) == 1:
                 continue
-        juntas.append(c)
-    # e, se ainda sobrar uma curta (fala isolada antes de uma pausa), ela se junta à anterior
-    juntas2 = []
-    for c in cues:
-        if juntas2 and c[-1]["b"] - c[0]["a"] < 0.85 and c[0]["a"] - juntas2[-1][-1]["b"] < 0.6 \
-                and len(" ".join(x["w"] for x in juntas2[-1] + c)) <= 84:
-            juntas2[-1] = juntas2[-1] + c
-            continue
-        juntas2.append(c)
-    cues = juntas2
+            if k > 0 and cabe(cues[k - 1] + c) and c[0]["a"] - cues[k - 1][-1]["b"] < 0.8:
+                cues[k - 1] = cues[k - 1] + c
+                del cues[k]
+                mudou = True
+                break
+            if k + 1 < len(cues) and cabe(c + cues[k + 1]) and cues[k + 1][0]["a"] - c[-1]["b"] < 0.8:
+                cues[k + 1] = c + cues[k + 1]
+                del cues[k]
+                mudou = True
+                break
     out = []
     for k, c in enumerate(cues):
         a = c[0]["a"]

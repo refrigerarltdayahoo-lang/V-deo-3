@@ -23,3 +23,11 @@ python3 -m motor_edicao renderizar projetos/resumo_portas_1e2.json
 ```
 
 Guia completo em [MOTOR_EDICAO.md](MOTOR_EDICAO.md).
+
+---
+
+# O Internacional está a 90 minutos de um desastre histórico
+
+Documentário esportivo horizontal (1920 × 1080, 30 fps, 9 min 59 s) sobre a última rodada do Brasileirão 2026
+(Cruzeiro × Internacional, 2/12/2026). Vídeo, miniatura, legendas, roteiro, fontes e projeto editável em
+[`inter_documentario/`](inter_documentario/README.md); entregáveis em `inter_documentario/entrega/`.
