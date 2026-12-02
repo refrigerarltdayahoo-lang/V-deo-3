@@ -8,7 +8,7 @@ Dados conferidos em 02/12/2026, antes dos jogos. Toda tabela com o selo **SIMULA
 
 | arquivo | o que é |
 |---|---|
-| `VIDEO_INTER_FINAL.mp4` | vídeo final, H.264 High + AAC 192 kbps, −14 LUFS |
+| `VIDEO_INTER_FINAL.mp4` | vídeo final 1920 × 1080, 30 fps, H.264 High (duas passadas, ~93 MB) + AAC 160 kbps, −14 LUFS |
 | `THUMBNAIL_INTER.png` | miniatura 1280 × 720 |
 | `LEGENDAS_INTER.srt` | legendas sincronizadas com a narração (para o YouTube, como legenda oculta) |
 | `FONTES_E_CREDITOS.md` | fontes de cada dado, manchetes citadas, licença e autor de cada foto |

@@ -9,6 +9,8 @@
   window.DURATION = TL.duracao;
   const SEM_HUD = new Set(['capitulo', 'pergunta', 'fim', 'cta', 'quatro']);
   const TR = 0.45;
+  // cenas de dados ganham um movimento lento de câmera (nada fica parado como slide)
+  const DERIVA = new Set(['tabela', 'simulacao', 'criterios', 'sorteio', 'barras', 'saldos', 'campo', 'mapa', 'equacao', 'cartoes_intro', 'cta', 'chaves', 'capitulo', 'quatro', 'linha_tempo', 'numeros', 'resultado', 'subida', 'sequencia', 'campanha', 'cronometro']);
 
   function imagensUsadas() {
     const s = new Set(['escudo_inter.png', 'escudo_cruzeiro.png']);
@@ -48,6 +50,12 @@
     const f = CENAS[p.tipo];
     const lt = t - p.t0, D = p.t1 - p.t0;
     c.save();
+    if (DERIVA.has(p.tipo)) {
+      const z = 1 + 0.035 * eIO(clamp(lt / Math.max(D, 0.1)));
+      const dx = 14 * Math.sin(lt * 0.35), dy = 8 * Math.cos(lt * 0.27);
+      c.fillStyle = COR.fundo; c.fillRect(0, 0, W, H);
+      c.translate(W / 2 + dx, H / 2 + dy); c.scale(z, z); c.translate(-W / 2, -H / 2);
+    }
     if (f) f(c, p, lt, D, t);
     else { c.fillStyle = '#300'; c.fillRect(0, 0, W, H); texto(c, 'CENA SEM DESENHO: ' + p.tipo, 100, 200, { tam: 60 }); }
     c.restore();

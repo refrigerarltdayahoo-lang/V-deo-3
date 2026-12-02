@@ -147,7 +147,9 @@ function proj(lat, lon) {
 const NOMES_CIDADES = { POA: ['PORTO ALEGRE', 'Arena do Grêmio · Grêmio × Mirassol', 'GRE', 'MIR'], BH: ['BELO HORIZONTE', 'Mineirão · Cruzeiro × Internacional', 'CRU', 'INT'], SAN: ['SANTOS', 'Vila Belmiro · Santos × Botafogo', 'SAN', 'BOT'], BEL: ['BELÉM', 'Mangueirão · Remo × Corinthians', 'REM', 'COR'] };
 CENAS.mapa = (ctx, p, lt, D, T) => {
   ctx.fillStyle = COR.fundo; ctx.fillRect(0, 0, W, H);
-  const a = eOut(prog(lt, 0, 0.6));
+  const gl = ctx.createRadialGradient(700, 540, 50, 700, 540, 900); gl.addColorStop(0, 'rgba(60,70,90,0.35)'); gl.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = gl; ctx.fillRect(0, 0, W, H);
+  const a = 0.45 + 0.55 * eOut(prog(lt, 0, 0.6));
   ctx.save(); ctx.globalAlpha = a;
   ctx.beginPath();
   for (const anel of window.BRASIL) { anel.forEach(([lon, lat], i) => { const [x, y] = proj(lat, lon); if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); }); ctx.closePath(); }

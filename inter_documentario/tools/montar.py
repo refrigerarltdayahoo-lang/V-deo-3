@@ -309,6 +309,10 @@ def quebrar(texto, larg=42):
     return melhor or texto
 
 
+FRACAS = {"o", "a", "os", "as", "um", "uma", "de", "da", "do", "das", "dos", "com", "em", "no", "na", "nos", "nas",
+          "e", "que", "por", "para", "pelo", "pela", "ao", "se", "mais", "sua", "seu"}
+
+
 def gerar_srt(pals):
     cues, atual = [], []
 
@@ -326,7 +330,31 @@ def gerar_srt(pals):
         if fim_frase or pausa or virgula or len(txt) > 70 or prox is None:
             if len(txt) < 14 and not (fim_frase or pausa) and prox is not None:
                 continue
+            # não termina legenda em palavra fraca (artigo, preposição, conjunção): ela passa para a próxima
+            sobra = []
+            while not (fim_frase or pausa or virgula) and len(atual) > 3 and norm(atual[-1]["w"]) in FRACAS:
+                sobra.insert(0, atual.pop())
             fecha()
+            atual.extend(sobra)
+    # legenda curta demais (ex.: "Sim.") se junta à seguinte quando elas estão coladas
+    juntas = []
+    for c in cues:
+        if juntas:
+            ant = juntas[-1]
+            dur_ant = ant[-1]["b"] - ant[0]["a"]
+            if dur_ant < 0.85 and c[0]["a"] - ant[-1]["b"] < 0.35 and len(" ".join(x["w"] for x in ant + c)) <= 84:
+                juntas[-1] = ant + c
+                continue
+        juntas.append(c)
+    # e, se ainda sobrar uma curta (fala isolada antes de uma pausa), ela se junta à anterior
+    juntas2 = []
+    for c in cues:
+        if juntas2 and c[-1]["b"] - c[0]["a"] < 0.85 and c[0]["a"] - juntas2[-1][-1]["b"] < 0.6 \
+                and len(" ".join(x["w"] for x in juntas2[-1] + c)) <= 84:
+            juntas2[-1] = juntas2[-1] + c
+            continue
+        juntas2.append(c)
+    cues = juntas2
     out = []
     for k, c in enumerate(cues):
         a = c[0]["a"]

@@ -106,6 +106,7 @@ def seg(s):
 prob = []
 fim_ant = 0
 for n, a_, b_, txt in cues:
+    txt = txt.strip()
     ta, tb = seg(a_), seg(b_)
     if ta < fim_ant - 1e-3: prob.append(f"{n}: sobrepõe a anterior")
     if not (0.85 <= tb - ta <= 7.5): prob.append(f"{n}: dura {tb - ta:.2f}s")

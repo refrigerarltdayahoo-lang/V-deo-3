@@ -239,7 +239,7 @@ CENAS.capitulo = (ctx, p, lt, D) => {
   ctx.save(); ctx.globalAlpha = 0.08; ctx.strokeStyle = cor; ctx.lineWidth = 2;
   for (let i = -20; i < 40; i++) { const x = i * 80 + (lt * 40) % 80; ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x - 600, H); ctx.stroke(); }
   ctx.restore();
-  const a = eOut(prog(lt, 0.05, 0.5)), b = 1 - eIn(prog(lt, D - 0.45, 0.45));
+  const a = eOut(prog(lt, 0.05, 0.5)), b = 1;
   ctx.save(); ctx.globalAlpha = a * b;
   const n = String(p.n).padStart(2, '0');
   ctx.lineWidth = 4; ctx.strokeStyle = cor;
