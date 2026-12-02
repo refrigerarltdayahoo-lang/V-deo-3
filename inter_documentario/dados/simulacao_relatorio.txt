@@ -1,0 +1,85 @@
+combinações de placares (0 a 5 gols por time): 1,679,616
+
+  Corinthians    fica 1,667,961   cai    10,335   depende de critério sem dado   1,320
+  Mirassol       fica 1,326,780   cai   352,836   depende de critério sem dado       0
+  Botafogo       fica 1,037,772   cai   641,844   depende de critério sem dado       0
+  Internacional  fica   520,770   cai 1,154,361   depende de critério sem dado   4,485
+  Grêmio         fica   481,080   cai 1,195,371   depende de critério sem dado   3,165
+  Inter e Grêmio caem juntos em 787,311 combinações; ficam juntos em 113,970
+
+empates que chegam a critérios além dos gols:
+  cartoes                  GRE/INT           15,552
+  confronto_desconhecido   COR/INT            5,184
+
+afirmações do roteiro:
+  OK    1 Inter sem vencer cai
+  OK    2 Inter vence + Botafogo não vence -> fica
+  OK    3 Corinthians empata -> fica
+  OK    4 Inter V + Bot não V + Grêmio por 2+ -> ambos ficam
+  OK    5 Inter V + Bot V + Grêmio não vence -> Inter cai (Cor não perde)
+  OK    6 Mirassol empata -> fica
+
+Cap.5 Botafogo vence, Inter 1x0, Grêmio 1x0
+   15º Botafogo       46 pts  12 V  SG -11  GP 49  -> fica
+   16º Corinthians    45 pts  11 V  SG +0  GP 45  -> fica
+   17º Internacional  44 pts  11 V  SG -6  GP 43  -> fica
+   18º Mirassol       44 pts  11 V  SG -8  GP 42  -> cai
+   19º Grêmio         44 pts  11 V  SG -8  GP 42  -> cai
+Cap.5 Botafogo vence, Inter 1x0, Grêmio 3x0
+   15º Botafogo       46 pts  12 V  SG -11  GP 49  -> fica
+   16º Corinthians    45 pts  11 V  SG +0  GP 45  -> fica
+   17º Grêmio         44 pts  11 V  SG -6  GP 44  -> fica
+   18º Internacional  44 pts  11 V  SG -6  GP 43  -> cai
+   19º Mirassol       44 pts  11 V  SG -10  GP 42  -> cai
+Cap.6 Botafogo vence, Inter 2x1, Grêmio 3x0
+   15º Botafogo       46 pts  12 V  SG -11  GP 49  -> fica
+   16º Corinthians    45 pts  11 V  SG +0  GP 45  -> fica
+   17º Internacional  44 pts  11 V  SG -6  GP 44  -> indefinido  empatado com GRE
+   18º Grêmio         44 pts  11 V  SG -6  GP 44  -> indefinido  empatado com INT
+   19º Mirassol       44 pts  11 V  SG -10  GP 42  -> cai
+   desempate pendente: [('cartoes', ('GRE', 'INT'))]
+Cap.6 Inter 1x0, Grêmio 1x0, Botafogo empata (sorteio G/M?)
+   15º Corinthians    45 pts  11 V  SG +0  GP 45  -> fica
+   16º Internacional  44 pts  11 V  SG -6  GP 43  -> fica
+   17º Mirassol       44 pts  11 V  SG -8  GP 42  -> fica
+   18º Grêmio         44 pts  11 V  SG -8  GP 42  -> cai
+   19º Botafogo       44 pts  11 V  SG -12  GP 49  -> cai
+Cap.6 Inter empata, Grêmio 1x0, Botafogo vence (sorteio G/M?)
+   15º Botafogo       46 pts  12 V  SG -11  GP 49  -> fica
+   16º Corinthians    45 pts  11 V  SG +0  GP 45  -> fica
+   17º Mirassol       44 pts  11 V  SG -8  GP 42  -> fica
+   18º Grêmio         44 pts  11 V  SG -8  GP 42  -> cai
+   19º Internacional  42 pts  10 V  SG -7  GP 43  -> cai
+Cap.7 Inter 1x0, Botafogo perde, Grêmio 2x0
+   15º Corinthians    45 pts  11 V  SG +0  GP 45  -> fica
+   16º Internacional  44 pts  11 V  SG -6  GP 43  -> fica
+   17º Grêmio         44 pts  11 V  SG -7  GP 43  -> fica
+   18º Mirassol       44 pts  11 V  SG -9  GP 42  -> cai
+   19º Botafogo       43 pts  11 V  SG -13  GP 48  -> cai
+Cap.7 Inter perde, Grêmio perde
+   15º Mirassol       47 pts  12 V  SG -6  GP 43  -> fica
+   16º Corinthians    45 pts  11 V  SG +0  GP 45  -> fica
+   17º Botafogo       44 pts  11 V  SG -12  GP 49  -> fica
+   18º Internacional  41 pts  10 V  SG -8  GP 42  -> cai
+   19º Grêmio         41 pts  10 V  SG -10  GP 41  -> cai
+Cap.4 Inter 1x0, Botafogo empata
+   15º Corinthians    45 pts  11 V  SG +0  GP 45  -> fica
+   16º Mirassol       45 pts  11 V  SG -7  GP 42  -> fica
+   17º Internacional  44 pts  11 V  SG -6  GP 43  -> fica
+   18º Botafogo       44 pts  11 V  SG -12  GP 49  -> cai
+   19º Grêmio         42 pts  10 V  SG -9  GP 41  -> cai
+Cap.4 Inter 1x0, Botafogo perde
+   15º Corinthians    45 pts  11 V  SG +0  GP 45  -> fica
+   16º Mirassol       45 pts  11 V  SG -7  GP 42  -> fica
+   17º Internacional  44 pts  11 V  SG -6  GP 43  -> fica
+   18º Botafogo       43 pts  11 V  SG -13  GP 48  -> cai
+   19º Grêmio         42 pts  10 V  SG -9  GP 41  -> cai
+
+Grêmio x Mirassol por um gol: cartões no jogo (Grêmio a mais que o Mirassol em amarelos, sem vermelhos)
+   Grêmio recebe -3 amarelo(s) em relação ao Mirassol -> grupos [['BOT'], ['COR'], ['GRE'], ['MIR'], ['INT']] []
+   Grêmio recebe -2 amarelo(s) em relação ao Mirassol -> grupos [['BOT'], ['COR'], ['GRE'], ['MIR'], ['INT']] []
+   Grêmio recebe -1 amarelo(s) em relação ao Mirassol -> grupos [['BOT'], ['COR'], ['MIR', 'GRE'], ['INT']] [('sorteio', ('GRE', 'MIR'))]
+   Grêmio recebe +0 amarelo(s) em relação ao Mirassol -> grupos [['BOT'], ['COR'], ['MIR'], ['GRE'], ['INT']] []
+   Grêmio recebe +1 amarelo(s) em relação ao Mirassol -> grupos [['BOT'], ['COR'], ['MIR'], ['GRE'], ['INT']] []
+   Grêmio recebe +2 amarelo(s) em relação ao Mirassol -> grupos [['BOT'], ['COR'], ['MIR'], ['GRE'], ['INT']] []
+   Grêmio recebe +3 amarelo(s) em relação ao Mirassol -> grupos [['BOT'], ['COR'], ['MIR'], ['GRE'], ['INT']] []
