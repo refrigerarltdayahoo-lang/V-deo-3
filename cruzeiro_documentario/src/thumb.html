@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Miniatura</title>
+<style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script>window.TL = { creditos: {} };</script>
+<script src="lib.js"></script>
+<script>
+// Miniatura "PERIGO": a palavra partida pela cabeça do Artur Jorge, brilho azul nos olhos,
+// escudo do Cruzeiro à esquerda e o selo 20º ➜ 3º. Nada de vermelho.
+(async function () {
+  const fam = [[700, 'barlow-condensed-latin-700-normal'], [800, 'barlow-condensed-latin-800-normal'], [900, 'barlow-condensed-latin-900-normal']];
+  await Promise.all(fam.map(([w, f]) => new FontFace('Barlow Condensed', `url(../assets/fonts/${f}.woff2)`, { weight: String(w) }).load().then((ff) => document.fonts.add(ff))));
+  await Promise.all(['mineirao_noite.jpg', 'escudo_cruzeiro.png', 'artur_jorge_recorte.png'].map((n) => new Promise((ok) => { const im = new Image(); im.onload = () => { IMG[n] = im; ok(); }; im.onerror = ok; im.src = '../assets/fotos/' + n; })));
+  prepararGrao();
+  const ctx = document.getElementById('c').getContext('2d');
+
+  // fundo: Mineirão à noite, desfocado e escuro, com vinheta azul-marinho
+  ctx.save(); ctx.filter = 'blur(14px) grayscale(0.4) brightness(0.45) contrast(1.15)';
+  const bg = IMG['mineirao_noite.jpg']; const sb = Math.max(W / bg.width, H / bg.height) * 1.12;
+  ctx.drawImage(bg, W / 2 - bg.width * sb / 2, H / 2 - bg.height * sb / 2, bg.width * sb, bg.height * sb); ctx.restore();
+  ctx.save(); ctx.globalCompositeOperation = 'soft-light'; ctx.fillStyle = 'rgba(20,60,150,0.9)'; ctx.fillRect(0, 0, W, H); ctx.restore();
+  let v = ctx.createRadialGradient(W * 0.62, H * 0.42, 120, W * 0.55, H * 0.5, W * 0.75);
+  v.addColorStop(0, 'rgba(30,86,181,0.35)'); v.addColorStop(0.55, 'rgba(6,14,40,0.35)'); v.addColorStop(1, 'rgba(2,5,16,0.92)');
+  ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+
+  // pessoa (recorte 1920x1530): escala e posição — cabeça à direita do centro
+  const P = IMG['artur_jorge_recorte.png'], esc = 0.80, px = 560, py = 10;
+  const pw = P.width * esc, ph = P.height * esc;
+  const cabeca = { esq: px + 640 * esc, dir: px + 1270 * esc };       // limites da cabeça na foto
+  const olhos = [[732, 492], [902, 482]].map(([x, y]) => [px + x * esc, py + y * esc]);
+
+  // a palavra, atrás da cabeça
+  const base = 470, tam = 430;
+  ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.75)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 8;
+  texto(ctx, 'PERI', cabeca.esq + 25, base, { tam, peso: 900, al: 'right', cor: '#FFFFFF', esp: 2 });
+  ctx.restore();
+  ctx.save(); ctx.shadowColor = 'rgba(47,116,232,1)'; ctx.shadowBlur = 70;
+  texto(ctx, 'GO', cabeca.dir - 70, base, { tam, peso: 900, al: 'left', cor: '#3D86FF', esp: 2 });
+  ctx.shadowBlur = 25; texto(ctx, 'GO', cabeca.dir - 70, base, { tam, peso: 900, al: 'left', cor: '#4A90FF', esp: 2 });
+  ctx.restore();
+
+  // escudo do Cruzeiro, grande, atrás do ombro
+  ctx.save();
+  const gE = ctx.createRadialGradient(330, 700, 0, 330, 700, 330);
+  gE.addColorStop(0, 'rgba(47,116,232,0.55)'); gE.addColorStop(1, 'rgba(47,116,232,0)');
+  ctx.fillStyle = gE; ctx.fillRect(0, 370, 660, 660);
+  ctx.shadowColor = 'rgba(0,0,0,0.7)'; ctx.shadowBlur = 40; selo(ctx, 'CRU', 330, 700, 235);
+  ctx.restore();
+
+  // pessoa com contorno azul; camisa (de outro clube) escurecida e azulada, sem marcas visíveis
+  const camada = document.createElement('canvas'); camada.width = W; camada.height = H;
+  const c2 = camada.getContext('2d');
+  c2.filter = 'brightness(1.12) contrast(1.08) saturate(0.85)'; c2.drawImage(P, px, py, pw, ph); c2.filter = 'none';
+  const corpo = document.createElement('canvas'); corpo.width = W; corpo.height = H;
+  const c3 = corpo.getContext('2d');
+  c3.filter = 'grayscale(1) brightness(0.2) contrast(1.25)'; c3.drawImage(P, px, py, pw, ph); c3.filter = 'none';
+  c3.globalCompositeOperation = 'source-atop'; c3.fillStyle = 'rgba(16,38,92,0.55)'; c3.fillRect(0, 0, W, H);
+  // o escurecimento vale para o corpo todo, menos uma elipse suave em volta da cabeça
+  c3.globalCompositeOperation = 'destination-out';
+  const hx = px + 935 * esc, hy = py + 500 * esc, rx = 335 * esc, ry = 470 * esc;
+  c3.save(); c3.translate(hx, hy); c3.scale(1, ry / rx);
+  const gm = c3.createRadialGradient(0, 0, 0, 0, 0, rx);
+  gm.addColorStop(0, 'rgba(0,0,0,1)'); gm.addColorStop(0.82, 'rgba(0,0,0,1)'); gm.addColorStop(1, 'rgba(0,0,0,0)');
+  c3.fillStyle = gm; c3.fillRect(-rx, -rx, 2 * rx, 2 * rx); c3.restore();
+  c2.drawImage(corpo, 0, 0);
+  // luz azul de recorte
+  c2.globalCompositeOperation = 'source-atop';
+  const rim = c2.createLinearGradient(px + pw * 0.75, 0, px + pw, 0);
+  rim.addColorStop(0, 'rgba(60,130,255,0)'); rim.addColorStop(1, 'rgba(60,130,255,0.45)');
+  c2.fillStyle = rim; c2.fillRect(0, 0, W, H);
+  c2.globalCompositeOperation = 'source-over';
+  ctx.save(); ctx.shadowColor = 'rgba(47,116,232,0.95)'; ctx.shadowBlur = 55; ctx.drawImage(camada, 0, 0); ctx.restore();
+  ctx.drawImage(camada, 0, 0);
+
+  // olhos com brilho azul
+  olhos.forEach(([x, y]) => {
+    ctx.save(); ctx.globalCompositeOperation = 'screen';
+    let g = ctx.createRadialGradient(x, y, 0, x, y, 70);
+    g.addColorStop(0, 'rgba(160,210,255,1)'); g.addColorStop(0.18, 'rgba(70,150,255,0.95)'); g.addColorStop(0.5, 'rgba(40,110,255,0.35)'); g.addColorStop(1, 'rgba(40,110,255,0)');
+    ctx.fillStyle = g; ctx.fillRect(x - 70, y - 70, 140, 140);
+    g = ctx.createRadialGradient(x, y, 0, x, y, 9);
+    g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = g; ctx.fillRect(x - 10, y - 10, 20, 20);
+    ctx.restore();
+  });
+
+  // escurece a base (microfone, logotipos)
+  const gb = ctx.createLinearGradient(0, H * 0.62, 0, H);
+  gb.addColorStop(0, 'rgba(2,5,16,0)'); gb.addColorStop(1, 'rgba(2,5,16,0.92)');
+  ctx.fillStyle = gb; ctx.fillRect(0, H * 0.62, W, H * 0.38);
+
+  // selo amarelo 20º ➜ 3º
+  ctx.save(); ctx.translate(700, 945); ctx.rotate(-0.035);
+  ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 6;
+  ret(ctx, -40, -95, 600, 170, 16, '#FFC21A'); ctx.shadowColor = 'transparent';
+  texto(ctx, '20º', 20, 45, { tam: 150, peso: 900, cor: '#111' });
+  ctx.fillStyle = '#111'; ctx.beginPath(); ctx.moveTo(250, -10); ctx.lineTo(330, -10); ctx.lineTo(330, -42); ctx.lineTo(390, 2); ctx.lineTo(330, 46); ctx.lineTo(330, 14); ctx.lineTo(250, 14); ctx.closePath(); ctx.fill();
+  texto(ctx, '3º', 410, 45, { tam: 150, peso: 900, cor: '#111' });
+  ctx.restore();
+
+  acabamento(ctx, 3);
+  window.PRONTO = true;
+})();
+</script></body></html>

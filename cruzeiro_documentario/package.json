@@ -1,0 +1,18 @@
+{
+  "name": "documentario-cruzeiro-2026",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Documentário esportivo 16:9 (1920x1080) desenhado em canvas e renderizado quadro a quadro",
+  "scripts": {
+    "montar": "python3 tools/montar.py",
+    "quadros": "node render.js --workers 4",
+    "audio": "python3 tools/mixar.py",
+    "video": "python3 tools/exportar.py"
+  },
+  "devDependencies": {
+    "@fontsource/barlow-condensed": "5.1.0",
+    "@fontsource/inter": "5.1.0",
+    "world-atlas": "2.0.2",
+    "topojson-client": "3.1.0"
+  }
+}
