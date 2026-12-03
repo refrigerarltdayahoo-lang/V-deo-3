@@ -1,0 +1,75 @@
+{
+ "_como_usar": "Mesmo formato do documentário do Internacional (ramo ccr-c670c748-t7lmkw, inter_documentario/dados/narracao.json). Cada capítulo é gerado separado na ElevenLabs, voz George, eleven_multilingual_v2, mesmos ajustes. 'texto' já está pronto para a voz (placares e percentuais por extenso); 'pronuncia' troca só a grafia de nomes que a voz lê mal.",
+ "voz": {
+  "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+  "nome": "George (ElevenLabs, voz padrão da plataforma), a mesma do vídeo do Internacional",
+  "modelo": "eleven_multilingual_v2",
+  "ajustes": {
+   "stability": 0.5,
+   "similarity_boost": 0.8,
+   "style": 0.22,
+   "use_speaker_boost": true
+  }
+ },
+ "pronuncia": {
+  "Al Rayyan": "Al Raian",
+  "Arena MRV": "Arena eme erre vê"
+ },
+ "capitulos": [
+  {
+   "id": "c01",
+   "titulo": "Do último lugar ao pódio",
+   "texto": "Março de 2026. Oito rodadas de Campeonato Brasileiro. Nenhuma vitória. Quatro pontos. Último lugar.\n\nDezembro de 2026. Terceiro lugar. 72 pontos. Vaga direta na fase de grupos da Libertadores. E a melhor campanha do returno, com folga.\n\nEntre uma cena e a outra, um treinador português que chegou a ser chamado de burro e de covarde em faixas espalhadas por Belo Horizonte.\n\nE que terminou o campeonato com o melhor aproveitamento entre todos os técnicos da Série A. Melhor, inclusive, do que o do técnico campeão.\n\nO Flamengo levantou a taça de 2026. Mas o time que passou o segundo semestre inteiro assustando o Brasil foi outro.\n\nEsta é a história de como o Cruzeiro saiu da lanterna, virou o time mais perigoso do país, e por que ninguém vai querer enfrentá-lo em 2027."
+  },
+  {
+   "id": "c02",
+   "titulo": "O erro de janeiro",
+   "texto": "Para entender essa virada, é preciso voltar ao fim de 2025.\n\nCom Leonardo Jardim, o Cruzeiro tinha feito uma temporada forte. Terceiro lugar no Brasileirão, semifinal da Copa do Brasil e vaga direta na Libertadores. Kaio Jorge foi o artilheiro do campeonato, com 21 gols, e acabou com um jejum de 55 anos do clube na artilharia.\n\nMas, em dezembro, Jardim usou uma cláusula do contrato e foi embora.\n\nUm dia depois, o Cruzeiro anunciou Tite.\n\nO clube também foi forte ao mercado. O grande reforço do ano foi Gerson, que chegou do Zenit numa negociação estimada em 27 milhões de euros.\n\nElenco caro. Técnico com passado de seleção brasileira. A expectativa era de briga por título.\n\nE, no começo, parecia que ia dar certo. No dia 8 de março, o Cruzeiro venceu o Atlético por um a zero, com gol de Kaio Jorge, e foi campeão mineiro, impedindo o hepta do rival.\n\nUma semana depois, Tite estava demitido."
+  },
+  {
+   "id": "c03",
+   "titulo": "O fundo do poço",
+   "texto": "Porque, no Brasileirão, nada funcionava.\n\nForam seis rodadas com Tite. Nenhuma vitória. Três empates e três derrotas. Três pontos.\n\nO último jogo foi um três a três com o Vasco, dentro do Mineirão. O Cruzeiro era o vice-lanterna. No dia seguinte, o clube demitiu o treinador e pediu desculpas publicamente à torcida.\n\nO auxiliar Wesley Carvalho assumiu de forma interina por duas rodadas. Um empate e uma derrota.\n\nDepois de oito rodadas, a conta era esta: zero vitórias, quatro empates, quatro derrotas. Quatro pontos em 24 disputados.\n\nUm elenco montado para brigar lá em cima estava na lanterna do Campeonato Brasileiro. E, naquele ritmo, o assunto deixava de ser título e passava a ser sobrevivência."
+  },
+  {
+   "id": "c04",
+   "titulo": "A aposta em Artur Jorge",
+   "texto": "Foi aí que o Cruzeiro foi buscar um nome que o futebol brasileiro conhecia muito bem.\n\nArtur Jorge. Português. Em 2024, ele assumiu o Botafogo e ganhou, no mesmo ano, a Libertadores e o Campeonato Brasileiro.\n\nE tem um detalhe curioso. A estreia dele no Brasileirão, naquele 2024, foi justamente contra o Cruzeiro, no Mineirão. E ele perdeu, por três a dois.\n\nEm março de 2026, Artur Jorge trabalhava no Al Rayyan, do Catar. O Cruzeiro pagou cerca de 15 milhões de reais para tirá-lo de lá e assinou contrato até o fim de 2027.\n\nA estreia foi na nona rodada, contra o Vitória, no Mineirão. Três a zero.\n\nE então veio uma decisão que muita gente achou exagerada. Depois de apenas quatro jogos, a diretoria renovou o contrato do português até o fim de 2030.\n\nNa época, pareceu pressa. Hoje, parece visão."
+  },
+  {
+   "id": "c05",
+   "titulo": "A reconstrução",
+   "texto": "O efeito foi imediato.\n\nNos onze jogos que comandou no primeiro turno, Artur Jorge somou 23 pontos. Sete vitórias, dois empates e duas derrotas.\n\nO Cruzeiro, que tinha quatro pontos em oito rodadas, fechou o primeiro turno com 27.\n\nPra ter uma ideia: antes dele, o aproveitamento do time no campeonato era de dezessete por cento. Com Artur Jorge, ainda no primeiro turno, chegou perto de setenta por cento.\n\nO time deixou a lanterna para trás e começou a subir na tabela, rodada após rodada.\n\nMas o segundo semestre ainda guardava o momento mais difícil da passagem dele."
+  },
+  {
+   "id": "c06",
+   "titulo": "As duas semanas que quase derrubaram tudo",
+   "texto": "Agosto e setembro foram cruéis.\n\nNas oitavas de final da Libertadores, o adversário foi o Flamengo. Empate por um a um no Mineirão. Na volta, no Maracanã, derrota, com gols de Arrascaeta e Samuel Lino. Eliminado.\n\nSeis dias depois, nas quartas de final da Copa do Brasil, veio o maior rival. Um a um com o Atlético na ida, no Mineirão. Na volta, na Arena MRV, derrota. Eliminado de novo.\n\nEm menos de duas semanas, o Cruzeiro estava fora das duas copas. A segunda delas, para o Atlético.\n\nE a paciência acabou. No começo de setembro, apareceram faixas em Belo Horizonte chamando Artur Jorge de burro e de covarde.\n\nO detalhe é que, no Brasileirão, o time já tinha aproveitamento de vice-líder. Mas o futebol brasileiro raramente perdoa uma eliminação. Ainda mais para o rival.\n\nEra o tipo de momento em que muitos clubes trocariam de treinador outra vez. O Cruzeiro não trocou."
+  },
+  {
+   "id": "c07",
+   "titulo": "O returno histórico",
+   "texto": "O que veio depois foi uma das arrancadas mais impressionantes do Brasileirão nos últimos anos.\n\nNo returno, o Cruzeiro jogou dezenove partidas. Venceu quinze. Perdeu quatro. Não empatou nenhuma.\n\nForam 45 pontos de 57 possíveis. Quase setenta e nove por cento de aproveitamento.\n\nMelhor campanha do segundo turno. O Flamengo, que já era campeão, fez 42.\n\nFoi a primeira vez desde 2013, ano de título brasileiro, que o Cruzeiro terminou um returno na frente de todo mundo. E foi o melhor returno da história do clube na era dos pontos corridos com vinte times.\n\nAgora pensa nisso. Em dezenove jogos, o Cruzeiro fez mais pontos do que qualquer um dos quatro rebaixados fez em trinta e oito. Mais até do que Grêmio e Mirassol, que escaparam da queda com 44.\n\nE a reta final foi ainda mais absurda. Da metade de setembro até o fim do campeonato, foram onze jogos de Brasileirão: dez vitórias e só uma derrota.\n\nAs últimas oito vitórias vieram em sequência. Nenhum outro time conseguiu oito triunfos seguidos nesse Brasileirão. E a série igualou as maiores da história do clube: as dos times campeões de 2003 e de 2013."
+  },
+  {
+   "id": "c08",
+   "titulo": "Os números do treinador",
+   "texto": "Agora, olha o tamanho do trabalho de Artur Jorge.\n\nNo Brasileirão, foram trinta jogos no comando. Vinte e duas vitórias, dois empates e seis derrotas. Setenta e cinco vírgula seis por cento de aproveitamento.\n\nFoi o melhor aproveitamento entre todos os técnicos da Série A em 2026. À frente até de Leonardo Jardim, campeão com o Flamengo, que terminou com setenta e quatro vírgula três. Sim. O mesmo Jardim que tinha deixado o Cruzeiro um ano antes.\n\nE, no fim dessa mesma lista, com o pior desempenho, aparece Tite. Depois de sair do Cruzeiro, ele assumiu o Botafogo em setembro. Venceu dois de onze jogos e terminou o ano com o primeiro rebaixamento da carreira.\n\nTem mais. O aproveitamento do Cruzeiro de Artur Jorge foi maior do que o dos três títulos brasileiros do clube: 2003, 2013 e 2014.\n\nNa era dos pontos corridos, só um campeão teve aproveitamento maior numa temporada inteira: o Flamengo de 2019, com quase setenta e nove por cento.\n\nE, se o Cruzeiro tivesse jogado as trinta e oito rodadas nesse ritmo, a projeção daria cerca de 86 pontos. Quatro a mais do que o campeão."
+  },
+  {
+   "id": "c09",
+   "titulo": "A noite da virada",
+   "texto": "A última rodada resumiu o segundo semestre inteiro.\n\nQuarta-feira, 2 de dezembro. Mineirão com quase sessenta mil pessoas. Do outro lado, um Internacional que precisava vencer para continuar vivo na luta contra o rebaixamento.\n\nO Cruzeiro não precisava de nada. O terceiro lugar já estava garantido.\n\nNo nosso vídeo sobre o Internacional, a gente avisou: contar com um Cruzeiro desmotivado podia ser um grande erro. Foi exatamente o que aconteceu.\n\nAos 24 minutos, Alerrandro abriu o placar para o Inter. O primeiro tempo terminou um a zero para os gaúchos.\n\nNo segundo tempo, Gabriel Rojas empatou. Kaio Jorge virou. Carbonero deixou tudo igual de novo.\n\nE, nos acréscimos, Wesley fez o gol da vitória. Três a dois.\n\nOitava vitória seguida. 72 pontos. A melhor campanha do returno confirmada. E o Internacional rebaixado para a Série B.\n\nO Cruzeiro tinha todos os motivos para tirar o pé. Não tirou."
+  },
+  {
+   "id": "c10",
+   "titulo": "Por que 2027 assusta",
+   "texto": "E é aqui que o resto do Brasil deveria começar a se preocupar.\n\nPrimeiro motivo: continuidade. Artur Jorge tem contrato até o fim de 2030. Enquanto isso, o campeão Flamengo vai começar 2027 sem Leonardo Jardim, que decidiu deixar o clube ao fim da temporada.\n\nSegundo motivo: um time que já está pronto. Kaio Jorge foi o artilheiro do Cruzeiro pela segunda temporada seguida, com 27 gols em 2026, dezesseis deles no Brasileirão. Ao redor dele, Matheus Pereira, Gerson e um elenco que aprendeu a ganhar sob pressão.\n\nTerceiro motivo: calendário. Com o terceiro lugar, o Cruzeiro vai direto para a fase de grupos da Libertadores de 2027, sem fase preliminar no começo do ano.\n\nQuarto motivo: o próprio treinador. No Botafogo, Artur Jorge mostrou o que acontece quando tem um elenco forte e uma temporada inteira pela frente. Em 2026, ele não esteve nas oito primeiras rodadas. Em 2027, vai ter o campeonato inteiro.\n\nDurante a arrancada, o português resumiu a mentalidade do grupo numa frase: é preciso continuar sabendo ganhar, mas nunca se cansar de ganhar.\n\nE, no balanço da temporada, ainda respondeu às faixas de setembro. Disse que não foi tão burro, nem tão covarde, como chegou a ser exposto."
+  },
+  {
+   "id": "c11",
+   "titulo": "O recado para 2027",
+   "texto": "Do último lugar ao pódio. Das faixas de protesto ao melhor returno da história do clube. De técnico contestado a dono do melhor aproveitamento do Brasileirão.\n\nO Flamengo foi o campeão de 2026. E isso ninguém tira.\n\nMas 2027 começa do zero. E o Cruzeiro começa exatamente do jeito que terminou: embalado.\n\nE aí? O Cruzeiro de Artur Jorge vai brigar pelo título brasileiro em 2027? Ou essa arrancada foi só um grande fim de temporada?\n\nDeixa o seu palpite nos comentários. E diz qual time você quer ver no próximo vídeo.\n\nSe inscreve no canal e ativa o sininho, porque 2027 promete."
+  }
+ ]
+}
