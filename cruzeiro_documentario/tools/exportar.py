@@ -2,7 +2,9 @@
 """Junta os quadros (build/quadros) e o mix (build/audio/mix.wav) no vídeo final H.264 + AAC.
 Vídeo completo: ../video_pronto/VIDEO_CRUZEIRO_FINAL.mp4 (~200 MB, fora do git, como pede o CLAUDE.md).
 Prévia (faltam capítulos narrados): ../video_pronto/cruzeiro_previa.mp4 (fora do git).
-Uso: python3 tools/exportar.py [--mb 200]"""
+Versão leve para postar (o GitHub aceita até 100 MB por arquivo, e o link do arquivo é o que o Zapier
+entrega ao YouTube): python3 tools/exportar.py --mb 94 --saida entrega/VIDEO_CRUZEIRO_YOUTUBE.mp4
+Uso: python3 tools/exportar.py [--mb 200] [--saida caminho.mp4]"""
 import json
 import os
 import subprocess
@@ -16,6 +18,8 @@ if TL.get("estimado"):
 PREVIA = bool(TL.get("previa"))
 saida = os.path.join(os.path.dirname(RAIZ), "video_pronto", "cruzeiro_previa.mp4") if PREVIA \
     else os.path.join(os.path.dirname(RAIZ), "video_pronto", "VIDEO_CRUZEIRO_FINAL.mp4")
+if "--saida" in sys.argv:
+    saida = os.path.abspath(sys.argv[sys.argv.index("--saida") + 1])
 os.makedirs(os.path.dirname(saida), exist_ok=True)
 # O grão de filme muda a cada quadro e dobraria o tamanho do arquivo; um filtro temporal leve o
 # remove sem tocar nas bordas. Duas passadas: prévia ~40 MB, vídeo completo ~200 MB (boa margem para o YouTube).
