@@ -1,0 +1,563 @@
+{
+ "Cap.5 Botafogo vence, Inter 1x0, Grêmio 1x0": {
+  "placares": {
+   "CRU x INT": "0x1",
+   "GRE x MIR": "1x0",
+   "SAN x BOT": "0x1",
+   "REM x COR": "1x1"
+  },
+  "tabela": [
+   {
+    "pos": 15,
+    "clube": "BOT",
+    "pts": 46,
+    "v": 12,
+    "sg": -11,
+    "gp": 49,
+    "destino": "fica",
+    "empatado_com": []
+   },
+   {
+    "pos": 16,
+    "clube": "COR",
+    "pts": 45,
+    "v": 11,
+    "sg": 0,
+    "gp": 45,
+    "destino": "fica",
+    "empatado_com": []
+   },
+   {
+    "pos": 17,
+    "clube": "INT",
+    "pts": 44,
+    "v": 11,
+    "sg": -6,
+    "gp": 43,
+    "destino": "fica",
+    "empatado_com": []
+   },
+   {
+    "pos": 18,
+    "clube": "MIR",
+    "pts": 44,
+    "v": 11,
+    "sg": -8,
+    "gp": 42,
+    "destino": "cai",
+    "empatado_com": []
+   },
+   {
+    "pos": 19,
+    "clube": "GRE",
+    "pts": 44,
+    "v": 11,
+    "sg": -8,
+    "gp": 42,
+    "destino": "cai",
+    "empatado_com": []
+   }
+  ],
+  "motivos": []
+ },
+ "Cap.5 Botafogo vence, Inter 1x0, Grêmio 3x0": {
+  "placares": {
+   "CRU x INT": "0x1",
+   "GRE x MIR": "3x0",
+   "SAN x BOT": "0x1",
+   "REM x COR": "1x1"
+  },
+  "tabela": [
+   {
+    "pos": 15,
+    "clube": "BOT",
+    "pts": 46,
+    "v": 12,
+    "sg": -11,
+    "gp": 49,
+    "destino": "fica",
+    "empatado_com": []
+   },
+   {
+    "pos": 16,
+    "clube": "COR",
+    "pts": 45,
+    "v": 11,
+    "sg": 0,
+    "gp": 45,
+    "destino": "fica",
+    "empatado_com": []
+   },
+   {
+    "pos": 17,
+    "clube": "GRE",
+    "pts": 44,
+    "v": 11,
+    "sg": -6,
+    "gp": 44,
+    "destino": "fica",
+    "empatado_com": []
+   },
+   {
+    "pos": 18,
+    "clube": "INT",
+    "pts": 44,
+    "v": 11,
+    "sg": -6,
+    "gp": 43,
+    "destino": "cai",
+    "empatado_com": []
+   },
+   {
+    "pos": 19,
+    "clube": "MIR",
+    "pts": 44,
+    "v": 11,
+    "sg": -10,
+    "gp": 42,
+    "destino": "cai",
+    "empatado_com": []
+   }
+  ],
+  "motivos": []
+ },
+ "Cap.6 Botafogo vence, Inter 2x1, Grêmio 3x0": {
+  "placares": {
+   "CRU x INT": "1x2",
+   "GRE x MIR": "3x0",
+   "SAN x BOT": "0x1",
+   "REM x COR": "1x1"
+  },
+  "tabela": [
+   {
+    "pos": 15,
+    "clube": "BOT",
+    "pts": 46,
+    "v": 12,
+    "sg": -11,
+    "gp": 49,
+    "destino": "fica",
+    "empatado_com": []
+   },
+   {
+    "pos": 16,
+    "clube": "COR",
+    "pts": 45,
+    "v": 11,
+    "sg": 0,
+    "gp": 45,
+    "destino": "fica",
+    "empatado_com": []
+   },
+   {
+    "pos": 17,
+    "clube": "INT",
+    "pts": 44,
+    "v": 11,
+    "sg": -6,
+    "gp": 44,
+    "destino": "indefinido",
+    "empatado_com": [
+     "GRE"
+    ]
+   },
+   {
+    "pos": 18,
+    "clube": "GRE",
+    "pts": 44,
+    "v": 11,
+    "sg": -6,
+    "gp": 44,
+    "destino": "indefinido",
+    "empatado_com": [
+     "INT"
+    ]
+   },
+   {
+    "pos": 19,
+    "clube": "MIR",
+    "pts": 44,
+    "v": 11,
+    "sg": -10,
+    "gp": 42,
+    "destino": "cai",
+    "empatado_com": []
+   }
+  ],
+  "motivos": [
+   [
+    "cartoes",
+    [
+     "GRE",
+     "INT"
+    ]
+   ]
+  ]
+ },
+ "Cap.6 Inter 1x0, Grêmio 1x0, Botafogo empata (sorteio G/M?)": {
+  "placares": {
+   "CRU x INT": "0x1",
+   "GRE x MIR": "1x0",
+   "SAN x BOT": "1x1",
+   "REM x COR": "1x1"
+  },
+  "tabela": [
+   {
+    "pos": 15,
+    "clube": "COR",
+    "pts": 45,
+    "v": 11,
+    "sg": 0,
+    "gp": 45,
+    "destino": "fica",
+    "empatado_com": []
+   },
+   {
+    "pos": 16,
+    "clube": "INT",
+    "pts": 44,
+    "v": 11,
+    "sg": -6,
+    "gp": 43,
+    "destino": "fica",
+    "empatado_com": []
+   },
+   {
+    "pos": 17,
+    "clube": "MIR",
+    "pts": 44,
+    "v": 11,
+    "sg": -8,
+    "gp": 42,
+    "destino": "fica",
+    "empatado_com": []
+   },
+   {
+    "pos": 18,
+    "clube": "GRE",
+    "pts": 44,
+    "v": 11,
+    "sg": -8,
+    "gp": 42,
+    "destino": "cai",
+    "empatado_com": []
+   },
+   {
+    "pos": 19,
+    "clube": "BOT",
+    "pts": 44,
+    "v": 11,
+    "sg": -12,
+    "gp": 49,
+    "destino": "cai",
+    "empatado_com": []
+   }
+  ],
+  "motivos": []
+ },
+ "Cap.6 Inter empata, Grêmio 1x0, Botafogo vence (sorteio G/M?)": {
+  "placares": {
+   "CRU x INT": "1x1",
+   "GRE x MIR": "1x0",
+   "SAN x BOT": "0x1",
+   "REM x COR": "1x1"
+  },
+  "tabela": [
+   {
+    "pos": 15,
+    "clube": "BOT",
+    "pts": 46,
+    "v": 12,
+    "sg": -11,
+    "gp": 49,
+    "destino": "fica",
+    "empatado_com": []
+   },
+   {
+    "pos": 16,
+    "clube": "COR",
+    "pts": 45,
+    "v": 11,
+    "sg": 0,
+    "gp": 45,
+    "destino": "fica",
+    "empatado_com": []
+   },
+   {
+    "pos": 17,
+    "clube": "MIR",
+    "pts": 44,
+    "v": 11,
+    "sg": -8,
+    "gp": 42,
+    "destino": "fica",
+    "empatado_com": []
+   },
+   {
+    "pos": 18,
+    "clube": "GRE",
+    "pts": 44,
+    "v": 11,
+    "sg": -8,
+    "gp": 42,
+    "destino": "cai",
+    "empatado_com": []
+   },
+   {
+    "pos": 19,
+    "clube": "INT",
+    "pts": 42,
+    "v": 10,
+    "sg": -7,
+    "gp": 43,
+    "destino": "cai",
+    "empatado_com": []
+   }
+  ],
+  "motivos": []
+ },
+ "Cap.7 Inter 1x0, Botafogo perde, Grêmio 2x0": {
+  "placares": {
+   "CRU x INT": "0x1",
+   "GRE x MIR": "2x0",
+   "SAN x BOT": "1x0",
+   "REM x COR": "1x1"
+  },
+  "tabela": [
+   {
+    "pos": 15,
+    "clube": "COR",
+    "pts": 45,
+    "v": 11,
+    "sg": 0,
+    "gp": 45,
+    "destino": "fica",
+    "empatado_com": []
+   },
+   {
+    "pos": 16,
+    "clube": "INT",
+    "pts": 44,
+    "v": 11,
+    "sg": -6,
+    "gp": 43,
+    "destino": "fica",
+    "empatado_com": []
+   },
+   {
+    "pos": 17,
+    "clube": "GRE",
+    "pts": 44,
+    "v": 11,
+    "sg": -7,
+    "gp": 43,
+    "destino": "fica",
+    "empatado_com": []
+   },
+   {
+    "pos": 18,
+    "clube": "MIR",
+    "pts": 44,
+    "v": 11,
+    "sg": -9,
+    "gp": 42,
+    "destino": "cai",
+    "empatado_com": []
+   },
+   {
+    "pos": 19,
+    "clube": "BOT",
+    "pts": 43,
+    "v": 11,
+    "sg": -13,
+    "gp": 48,
+    "destino": "cai",
+    "empatado_com": []
+   }
+  ],
+  "motivos": []
+ },
+ "Cap.7 Inter perde, Grêmio perde": {
+  "placares": {
+   "CRU x INT": "1x0",
+   "GRE x MIR": "0x1",
+   "SAN x BOT": "1x1",
+   "REM x COR": "1x1"
+  },
+  "tabela": [
+   {
+    "pos": 15,
+    "clube": "MIR",
+    "pts": 47,
+    "v": 12,
+    "sg": -6,
+    "gp": 43,
+    "destino": "fica",
+    "empatado_com": []
+   },
+   {
+    "pos": 16,
+    "clube": "COR",
+    "pts": 45,
+    "v": 11,
+    "sg": 0,
+    "gp": 45,
+    "destino": "fica",
+    "empatado_com": []
+   },
+   {
+    "pos": 17,
+    "clube": "BOT",
+    "pts": 44,
+    "v": 11,
+    "sg": -12,
+    "gp": 49,
+    "destino": "fica",
+    "empatado_com": []
+   },
+   {
+    "pos": 18,
+    "clube": "INT",
+    "pts": 41,
+    "v": 10,
+    "sg": -8,
+    "gp": 42,
+    "destino": "cai",
+    "empatado_com": []
+   },
+   {
+    "pos": 19,
+    "clube": "GRE",
+    "pts": 41,
+    "v": 10,
+    "sg": -10,
+    "gp": 41,
+    "destino": "cai",
+    "empatado_com": []
+   }
+  ],
+  "motivos": []
+ },
+ "Cap.4 Inter 1x0, Botafogo empata": {
+  "placares": {
+   "CRU x INT": "0x1",
+   "GRE x MIR": "0x0",
+   "SAN x BOT": "1x1",
+   "REM x COR": "1x1"
+  },
+  "tabela": [
+   {
+    "pos": 15,
+    "clube": "COR",
+    "pts": 45,
+    "v": 11,
+    "sg": 0,
+    "gp": 45,
+    "destino": "fica",
+    "empatado_com": []
+   },
+   {
+    "pos": 16,
+    "clube": "MIR",
+    "pts": 45,
+    "v": 11,
+    "sg": -7,
+    "gp": 42,
+    "destino": "fica",
+    "empatado_com": []
+   },
+   {
+    "pos": 17,
+    "clube": "INT",
+    "pts": 44,
+    "v": 11,
+    "sg": -6,
+    "gp": 43,
+    "destino": "fica",
+    "empatado_com": []
+   },
+   {
+    "pos": 18,
+    "clube": "BOT",
+    "pts": 44,
+    "v": 11,
+    "sg": -12,
+    "gp": 49,
+    "destino": "cai",
+    "empatado_com": []
+   },
+   {
+    "pos": 19,
+    "clube": "GRE",
+    "pts": 42,
+    "v": 10,
+    "sg": -9,
+    "gp": 41,
+    "destino": "cai",
+    "empatado_com": []
+   }
+  ],
+  "motivos": []
+ },
+ "Cap.4 Inter 1x0, Botafogo perde": {
+  "placares": {
+   "CRU x INT": "0x1",
+   "GRE x MIR": "0x0",
+   "SAN x BOT": "1x0",
+   "REM x COR": "1x1"
+  },
+  "tabela": [
+   {
+    "pos": 15,
+    "clube": "COR",
+    "pts": 45,
+    "v": 11,
+    "sg": 0,
+    "gp": 45,
+    "destino": "fica",
+    "empatado_com": []
+   },
+   {
+    "pos": 16,
+    "clube": "MIR",
+    "pts": 45,
+    "v": 11,
+    "sg": -7,
+    "gp": 42,
+    "destino": "fica",
+    "empatado_com": []
+   },
+   {
+    "pos": 17,
+    "clube": "INT",
+    "pts": 44,
+    "v": 11,
+    "sg": -6,
+    "gp": 43,
+    "destino": "fica",
+    "empatado_com": []
+   },
+   {
+    "pos": 18,
+    "clube": "BOT",
+    "pts": 43,
+    "v": 11,
+    "sg": -13,
+    "gp": 48,
+    "destino": "cai",
+    "empatado_com": []
+   },
+   {
+    "pos": 19,
+    "clube": "GRE",
+    "pts": 42,
+    "v": 10,
+    "sg": -9,
+    "gp": 41,
+    "destino": "cai",
+    "empatado_com": []
+   }
+  ],
+  "motivos": []
+ }
+}

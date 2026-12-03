@@ -1,0 +1,24 @@
+{
+  "_fonte": "Tabela após a 37ª rodada (pontos, vitórias e saldo: sopacultural/gcmais/itatiaia; gols pró: Guribol, Bola Vip, reportagem 'Inter 42 gols marcados e 49 sofridos'; cartões de Grêmio e Mirassol: Lance/365Scores/NoAtaque). Consultado em 02/12/2026.",
+  "_obs": "Cartões de Corinthians, Botafogo e Internacional não puderam ser confirmados em fonte confiável: ficam como null e qualquer desempate que chegue a eles é marcado como 'depende de cartões'.",
+  "times": {
+    "COR": {"nome": "Corinthians",   "pts": 44, "v": 11, "gp": 44, "gc": 44, "vermelhos": null, "amarelos": null},
+    "MIR": {"nome": "Mirassol",      "pts": 44, "v": 11, "gp": 42, "gc": 49, "vermelhos": 10,   "amarelos": 95},
+    "BOT": {"nome": "Botafogo",      "pts": 43, "v": 11, "gp": 48, "gc": 60, "vermelhos": null, "amarelos": null},
+    "INT": {"nome": "Internacional", "pts": 41, "v": 10, "gp": 42, "gc": 49, "vermelhos": null, "amarelos": null},
+    "GRE": {"nome": "Grêmio",        "pts": 41, "v": 10, "gp": 41, "gc": 50, "vermelhos": 10,   "amarelos": 96}
+  },
+  "jogos_38a": [
+    {"mandante": "CRU", "visitante": "INT", "estadio": "Mineirão, Belo Horizonte"},
+    {"mandante": "GRE", "visitante": "MIR", "estadio": "Arena do Grêmio, Porto Alegre"},
+    {"mandante": "SAN", "visitante": "BOT", "estadio": "Vila Belmiro, Santos"},
+    {"mandante": "REM", "visitante": "COR", "estadio": "Mangueirão, Belém"}
+  ],
+  "confronto_direto_2026": {
+    "INT-GRE": {"jogos": ["Internacional 0x0 Grêmio (11/04, Beira-Rio)", "Grêmio 1x1 Internacional (11/10, Arena)"], "saldo": "empate"},
+    "GRE-MIR": {"jogos": ["Mirassol 2x1 Grêmio (1º turno)"], "pendente": "Grêmio x Mirassol da 38ª rodada"}
+  },
+  "criterios": ["pontos", "vitórias", "saldo de gols", "gols marcados", "confronto direto (só quando o empate é entre dois clubes)", "menos cartões vermelhos", "menos cartões amarelos", "sorteio"],
+  "rebaixados_ja": ["Remo", "Chapecoense"],
+  "vagas_de_permanencia": 3
+}

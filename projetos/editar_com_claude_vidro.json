@@ -1,0 +1,53 @@
+{
+  "_sobre": "Vídeo do usuário editado no estilo do Reels de referência (estilo reels_vidro): sem pausas, sem a marca do clideo, legenda com palavra-chave em serifa limão, cartões de vidro, pílula de passo, tela cheia das pastas e texto gigante atrás dele. Tudo preso às falas (âncoras).",
+  "estilo": "reels_vidro",
+  "saida": {"arquivo": "../video_pronto/editar_com_claude.mp4"},
+  "clipes": [
+    {"rotulo": "fala", "arquivo": "../video_bruto/vid-20261201-141742003.mp4", "inicio": 10.35, "fim": 48.45,
+     "remover_falas": ["ensinar, a", "todas as pastas,"],
+     "remover": [[26.93, 28.6]],
+     "_nota": "começa em 'Fala galera' (antes eram instruções para o editor); tira a gaguejada, a repetição e a fala fora do roteiro"}
+  ],
+  "audios": [
+    {"trilha": {"clima": "leve", "bpm": 100}, "volume": 0.2, "fade_entrada": 0.3,
+     "_nota": "trilha original composta pelo motor (o Music API do ElevenLabs não funciona no plano grátis); abaixa sozinha quando ele fala"}
+  ],
+  "legendas": {
+    "correcoes": {"Cláudio": "Claude", "Cloud": "Claude", "cloud": "Claude", "de uma rápida": "de forma rápida",
+                  "editáveis": "editados", "comenta,": "comenta"}
+  },
+  "graficos": {
+    "destaques": ["editar seus vídeos", "rápida e prática", "prática e fácil"],
+    "capitulos": [
+      {"em": 0, "titulo": "o que é"},
+      {"em": {"fala": "a fazer todas"}, "titulo": "as pastas"},
+      {"em": {"fala": "você consiga criar"}, "titulo": "o que você vai fazer"},
+      {"em": {"fala": "então comenta"}, "titulo": "comenta"}
+    ],
+    "cartoes": [
+      {"tipo": "selo", "posicao": "topo", "em": {"fala": "essa IA"}, "ate": {"fala": "ensinar você", "mais": -0.15},
+       "rotulo": "INTELIGÊNCIA ARTIFICIAL", "chip": "edita vídeos", "titulo": "Claude", "subtitulo": "essa aqui em cima"},
+      {"tipo": "chips", "posicao": "baixo", "em": {"fala": "você consiga criar"}, "ate": {"fala": "e fazer vídeos", "mais": -0.05},
+       "titulo": "você vai", "titulo_destaque": "conseguir",
+       "itens": [
+         {"texto": "criar pastas", "sub": "ORGANIZAÇÃO", "icone": "pasta", "cor": "limao", "em": {"fala": "criar suas próprias"}},
+         {"texto": "editar vídeos", "sub": "CORTES + LEGENDAS", "icone": "tesoura", "cor": "pessego", "em": {"fala": "consiga editar"}},
+         {"texto": "referências", "sub": "O SEU ESTILO", "icone": "camadas", "cor": "azul", "em": {"fala": "vídeos de referência"}}
+       ]},
+      {"tipo": "comentario", "posicao": "baixo", "em": {"fala": "edita que eu", "mais": -0.05},
+       "texto": "EDITA", "rodape": "TE MANDO NA DM ✓", "chip": "pastas + estilo"}
+    ],
+    "cenas": [
+      {"tipo": "pastas", "em": {"fala": "a fazer todas", "mais": 0.1}, "ate": {"fala": "na tela", "ponto": "fim", "mais": 0.2},
+       "titulo": "crie suas", "destaque": "pastas", "janela": "Mesa › edição com IA", "atalho": true,
+       "itens": [{"texto": "vídeo bruto", "sub": ".MOV"}, {"texto": "referências", "sub": "15-20 EDIÇÕES"},
+                 {"texto": "vídeo pronto", "sub": "4K"}],
+       "realces": [{"fala": "todas as pastas"}, {"fala": "você está vendo"}, {"fala": "aqui na tela"}]}
+    ],
+    "atras": [
+      {"texto": "canal grande", "em": {"fala": "canal grande", "mais": -0.15}, "ate": {"fala": "de forma prática", "mais": -0.1},
+       "y": 0.3, "tamanho": 210},
+      {"texto": "edita", "em": {"fala": "então comenta"}, "y": 0.3, "tamanho": 380}
+    ]
+  }
+}

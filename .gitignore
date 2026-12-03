@@ -1,0 +1,17 @@
+# vídeos gerados pelo motor de edição (não versionar)
+saida/
+**/saida/
+__pycache__/
+*.pyc
+# as três pastas do fluxo ficam no git, os vídeos dentro delas não (pesados / de terceiros)
+video_bruto/*
+referencias/*
+video_pronto/*
+!video_bruto/.gitkeep
+!referencias/.gitkeep
+!video_pronto/.gitkeep
+materiais/
+# Remotion
+remotion/node_modules/
+remotion/out/
+remotion/public/trabalhos/
