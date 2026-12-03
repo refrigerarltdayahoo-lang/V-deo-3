@@ -774,7 +774,7 @@
       "em": "Na volta, no Maracanã,"
      },
      {
-      "em": "Eliminado."
+      "em": "estava eliminado."
      }
     ],
     "bg": "maracana.jpg"
@@ -897,7 +897,7 @@
     "sub": "agrupados por resultado, não pela ordem das rodadas",
     "marcos": [
      {
-      "em": "Venceu quinze."
+      "em": "Venceu quinze vezes."
      }
     ],
     "passo": 0.17,
@@ -1379,7 +1379,7 @@
       ]
      },
      {
-      "em": "Kaio Jorge virou.",
+      "em": "E o Kaio Jorge virou o jogo.",
       "min": "68'",
       "autor": "KAIO JORGE",
       "lado": "casa",
@@ -1614,7 +1614,8 @@
      "DEZEMBRO"
     ],
     "rotulo": "DO ÚLTIMO LUGAR AO PÓDIO",
-    "bg": "mineirao_2022.jpg"
+    "bg": "mineirao_2022.jpg",
+    "ritmo": 0.5
    },
    {
     "em": "Das faixas de protesto",
@@ -1622,6 +1623,14 @@
     "palavras": [
      "BURRO",
      "COVARDE"
+    ],
+    "marcos": [
+     {
+      "em": "Das faixas"
+     },
+     {
+      "em": "de protesto"
+     }
     ],
     "bg": "mineirao_noite.jpg",
     "legenda": "Recriação gráfica"

@@ -383,7 +383,8 @@ CENAS.subida = (ctx, p, lt, D) => {
   ctx.fillStyle = 'rgba(6,7,10,0.68)'; ctx.fillRect(0, 0, W, H);
   texto(ctx, p.rotulo, W / 2, 200, { tam: 46, peso: 800, al: 'center', esp: 8, cor: COR.suave });
   const ax = 430, ay = 760, bx = 1490, by = 400;
-  const u = eIO(prog(lt, 0.8, 1.6));
+  const k = p.ritmo || 1;   // ritmo < 1: a subida inteira cabe num plano curto (recapitulação)
+  const u = eIO(prog(lt, 0.8 * k, 1.6 * k));
   ctx.strokeStyle = COR.cru; ctx.lineWidth = 10; ctx.lineCap = 'round'; ctx.beginPath();
   for (let k = 0; k <= 40 * u; k++) { const s = k / 40; const x = lerp(ax, bx, s), y = lerp(ay, by, s * s * (3 - 2 * s)); if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); }
   ctx.stroke();
@@ -395,8 +396,8 @@ CENAS.subida = (ctx, p, lt, D) => {
     texto(ctx, d[2], x, y - 80, { tam: 28, peso: 700, al: 'center', esp: 5, cor: forte ? '#DDE6F7' : COR.suave });
     ctx.restore();
   };
-  bloco(ax, ay, p.de, eOut(prog(lt, 0.1, 0.5)), false);
-  bloco(bx, by, p.para, eOut(prog(lt, 2.0, 0.6)), true);
+  bloco(ax, ay, p.de, eOut(prog(lt, 0.1 * k, 0.5 * k)), false);
+  bloco(bx, by, p.para, eOut(prog(lt, 2.0 * k, 0.6 * k)), true);
 };
 
 // ------------------------------------------------------------------------------------ sequência de vitórias

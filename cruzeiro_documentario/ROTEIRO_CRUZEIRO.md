@@ -1,7 +1,8 @@
 # Cruzeiro 2026: do último lugar ao time que ninguém quer enfrentar
 
 Documentário esportivo horizontal (1920 × 1080, 30 fps), no mesmo formato do vídeo do Internacional.
-Narração: voz **George** (ElevenLabs, `JBFqnCBsd6RMkjVDRZzb`, eleven_multilingual_v2, mesmos ajustes).
+Narração: voz neural grátis da Microsoft, **Brian** multilíngue (`en-US-BrianMultilingualNeural`, falando português, +5%).
+A primeira versão usava a George da ElevenLabs (mesma do Inter), mas o plano grátis acabou no capítulo 5.
 Tamanho: 11 capítulos, 1.645 palavras, cerca de **12 min** de fala (≈ 12 min 30 s de vídeo com as pausas).
 Dados conferidos em **03/12/2026**, um dia depois da última rodada (fontes no fim).
 
@@ -153,7 +154,7 @@ Tela:
 
 > Agosto e setembro foram cruéis.
 >
-> Nas oitavas de final da Libertadores, o adversário foi o Flamengo. Empate por um a um no Mineirão. Na volta, no Maracanã, derrota, com gols de Arrascaeta e Samuel Lino. Eliminado.
+> Nas oitavas de final da Libertadores, o adversário foi o Flamengo. Empate por um a um no Mineirão. Na volta, no Maracanã, derrota, com gols de Arrascaeta e Samuel Lino. O Cruzeiro estava eliminado.
 >
 > Seis dias depois, nas quartas de final da Copa do Brasil, veio o maior rival. Um a um com o Atlético na ida, no Mineirão. Na volta, na Arena MRV, derrota. Eliminado de novo.
 >
@@ -177,7 +178,7 @@ Tela:
 
 > O que veio depois foi uma das arrancadas mais impressionantes do Brasileirão nos últimos anos.
 >
-> No returno, o Cruzeiro jogou dezenove partidas. Venceu quinze. Perdeu quatro. Não empatou nenhuma.
+> No returno, o Cruzeiro jogou dezenove partidas. Venceu quinze vezes. Perdeu quatro. Não empatou nenhuma.
 >
 > Foram 45 pontos de 57 possíveis. Quase setenta e nove por cento de aproveitamento.
 >
@@ -239,7 +240,7 @@ Tela:
 >
 > Aos 24 minutos, Alerrandro abriu o placar para o Inter. O primeiro tempo terminou um a zero para os gaúchos.
 >
-> No segundo tempo, Gabriel Rojas empatou. Kaio Jorge virou. Carbonero deixou tudo igual de novo.
+> No segundo tempo, Gabriel Rojas empatou. E o Kaio Jorge virou o jogo. Carbonero deixou tudo igual de novo.
 >
 > E, nos acréscimos, Wesley fez o gol da vitória. Três a dois.
 >

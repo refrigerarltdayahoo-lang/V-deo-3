@@ -2,8 +2,9 @@
 
 Documentário esportivo horizontal (1920 × 1080, 30 fps, português do Brasil, ~13 min) sobre o Cruzeiro
 no Brasileirão 2026: lanterna depois de 8 rodadas, a chegada de Artur Jorge, a crise de agosto e setembro,
-o melhor returno da história do clube e o 3º lugar. Mesmo formato, mesma voz (George, ElevenLabs) e mesmo
-motor do vídeo do Internacional (`inter_documentario/`). Dados conferidos em 03/12/2026.
+o melhor returno da história do clube e o 3º lugar. Mesmo formato e mesmo motor do vídeo do Internacional
+(`inter_documentario/`). Narração com a voz neural grátis da Microsoft (Brian, multilíngue), porque o plano grátis da
+ElevenLabs (voz George, usada no Inter) acabou. Dados conferidos em 03/12/2026.
 
 Roteiro completo, título, ideia da miniatura e fontes: `ROTEIRO_CRUZEIRO.md`.
 
@@ -11,11 +12,11 @@ Roteiro completo, título, ideia da miniatura e fontes: `ROTEIRO_CRUZEIRO.md`.
 
 | arquivo | o que é |
 |---|---|
-| `VIDEO_CRUZEIRO_FINAL.mp4` | vídeo final (sai quando os 11 capítulos estiverem narrados) |
+| `../video_pronto/VIDEO_CRUZEIRO_FINAL.mp4` | vídeo final, fora do git (como pede o CLAUDE.md) |
 | `THUMBNAIL_CRUZEIRO.png` | miniatura 1280 × 720 ("PERIGO") |
 | `LEGENDAS_CRUZEIRO.srt` | legendas sincronizadas (sai com o vídeo final) |
 | `FONTES_E_CREDITOS.md` | fontes de cada dado, contas nossas, manchetes, autor e licença de cada foto |
-| `ROTEIRO_ELEVENLABS.txt` | narração pronta para colar na ElevenLabs |
+| `ROTEIRO_ELEVENLABS.txt` | narração pronta para colar num gerador de voz |
 
 Enquanto faltar narração de algum capítulo, o pipeline gera uma **prévia** só com os capítulos gravados,
 em `../video_pronto/cruzeiro_previa.mp4` (fora do git), terminando numa cartela "CONTINUA…".
@@ -26,12 +27,12 @@ em `../video_pronto/cruzeiro_previa.mp4` (fora do git), terminando numa cartela 
 dados/narracao.json          texto de cada capítulo (o que se ouve) e ajustes da voz
 tools/gerar_roteiro_visual.py  planos de cada capítulo, presos a frases da narração -> dados/roteiro_visual.json
 dados/lista_imagens.json     fotos e escudos do Wikimedia Commons (créditos em dados/creditos_imagens.json)
-tools/gerar_voz.py           narração na ElevenLabs, por capítulo (voz George, seed fixa)
+tools/gerar_voz.py           narração por capítulo: voz neural grátis da Microsoft (Brian) ou ElevenLabs (George)
 tools/transcrever_voz.py     tempo de cada palavra (Whisper do motor)
 tools/montar.py              linha do tempo (src/timeline.js), plano de áudio e legendas
 src/                         desenho em canvas: lib.js (identidade azul, escudos), cenas.js, cenas2.js, cenas3.js
 render.js                    quadros (build/quadros/f00000.jpg ...)
-tools/mixar.py               trilha original, torcida, efeitos, ducking e loudness (−14 LUFS)
+tools/mixar.py               trilha original, efeitos, de-esser na voz, ducking e loudness (−14 LUFS); sem ruído de torcida (soava como chiado)
 tools/exportar.py            MP4 (prévia ou final)
 tools/conferir.py            controle de qualidade do MP4 (precisa dar 0 erro)
 tools/fontes.py              entrega/FONTES_E_CREDITOS.md
@@ -48,8 +49,9 @@ título e chamada final.
 ```bash
 cd cruzeiro_documentario
 npm install
-python3 tools/gerar_voz.py --contar        # caracteres que faltam na ElevenLabs
-python3 tools/gerar_voz.py c06 c07 c08 c09 c10 c11   # narra os capítulos que faltam
+python3 tools/gerar_voz.py --contar        # caracteres por capítulo
+pip install edge-tts                       # voz grátis (rede: speech.platform.bing.com)
+python3 tools/gerar_voz.py c01 c02 c03 c04 c05 c06 c07 c08 c09 c10 c11   # narra (pula o que já existe)
 (cd .. && python3 cruzeiro_documentario/tools/transcrever_voz.py)   # tempo de cada palavra
 python3 tools/montar.py                    # linha do tempo + legendas
 node render.js --workers 4                 # quadros

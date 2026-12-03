@@ -32,7 +32,7 @@ def norm(p):
 tl_txt = open(os.path.join(RAIZ, "src", "timeline.js"), encoding="utf-8").read()
 TL = json.loads(tl_txt[tl_txt.index("{"):tl_txt.rindex("}") + 1])
 PREVIA = bool(TL.get("previa"))
-VID = os.path.join(os.path.dirname(RAIZ), "video_pronto", "cruzeiro_previa.mp4") if PREVIA else os.path.join(RAIZ, "entrega", "VIDEO_CRUZEIRO_FINAL.mp4")
+VID = os.path.join(os.path.dirname(RAIZ), "video_pronto", "cruzeiro_previa.mp4") if PREVIA else os.path.join(os.path.dirname(RAIZ), "video_pronto", "VIDEO_CRUZEIRO_FINAL.mp4")
 SRT = os.path.join(RAIZ, "build", "LEGENDAS_PREVIA.srt") if PREVIA else os.path.join(RAIZ, "entrega", "LEGENDAS_CRUZEIRO.srt")
 
 # 1. formato

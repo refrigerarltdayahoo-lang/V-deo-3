@@ -1,6 +1,6 @@
 # Fontes e créditos — “Ninguém Vai Querer Enfrentar Esse Cruzeiro em 2027”
 
-Documentário esportivo (1920×1080, 30 fps, prévia de 4:52.3) sobre o Cruzeiro no Brasileirão 2026: o último lugar
+Documentário esportivo (1920×1080, 30 fps, 12:51.6) sobre o Cruzeiro no Brasileirão 2026: o último lugar
 em março, a chegada de Artur Jorge, o returno histórico e o 3º lugar. Informações verificadas em **03/12/2026**,
 um dia depois da última rodada. Toda conta que não é dado publicado aparece com o selo **PROJEÇÃO** ou como
 "conta nossa".
@@ -62,7 +62,9 @@ para identificação jornalística. Recortes e tratamento de cor são nossos.
 
 | Arquivo | Autor | Licença | Origem |
 |---|---|---|---|
+| arena_mrv.jpg | Felipebini | CC BY-SA 4.0 | [File:Atlético Mineiro v Bahia, Arena MRV, Belo Horizonte, 2024.jpg](https://commons.wikimedia.org/wiki/File:Atl%C3%A9tico_Mineiro_v_Bahia,_Arena_MRV,_Belo_Horizonte,_2024.jpg) |
 | artur_jorge_2023.png | Agencia LUSA | CC BY 3.0 | [File:Artur jorge 06 2023.png](https://commons.wikimedia.org/wiki/File:Artur_jorge_06_2023.png) |
+| beirario_2015.jpg | Eugenio Hansen, OFS | CC BY-SA 4.0 | [File:Estádio Beira-Rio 4.JPG](https://commons.wikimedia.org/wiki/File:Est%C3%A1dio_Beira-Rio_4.JPG) |
 | botafogo_nunez.jpg | Phill ad | CC BY-SA 4.0 | [File:Torcedores do Botafogo no Monumental de Núñez.jpg](https://commons.wikimedia.org/wiki/File:Torcedores_do_Botafogo_no_Monumental_de_N%C3%BA%C3%B1ez.jpg) |
 | escudo_atletico.png | Clube Atlético Mineiro | Public domain | [File:Clube Atlético Mineiro logo.svg](https://commons.wikimedia.org/wiki/File:Clube_Atl%C3%A9tico_Mineiro_logo.svg) |
 | escudo_botafogo.png | Botafogo de Futebol e Regatas | Public domain | [File:Botafogo de Futebol e Regatas logo.svg](https://commons.wikimedia.org/wiki/File:Botafogo_de_Futebol_e_Regatas_logo.svg) |
@@ -86,5 +88,6 @@ para identificação jornalística. Recortes e tratamento de cor são nossos.
 
 ## 4. Som
 
-- Narração: voz sintética da ElevenLabs (voz “George”, modelo multilíngue v2), a mesma do vídeo do Internacional.
-- Trilha, torcida e efeitos: compostos e sintetizados por `tools/mixar.py` (nada de terceiros). Mix a −14 LUFS.
+- Narração: voz sintética neural da Microsoft (“Brian”, multilíngue, falando português), gerada de graça pelo serviço de leitura em voz alta
+  (pacote edge-tts). O vídeo do Internacional usou a voz George da ElevenLabs, cujo plano grátis acabou.
+- Trilha e efeitos: compostos e sintetizados por `tools/mixar.py` (nada de terceiros). Mix a −14 LUFS.

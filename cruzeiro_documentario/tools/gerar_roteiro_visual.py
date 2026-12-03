@@ -92,7 +92,7 @@ caps["c06"] = [
     foto("Agosto e setembro foram cruéis.", "mineirao_noite.jpg", "red", texto={"t": "AGOSTO E SETEMBRO", "sub": "duas copas em menos de duas semanas"}),
     P("Nas oitavas de final da Libertadores,", "eliminacao", comp="LIBERTADORES 2026 · OITAVAS DE FINAL", casa="CRU", fora="FLA",
       ida="1 × 1 · MINEIRÃO · 12/8", volta="DERROTA NO MARACANÃ · 19/8 · ARRASCAETA E SAMUEL LINO",
-      marcos=M("Empate por um a um", "Na volta, no Maracanã,", "Eliminado."), bg="maracana.jpg"),
+      marcos=M("Empate por um a um", "Na volta, no Maracanã,", "estava eliminado."), bg="maracana.jpg"),
     P("Seis dias depois,", "eliminacao", comp="COPA DO BRASIL 2026 · QUARTAS DE FINAL", casa="CRU", fora="CAM",
       ida="1 × 1 · MINEIRÃO · 25/8", volta="DERROTA NA ARENA MRV · 1/9",
       marcos=M("Um a um com o Atlético", "Na volta, na Arena MRV,", "Eliminado de novo."), bg="arena_mrv.jpg"),
@@ -106,7 +106,7 @@ caps["c06"] = [
 caps["c07"] = [
     foto("O que veio depois", "torcida_cruzeiro.jpg", "blue", texto={"t": "A ARRANCADA", "sub": "o segundo turno do Brasileirão 2026"}),
     P("No returno, o Cruzeiro jogou", "grade", seq="VVVVVVVVVVVVVVVDDDD", cols=10, tam=118, titulo="O RETURNO DO CRUZEIRO · 19 JOGOS", sub=GRUPO,
-      marcos=M("Venceu quinze."), passo=0.17, nota="45 DE 57 PONTOS · 78,9%", bg="mineirao_noite.jpg"),
+      marcos=M("Venceu quinze vezes."), passo=0.17, nota="45 DE 57 PONTOS · 78,9%", bg="mineirao_noite.jpg"),
     P("Melhor campanha do segundo turno.", "ranking", titulo="RETURNO DO BRASILEIRÃO 2026", max=50, unid=" PTS", dec=0,
       itens=[{"r": "CRUZEIRO", "s": "melhor campanha do 2º turno", "v": 45, "c": "CRU", "foco": True},
              {"r": "FLAMENGO", "s": "já campeão", "v": 42, "c": "FLA", "m": 0}],
@@ -163,7 +163,7 @@ caps["c09"] = [
     P("Aos 24 minutos,", "virada", casa="CRU", fora="INT", info="BRASILEIRÃO 2026 · 38ª RODADA · MINEIRÃO", bg="mineirao_noite.jpg",
       marcos=[{"em": "Alerrandro abriu o placar", "min": "24'", "autor": "ALERRANDRO", "lado": "fora", "placar": [0, 1]},
               {"em": "Gabriel Rojas empatou.", "min": "60'", "autor": "GABRIEL ROJAS", "lado": "casa", "placar": [1, 1]},
-              {"em": "Kaio Jorge virou.", "min": "68'", "autor": "KAIO JORGE", "lado": "casa", "placar": [2, 1]},
+              {"em": "E o Kaio Jorge virou o jogo.", "min": "68'", "autor": "KAIO JORGE", "lado": "casa", "placar": [2, 1]},
               {"em": "Carbonero deixou tudo igual", "min": "77'", "autor": "CARBONERO", "lado": "fora", "placar": [2, 2]},
               {"em": "Wesley fez o gol da vitória.", "min": "90+2'", "autor": "WESLEY", "lado": "casa", "placar": [3, 2]}]),
     P("Oitava vitória seguida.", "numeros", titulo="CRUZEIRO 3 × 2 INTERNACIONAL", itens=[["8ª", "VITÓRIA SEGUIDA"], ["72", "PONTOS"], ["1º", "NO RETURNO"]], bg="mineirao_noite.jpg"),
@@ -189,8 +189,8 @@ caps["c10"] = [
       fonte="balanço da temporada · Bola na Rede, 03/12/2026", bg="mineirao_noite.jpg"),
 ]
 caps["c11"] = [
-    P("Do último lugar ao pódio.", "subida", de=["20º", "LANTERNA", "MARÇO"], para=["3º", "PÓDIO", "DEZEMBRO"], rotulo="DO ÚLTIMO LUGAR AO PÓDIO", bg="mineirao_2022.jpg"),
-    P("Das faixas de protesto", "faixas", palavras=["BURRO", "COVARDE"], bg="mineirao_noite.jpg", legenda="Recriação gráfica"),
+    P("Do último lugar ao pódio.", "subida", de=["20º", "LANTERNA", "MARÇO"], para=["3º", "PÓDIO", "DEZEMBRO"], rotulo="DO ÚLTIMO LUGAR AO PÓDIO", bg="mineirao_2022.jpg", ritmo=0.5),
+    P("Das faixas de protesto", "faixas", palavras=["BURRO", "COVARDE"], marcos=M("Das faixas", "de protesto"), bg="mineirao_noite.jpg", legenda="Recriação gráfica"),
     P("ao melhor returno da história do clube.", "clube", c="CRU", t="O MELHOR RETURNO DA HISTÓRIA DO CLUBE", sub="45 pontos · 15 vitórias em 19 jogos", bg="mineirao_2022.jpg"),
     P("De técnico contestado", "ranking", titulo="O MELHOR APROVEITAMENTO DO BRASILEIRÃO 2026", pos=True, max=100, unid="%", dec=1, passo=0.25,
       itens=[{"r": "ARTUR JORGE", "s": "Cruzeiro", "v": 75.6, "c": "CRU", "foco": True},

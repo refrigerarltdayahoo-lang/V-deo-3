@@ -211,6 +211,7 @@ def carimbo():
 
 # ----------------------------------------------------------------------------- ambiente de estádio
 def torcida(dur, intensidade=1.0, semente=1):
+    """Ruído de torcida sintetizado. Não é mais usado: soava como chiado (pedido do usuário)."""
     r = np.random.default_rng(semente)
     n = int(dur * SR)
     t = np.arange(n) / SR
@@ -305,11 +306,12 @@ def main():
         soma(voz, x, s["em"])
     pico = np.max(np.abs(voz))
     voz *= 0.5 / pico
-    # voz: corta graves de ruído e comprime de leve (menos picos, fala mais presente)
+    # voz: corta graves de ruído, suaviza os "s" (de-esser: a voz neural tem sibilância forte, que soa como chiado),
+    # tira a borda do mp3 acima de 11,5 kHz e comprime de leve (menos picos, fala mais presente)
     tmp = os.path.join(OUT, "_voz_crua.wav")
     gravar(tmp, voz)
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", tmp, "-af",
-                          "highpass=f=70,acompressor=threshold=0.08:ratio=3:attack=6:release=160:knee=4,"
+                          "highpass=f=70,deesser=i=0.6:m=0.6:f=0.45:s=o,lowpass=f=11500,acompressor=threshold=0.08:ratio=3:attack=6:release=160:knee=4,"
                           "equalizer=f=3200:t=q:w=1.2:g=1.5",
                           "-ac", "1", "-ar", str(SR), "-f", "f64le", "-"], capture_output=True, check=True).stdout
     voz = np.frombuffer(raw, dtype=np.float64).copy()
@@ -360,8 +362,6 @@ def main():
     soma(efeitos, impacto(1.2, 4.5), t_tit, 0.85)
     if tem("c02"):
         soma(musica, pad(acorde(3, "M", 0) + acorde(3, "M", 12), ini("c02") - t_tit + 1.0, 2500, 0.05), t_tit, 0.9)
-    soma(amb, torcida(12, 1.2, 1), 0.0, 1.0)
-    soma(amb, torcida(9, 0.9, 2), t_tit - 1.5, 0.8)
     silencio(t_tit, 1.0, 0.3)
     # c02: o erro de janeiro — piano melancólico sobre pad
     if tem("c02"):
@@ -384,22 +384,20 @@ def main():
         secao_pulso(musica, ini("c06") + 2.4, fim("c06") - 4.0, 96, PROG_FORTE, lambda u: 0.45 + 0.3 * u, 0.75, toms=True)
         for f in planos_de("c06", "frase"):
             silencio(f["t0"], 1.2, 0.8)
-    # c07: o returno — a parte épica: tom maior, pulso rápido, torcida
+    # c07: o returno — a parte épica: tom maior, pulso rápido
     if tem("c07"):
         secao_pad(musica, ini("c07") + 2.0, fim("c07") + 0.8, PROG_EPICA, 4.0, 2400, 0.7)
         secao_pulso(musica, ini("c07") + 2.4, fim("c07"), 124, PROG_EPICA, lambda u: 0.5 + 0.45 * u, 0.85, tiques=False, toms=True)
-        soma(amb, torcida(fim("c07") - ini("c07") - 4, 1.0, 3), ini("c07") + 3.0, 0.9)
     # c08: os números — pulso médio, firme
     if tem("c08"):
         secao_pad(musica, ini("c08") + 2.0, fim("c08") + 0.8, PROG_EPICA, 4.8, 1800, 0.55)
         secao_pulso(musica, ini("c08") + 2.4, fim("c08"), 100, PROG_EPICA, 0.45, 0.6, tiques=False, toms=True)
-    # c09: a virada — tensão, torcida forte e um grito a cada gol
+    # c09: a virada — tensão e um grito a cada gol
     if tem("c09"):
         vir = plano("c09", "virada")
         t_v = vir["t0"] if vir else fim("c09")
         secao_pad(musica, ini("c09") + 2.0, fim("c09") + 0.8, PROG_TENSA, 4.8, 1600, 0.6)
         secao_pulso(musica, ini("c09") + 2.4, fim("c09") - 3.0, 116, PROG_TENSA, lambda u: 0.35 + 0.55 * u, 0.75, toms=True)
-        soma(amb, torcida(fim("c09") - ini("c09"), 1.3, 5), ini("c09") + 1.0, 1.0)
         for f in planos_de("c09", "frase"):
             silencio(f["t0"], 1.0, 0.6)
             soma(efeitos, impacto(1.0, 3.5), f["t0"] + 0.05, 0.6)
@@ -412,7 +410,6 @@ def main():
         cta = plano("c11", "cta")
         secao_pad(musica, ini("c11") + 2.0, fim_total - 0.5, PROG_EPICA, 6.0, 1800, 0.7)
         secao_piano(musica, ini("c11") + 2.5, fim_total - 1.5, PROG_EPICA, 4.0, 0.6)
-        soma(amb, torcida(12, 1.0, 4), ini("c11") + 2.0, 0.9)
         if cta:
             silencio(cta["t0"], 1.0, 1.2)
         fimp = plano("c11", "fim")

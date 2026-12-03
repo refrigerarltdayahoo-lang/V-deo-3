@@ -101,8 +101,9 @@ para identificação jornalística. Recortes e tratamento de cor são nossos.
 
 ## 4. Som
 
-- Narração: voz sintética da ElevenLabs (voz “George”, modelo multilíngue v2), a mesma do vídeo do Internacional.
-- Trilha, torcida e efeitos: compostos e sintetizados por `tools/mixar.py` (nada de terceiros). Mix a −14 LUFS.
+- Narração: voz sintética neural da Microsoft (“Brian”, multilíngue, falando português), gerada de graça pelo serviço de leitura em voz alta
+  (pacote edge-tts). O vídeo do Internacional usou a voz George da ElevenLabs, cujo plano grátis acabou.
+- Trilha e efeitos: compostos e sintetizados por `tools/mixar.py` (nada de terceiros). Mix a −14 LUFS.
 """
 os.makedirs(os.path.join(RAIZ, "entrega"), exist_ok=True)
 open(os.path.join(RAIZ, "entrega", "FONTES_E_CREDITOS.md"), "w", encoding="utf-8").write(out)

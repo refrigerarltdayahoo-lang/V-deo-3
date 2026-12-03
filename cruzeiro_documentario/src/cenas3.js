@@ -539,7 +539,7 @@ CENAS.fim = (ctx, p, lt, D) => {
   const cred = [
     'Fotos: Wikimedia Commons (CC BY, CC BY-SA e domínio público), autores e licenças na descrição · Faixas: recriação gráfica',
     'Dados: CBF e imprensa esportiva (fontes na descrição), consultados em 03/12/2026',
-    'Projeções são contas nossas, não resultados · Narração: voz sintética ElevenLabs · Trilha e efeitos originais',
+    'Projeções são contas nossas, não resultados · Narração: voz sintética neural (Microsoft) · Trilha e efeitos originais',
   ];
   cred.forEach((s, i) => texto(ctx, s, W / 2, 860 + i * 36, { tam: 22, peso: 500, fam: 'Inter', al: 'center', cor: COR.apagado }));
   ctx.restore();
