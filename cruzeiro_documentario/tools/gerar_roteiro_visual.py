@@ -145,7 +145,7 @@ caps["c08"] = [
              {"r": "CAMPEÃO DE 2014", "s": "80 pontos em 38 jogos", "v": 70.2, "c": "CRU", "m": 0},
              {"r": "CAMPEÃO DE 2013", "s": "76 pontos em 38 jogos", "v": 66.7, "c": "CRU", "m": 0}],
       marcos=M("2003, 2013 e 2014.")),
-    P("Na era dos pontos corridos, só um campeão", "ranking", titulo="CAMPEÕES DOS PONTOS CORRIDOS", sub="aproveitamento numa temporada", max=100, unid="%", dec=1,
+    P("Na era dos pontos corridos, só um campeão", "ranking", passo=0, titulo="CAMPEÕES DOS PONTOS CORRIDOS", sub="aproveitamento numa temporada", max=100, unid="%", dec=1,
       itens=[{"r": "FLAMENGO 2019", "s": "campeão · 90 pontos em 38 jogos", "v": 78.9, "c": "FLA", "tag": "O ÚNICO ACIMA", "tagCor": AMB, "m": 0},
              {"r": "CRUZEIRO DE ARTUR JORGE", "s": "2026 · 30 jogos (não foi campeão)", "v": 75.6, "c": "CRU", "foco": True}],
       marcos=M("o Flamengo de 2019,")),

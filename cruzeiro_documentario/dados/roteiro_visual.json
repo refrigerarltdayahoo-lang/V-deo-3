@@ -1241,6 +1241,7 @@
    {
     "em": "Na era dos pontos corridos, só um campeão",
     "tipo": "ranking",
+    "passo": 0,
     "titulo": "CAMPEÕES DOS PONTOS CORRIDOS",
     "sub": "aproveitamento numa temporada",
     "max": 100,
