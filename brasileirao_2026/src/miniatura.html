@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Miniatura</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script src="timeline.js"></script><script src="dados.js"></script><script src="lib.js"></script><script src="lib2.js"></script>
+<script>
+// Miniatura do YouTube: o Maracanã (casa do campeão), os 20 escudos na ordem da tabela e o título.
+(async () => {
+  const fs = [];
+  [[700, 'barlow-condensed-latin-700-normal'], [800, 'barlow-condensed-latin-800-normal'], [900, 'barlow-condensed-latin-900-normal']]
+    .forEach(([w, f]) => fs.push(new FontFace('Barlow Condensed', `url(../assets/fonts/${f}.woff2)`, { weight: String(w) })));
+  [[600, 'inter-latin-600-normal'], [800, 'inter-latin-800-normal']].forEach(([w, f]) => fs.push(new FontFace('Inter', `url(../assets/fonts/${f}.woff2)`, { weight: String(w) })));
+  await Promise.all(fs.map((f) => f.load().then((ff) => document.fonts.add(ff))));
+  const nomes = ['maracana.jpg', ...Object.values(TIMES).map((t) => t.escudo)];
+  await Promise.all(nomes.map((n) => new Promise((ok) => { const im = new Image(); im.onload = () => { IMG[n] = im; ok(); }; im.onerror = ok; im.src = '../assets/fotos/' + n; })));
+  const c = document.getElementById('c').getContext('2d');
+  c.fillStyle = '#05070A'; c.fillRect(0, 0, W, H);
+  foto(c, 'maracana.jpg', 'natural', 0.3, [0.5, 0.5, 1.1, 0.5, 0.5, 1.1]);
+  let g = c.createLinearGradient(0, 0, W, 0); g.addColorStop(0, 'rgba(4,6,10,0.96)'); g.addColorStop(0.55, 'rgba(4,6,10,0.75)'); g.addColorStop(1, 'rgba(4,6,10,0.35)');
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+  g = c.createRadialGradient(1450, 540, 0, 1450, 540, 700); g.addColorStop(0, 'rgba(245,183,0,0.22)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+  // 20 escudos em 5 colunas x 4 linhas, campeão maior no topo
+  const tab = DADOS.tabela;
+  tab.forEach((r, i) => {
+    const col = i % 5, lin = Math.floor(i / 5);
+    const x = 1130 + col * 152 + (lin % 2) * 0, y = 210 + lin * 210;
+    escudo(c, r.sig, x, y, i === 0 ? 170 : 128, {});
+  });
+  c.fillStyle = COR.ambar; c.fillRect(90, 250, 16, 330);
+  texto(c, 'BRASILEIRÃO', 140, 380, { tam: 170, peso: 900, sombra: 30 });
+  texto(c, '2026', 140, 560, { tam: 230, peso: 900, cor: COR.ambar, sombra: 30 });
+  texto(c, 'OS 20 CLUBES,', 146, 700, { tam: 96, peso: 900, sombra: 20 });
+  texto(c, 'DO ÚLTIMO AO CAMPEÃO', 146, 800, { tam: 96, peso: 900, sombra: 20 });
+  prepararGrao(); acabamento(c, 0);
+  window.PRONTO = true;
+})();
+</script></body></html>

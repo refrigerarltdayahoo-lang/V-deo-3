@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Miniaturas</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style></head>
+<body><canvas id="c" width="2560" height="1440"></canvas>
+<script>
+// Miniaturas do YouTube (desenhadas em 2560x1440 e reduzidas para 1280x720): só fotografias reais e livres do
+// Wikimedia Commons (recortadas por tools/miniaturas_preparar.py), escudos do banco do projeto sem alteração,
+// luz e tipografia desenhadas aqui. Versão pela URL: miniaturas.html?v=1|2|3
+'use strict';
+const W = 2560, H = 1440, V = +(new URLSearchParams(location.search).get('v') || 1);
+const IMG = {};
+const carregar = (k, src) => new Promise((ok) => { const im = new Image(); im.onload = () => { IMG[k] = im; ok(); }; im.onerror = () => { console.error('faltou ' + src); ok(); }; im.src = src; });
+
+function tela(w, h) { const t = document.createElement('canvas'); t.width = w; t.height = h; return t; }
+
+// fundo fotográfico cobrindo a tela, com foco, zoom, desfoque (profundidade) e tratamento de cor
+function fundoFoto(c, k, o = {}) {
+  const im = IMG[k]; const z = o.zoom || 1;
+  const s = Math.max(W / im.width, H / im.height) * z;
+  const w = im.width * s, h = im.height * s;
+  const x = (W - w) * (o.fx ?? 0.5), y = (H - h) * (o.fy ?? 0.5);
+  c.save(); c.filter = `blur(${o.blur ?? 6}px) brightness(${o.luz ?? 0.55}) contrast(1.15) saturate(${o.sat ?? 0.7})`;
+  c.drawImage(im, x, y, w, h); c.restore();
+}
+
+// luz colorida que entra pela tela (modo de tela: só clareia)
+function luz(c, x, y, r, cor, a) {
+  c.save(); c.globalCompositeOperation = 'screen';
+  const g = c.createRadialGradient(x, y, 0, x, y, r);
+  g.addColorStop(0, cor.replace('A', a)); g.addColorStop(0.45, cor.replace('A', a * 0.35)); g.addColorStop(1, cor.replace('A', 0));
+  c.fillStyle = g; c.fillRect(0, 0, W, H); c.restore();
+}
+
+// raios de luz dourada atrás do troféu
+function raios(c, x, y, n, comp, a, seed = 3) {
+  c.save(); c.globalCompositeOperation = 'screen'; c.translate(x, y);
+  let s = seed;
+  const rnd = () => { s = (s * 9301 + 49297) % 233280; return s / 233280; };
+  for (let i = 0; i < n; i++) {
+    const ang = -Math.PI / 2 + (rnd() - 0.5) * 2.6, larg = 0.015 + rnd() * 0.05, l = comp * (0.6 + rnd() * 0.5);
+    const g = c.createLinearGradient(0, 0, Math.cos(ang) * l, Math.sin(ang) * l);
+    g.addColorStop(0, `rgba(255,214,120,${a * (0.5 + rnd() * 0.5)})`); g.addColorStop(1, 'rgba(255,190,80,0)');
+    c.fillStyle = g; c.beginPath(); c.moveTo(0, 0);
+    c.lineTo(Math.cos(ang - larg) * l, Math.sin(ang - larg) * l); c.lineTo(Math.cos(ang + larg) * l, Math.sin(ang + larg) * l); c.closePath(); c.fill();
+  }
+  c.restore();
+}
+
+// peça recortada com sombra, tratamento de cor e luz de recorte (rim light) do lado da fonte de luz
+function peca(c, k, cx, base, alt, o = {}) {
+  let im = IMG[k];
+  if (o.rec) { const [sx, sy, sw, sh] = o.rec; const r = tela(sw, sh); r.getContext('2d').drawImage(im, sx, sy, sw, sh, 0, 0, sw, sh); im = r; }
+  const s = alt / im.height; const w = im.width * s, h = alt;
+  const x = cx - w / 2, y = base - h;
+  const pad = 80, t = tela(Math.ceil(w) + 2 * pad, Math.ceil(h) + 2 * pad), tc = t.getContext('2d');
+  tc.filter = o.filtro || 'contrast(1.12) saturate(1.08) brightness(0.98)';
+  tc.drawImage(im, pad, pad, w, h); tc.filter = 'none';
+  // sombreado interno do lado oposto à luz (dá volume)
+  if (o.sombraLado) {
+    const sh = tela(t.width, t.height), sc = sh.getContext('2d');
+    sc.drawImage(t, 0, 0); sc.globalCompositeOperation = 'source-in';
+    const g = sc.createLinearGradient(o.sombraLado < 0 ? pad : pad + w, 0, o.sombraLado < 0 ? pad + w : pad, 0);
+    g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.55)');
+    sc.fillStyle = g; sc.fillRect(0, 0, sh.width, sh.height);
+    tc.drawImage(sh, 0, 0);
+  }
+  // rim light: silhueta colorida menos a silhueta deslocada para o lado da luz
+  if (o.rim) {
+    const r = tela(t.width, t.height), rc = r.getContext('2d');
+    rc.drawImage(im, pad, pad, w, h); rc.globalCompositeOperation = 'source-in'; rc.fillStyle = o.rim; rc.fillRect(0, 0, r.width, r.height);
+    rc.globalCompositeOperation = 'destination-out'; rc.drawImage(im, pad - o.rimDx, pad + (o.rimDy || 0), w, h);
+    const rb = tela(t.width, t.height), rbc = rb.getContext('2d');
+    rbc.filter = 'blur(3px)'; rbc.drawImage(r, 0, 0);
+    tc.save(); tc.globalCompositeOperation = 'source-atop'; tc.globalAlpha = o.rimA || 0.9; tc.drawImage(rb, 0, 0); tc.drawImage(r, 0, 0); tc.restore();
+  }
+  // base esmaecida: o corpo some no escuro em vez de terminar num corte reto
+  if (o.esmaece) {
+    tc.save(); tc.globalCompositeOperation = 'destination-out';
+    const g = tc.createLinearGradient(0, pad + h * (1 - o.esmaece), 0, pad + h);
+    g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,1)');
+    tc.fillStyle = g; tc.fillRect(0, 0, t.width, t.height); tc.restore();
+  }
+  // sombra projetada / brilho de contorno
+  c.save();
+  if (o.desfoque) c.filter = `blur(${o.desfoque}px)`;
+  c.shadowColor = o.sombraCor || 'rgba(0,0,0,0.75)'; c.shadowBlur = o.sombraBlur ?? 60; c.shadowOffsetY = 20;
+  c.globalAlpha = o.a ?? 1;
+  c.drawImage(t, x - pad, y - pad);
+  c.restore();
+  return { x, y, w, h };
+}
+
+function escudoK(c, sig, cx, cy, alt, o = {}) {
+  const im = IMG['esc_' + sig]; const s = alt / im.height, w = im.width * s;
+  c.save(); c.globalAlpha = o.a ?? 1;
+  if (o.halo !== false) {
+    const g = c.createRadialGradient(cx, cy, 0, cx, cy, alt * 0.85);
+    g.addColorStop(0, 'rgba(255,255,255,0.28)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+    c.fillStyle = g; c.fillRect(cx - alt, cy - alt, 2 * alt, 2 * alt);
+  }
+  if (o.desfoque) c.filter = `blur(${o.desfoque}px)`;
+  c.shadowColor = 'rgba(0,0,0,0.7)'; c.shadowBlur = 30; c.shadowOffsetY = 10;
+  c.drawImage(im, cx - w / 2, cy - alt / 2, w, alt);
+  c.restore();
+}
+
+// texto com contorno grosso, degradê e sombra (legível em tela pequena)
+function titulo(c, txt, x, y, tam, o = {}) {
+  c.save();
+  c.font = `${o.italico ? 'italic ' : ''}900 ${tam}px "Barlow Condensed"`; c.textAlign = o.al || 'center'; c.textBaseline = 'alphabetic';
+  if (o.esp) c.letterSpacing = o.esp + 'px';
+  c.lineJoin = 'round';
+  c.shadowColor = 'rgba(0,0,0,0.85)'; c.shadowBlur = tam * 0.22; c.shadowOffsetY = tam * 0.05;
+  c.lineWidth = o.contorno ?? tam * 0.07; c.strokeStyle = o.corContorno || '#05070C'; c.strokeText(txt, x, y);
+  c.shadowColor = 'transparent';
+  let g;
+  if (o.ouro) {
+    g = c.createLinearGradient(0, y - tam * 0.78, 0, y);
+    g.addColorStop(0, '#FFF3C4'); g.addColorStop(0.38, '#FFC93A'); g.addColorStop(0.62, '#E59A00'); g.addColorStop(1, '#FFD45A');
+  } else {
+    g = c.createLinearGradient(0, y - tam * 0.78, 0, y);
+    g.addColorStop(0, '#FFFFFF'); g.addColorStop(0.7, '#F1F3F7'); g.addColorStop(1, '#C9D0DC');
+  }
+  c.fillStyle = o.cor || g; c.fillText(txt, x, y);
+  c.restore();
+  c.save(); c.font = `${o.italico ? 'italic ' : ''}900 ${tam}px "Barlow Condensed"`; if (o.esp) c.letterSpacing = o.esp + 'px';
+  const m = c.measureText(txt).width; c.restore();
+  return m;
+}
+
+// faixa vermelha inclinada com texto (O ANO DA LOUCURA)
+function faixa(c, txt, cx, cy, tam, o = {}) {
+  c.save(); c.translate(cx, cy); c.rotate(o.rot ?? -0.035);
+  c.font = `italic 900 ${tam}px "Barlow Condensed"`; c.letterSpacing = (o.esp ?? 6) + 'px';
+  const m = c.measureText(txt).width, pw = m + tam * 0.9, ph = tam * 1.12;
+  c.shadowColor = 'rgba(0,0,0,0.6)'; c.shadowBlur = 40; c.shadowOffsetY = 14;
+  c.fillStyle = o.cor || '#E3102C';
+  c.beginPath(); c.moveTo(-pw / 2 + 24, -ph / 2); c.lineTo(pw / 2, -ph / 2); c.lineTo(pw / 2 - 24, ph / 2); c.lineTo(-pw / 2, ph / 2); c.closePath(); c.fill();
+  c.shadowColor = 'transparent';
+  const g = c.createLinearGradient(0, -ph / 2, 0, ph / 2); g.addColorStop(0, 'rgba(255,255,255,0.22)'); g.addColorStop(0.5, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(0,0,0,0.25)');
+  c.fillStyle = g; c.fill();
+  c.fillStyle = '#FFFFFF'; c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.fillText(txt, 0, tam * 0.04);
+  c.restore();
+}
+
+function bokeh(c, n, seed, cor, rmax, area) {
+  let s = seed; const rnd = () => { s = (s * 9301 + 49297) % 233280; return s / 233280; };
+  c.save(); c.globalCompositeOperation = 'screen';
+  for (let i = 0; i < n; i++) {
+    const x = area[0] + rnd() * area[2], y = area[1] + rnd() * area[3], r = 6 + rnd() * rmax, a = 0.08 + rnd() * 0.22;
+    const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, cor.replace('A', a)); g.addColorStop(0.7, cor.replace('A', a * 0.6)); g.addColorStop(1, cor.replace('A', 0));
+    c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill();
+  }
+  c.restore();
+}
+
+// acabamento: vinheta, grão de filme e leve curva de contraste
+function acabamento(c, o = {}) {
+  let g = c.createRadialGradient(W / 2, H * 0.48, H * 0.35, W / 2, H * 0.5, H * 1.05);
+  g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, `rgba(0,0,0,${o.vinheta ?? 0.7})`);
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+  const gt = tela(512, 512), gc = gt.getContext('2d'), d = gc.createImageData(512, 512);
+  let s = 11; for (let i = 0; i < d.data.length; i += 4) { s = (s * 1103515245 + 12345) & 0x7fffffff; const v = 128 + ((s >> 16) % 64) - 32; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; }
+  gc.putImageData(d, 0, 0);
+  c.save(); c.globalCompositeOperation = 'overlay'; c.globalAlpha = o.grao ?? 0.07; c.fillStyle = c.createPattern(gt, 'repeat'); c.fillRect(0, 0, W, H); c.restore();
+}
+
+// ------------------------------------------------------------------------------------------- versões
+function v1(c) { // pôster clássico: troféu ao centro, dois jogadores de cada lado, título embaixo
+  fundoFoto(c, 'estadio_noite', { blur: 4, luz: 0.78, fy: 0.3, zoom: 1.05, sat: 0.8 });
+  c.fillStyle = 'rgba(5,8,16,0.12)'; c.fillRect(0, 0, W, H);
+  luz(c, -100, 500, 1500, 'rgba(235,20,40,A)', 0.55);
+  luz(c, W + 100, 500, 1500, 'rgba(30,110,255,A)', 0.55);
+  luz(c, W / 2, 560, 900, 'rgba(255,190,70,A)', 0.55);
+  raios(c, W / 2, 620, 26, 1200, 0.22, 5);
+  bokeh(c, 26, 7, 'rgba(255,200,110,A)', 26, [300, 80, 1960, 700]);
+  // fundo: Neymar (esq.) e Sosa (dir., olhando para o troféu), menores e um pouco desfocados (profundidade)
+  peca(c, 'neymar', 330, 1330, 1040, { rim: 'rgba(255,60,70,1)', rimDx: 8, sombraLado: 1, desfoque: 1.0, filtro: 'contrast(1.12) saturate(1.05) brightness(0.98)' });
+  peca(c, 'sosa', 2400, 1340, 1040, { rim: 'rgba(90,160,255,1)', rimDx: -10, sombraLado: -1, desfoque: 1.4, filtro: 'contrast(1.1) saturate(1.0) brightness(0.8)', rec: [230, 40, 640, 1240] });
+  // frente: Pedro (esq.) olhando para o troféu, Arias (dir.)
+  peca(c, 'pedro', 700, 1440, 1180, { rim: 'rgba(255,70,60,1)', rimDx: 12, sombraLado: 1, rec: [120, 0, 1100, 960] });
+  peca(c, 'arias', 1930, 1440, 1240, { rim: 'rgba(100,170,255,1)', rimDx: -12, sombraLado: -1, rec: [420, 250, 1400, 2310] });
+  // troféu na frente, ao centro
+  luz(c, W / 2, 620, 520, 'rgba(255,200,90,A)', 0.35);
+  peca(c, 'trofeu', W / 2, 1290, 1130, { sombraCor: 'rgba(255,190,60,0.6)', sombraBlur: 130, filtro: 'contrast(1.15) saturate(1.15) brightness(1.06)' });
+  // escudos dos clubes dos quatro (ao lado de cada um)
+  escudoK(c, 'FLA', 1010, 210, 170); escudoK(c, 'CRU', 560, 150, 135, { a: 0.95 });
+  escudoK(c, 'PAL', 1550, 210, 170); escudoK(c, 'SAN', 2010, 150, 140, { a: 0.95 });
+  // base escura para o título
+  const g = c.createLinearGradient(0, 960, 0, H); g.addColorStop(0, 'rgba(3,5,10,0)'); g.addColorStop(0.55, 'rgba(3,5,10,0.85)'); g.addColorStop(1, 'rgba(3,5,10,0.95)');
+  c.fillStyle = g; c.fillRect(0, 960, W, H - 960);
+  faixa(c, 'O ANO DA LOUCURA', W / 2, 1040, 120);
+  const m1 = (() => { c.save(); c.font = '900 300px "Barlow Condensed"'; const a = c.measureText('BRASILEIRÃO ').width, b = c.measureText('2026').width; c.restore(); return [a, b]; })();
+  const x0 = W / 2 - (m1[0] + m1[1]) / 2;
+  titulo(c, 'BRASILEIRÃO', x0, 1385, 300, { al: 'left' });
+  titulo(c, '2026', x0 + m1[0], 1385, 300, { al: 'left', ouro: true });
+  acabamento(c, { vinheta: 0.65 });
+}
+
+function v2(c) { // editorial: título gigante à esquerda, troféu e jogadores à direita
+  fundoFoto(c, 'estadio_dia', { blur: 4, luz: 0.7, fx: 0.75, fy: 0.35, sat: 0.6 });
+  luz(c, 2000, 300, 1400, 'rgba(255,180,60,A)', 0.45);
+  luz(c, W + 200, 1300, 1300, 'rgba(30,110,255,A)', 0.5);
+  luz(c, 1300, 1500, 1100, 'rgba(235,20,40,A)', 0.45);
+  raios(c, 1880, 560, 24, 1100, 0.2, 9);
+  // fileira de trás (acima das asas do troféu): Sosa, olhando para o título, e Neymar
+  peca(c, 'sosa', 1756, 586, 540, { rim: 'rgba(255,80,80,1)', rimDx: 8, desfoque: 0.6, esmaece: 0.4, filtro: 'contrast(1.12) saturate(1.05) brightness(0.92)', rec: [230, 40, 640, 900] });
+  peca(c, 'neymar', 2200, 860, 760, { rim: 'rgba(100,170,255,1)', rimDx: -8, desfoque: 1.0, filtro: 'contrast(1.12) brightness(0.88)', rec: [0, 0, 670, 1150] });
+  // frente: Pedro e Arias dos lados, troféu no meio
+  peca(c, 'pedro', 1380, 1440, 1060, { rim: 'rgba(255,70,60,1)', rimDx: 12, sombraLado: 1, rec: [180, 0, 1000, 960] });
+  peca(c, 'arias', 2390, 1440, 1120, { rim: 'rgba(110,180,255,1)', rimDx: -12, sombraLado: -1, rec: [420, 250, 1400, 2310] });
+  peca(c, 'trofeu', 1900, 1360, 1020, { sombraCor: 'rgba(255,190,60,0.6)', sombraBlur: 130, filtro: 'contrast(1.15) saturate(1.15) brightness(1.06)' });
+  // escurece a esquerda para o texto
+  const g = c.createLinearGradient(0, 0, 1450, 0); g.addColorStop(0, 'rgba(3,5,10,0.96)'); g.addColorStop(0.62, 'rgba(3,5,10,0.78)'); g.addColorStop(1, 'rgba(3,5,10,0)');
+  c.fillStyle = g; c.fillRect(0, 0, 1450, H);
+  titulo(c, 'BRASILEIRÃO', 100, 450, 292, { al: 'left' });
+  titulo(c, '2026', 100, 990, 600, { al: 'left', ouro: true, contorno: 34 });
+  faixa(c, 'O ANO DA LOUCURA', 560, 1150, 112, { rot: -0.03 });
+  ['FLA', 'PAL', 'CRU', 'SAN'].forEach((s, i) => escudoK(c, s, 190 + i * 190, 1330, 120, { halo: false }));
+  acabamento(c, { vinheta: 0.55 });
+}
+
+function v3(c) { // confronto: dois rostos enormes nas bordas, troféu no meio, título em cima e faixa embaixo
+  fundoFoto(c, 'estadio_noite', { blur: 5, luz: 0.72, fy: 0.25, zoom: 1.15, sat: 0.8 });
+  luz(c, 300, 700, 1300, 'rgba(235,20,40,A)', 0.75);
+  luz(c, W - 300, 700, 1300, 'rgba(25,100,255,A)', 0.75);
+  luz(c, W / 2, 720, 800, 'rgba(255,190,70,A)', 0.6);
+  raios(c, W / 2, 760, 30, 1000, 0.25, 21);
+  bokeh(c, 30, 13, 'rgba(255,210,130,A)', 30, [700, 300, 1160, 900]);
+  // meio: Neymar e Sosa ao lado do troféu, um pouco atrás
+  peca(c, 'neymar', 900, 1360, 820, { rim: 'rgba(255,70,70,1)', rimDx: 8, desfoque: 1.0, filtro: 'contrast(1.1) brightness(0.85)' });
+  peca(c, 'sosa', 1730, 1440, 820, { rim: 'rgba(100,170,255,1)', rimDx: -8, desfoque: 0.8, filtro: 'contrast(1.1) brightness(0.88)', rec: [230, 40, 640, 1240] });
+  peca(c, 'trofeu', W / 2, 1290, 960, { sombraCor: 'rgba(255,190,60,0.6)', sombraBlur: 130, filtro: 'contrast(1.18) saturate(1.2) brightness(1.08)' });
+  // bordas: Pedro e Arias em close, rosto inteiro entre o título e a faixa
+  peca(c, 'pedro', 330, 1520, 1180, { rim: 'rgba(255,60,60,1)', rimDx: 16, sombraLado: 1, rec: [330, 30, 760, 760] });
+  peca(c, 'arias', 2250, 1560, 1300, { rim: 'rgba(90,160,255,1)', rimDx: -16, sombraLado: -1, rec: [560, 300, 1100, 1500] });
+  let g = c.createLinearGradient(0, 0, 0, 380); g.addColorStop(0, 'rgba(3,5,10,0.85)'); g.addColorStop(1, 'rgba(3,5,10,0)');
+  c.fillStyle = g; c.fillRect(0, 0, W, 380);
+  g = c.createLinearGradient(0, 1080, 0, H); g.addColorStop(0, 'rgba(3,5,10,0)'); g.addColorStop(1, 'rgba(3,5,10,0.9)');
+  c.fillStyle = g; c.fillRect(0, 1080, W, H - 1080);
+  const m = (() => { c.save(); c.font = '900 310px "Barlow Condensed"'; const a = c.measureText('BRASILEIRÃO ').width, b = c.measureText('2026').width; c.restore(); return [a, b]; })();
+  const x0 = W / 2 - (m[0] + m[1]) / 2;
+  titulo(c, 'BRASILEIRÃO', x0, 300, 310, { al: 'left' });
+  titulo(c, '2026', x0 + m[0], 300, 310, { al: 'left', ouro: true });
+  faixa(c, 'O ANO DA LOUCURA', W / 2, 1330, 128);
+  // escudos nos quatro cantos (fora das camisas: escudo em cima do peito de outro clube pareceria estampa)
+  escudoK(c, 'FLA', 165, 1255, 150); escudoK(c, 'PAL', W - 165, 1255, 150);
+  escudoK(c, 'CRU', 118, 185, 128, { a: 0.95 }); escudoK(c, 'SAN', W - 118, 185, 132, { a: 0.95 });
+  acabamento(c, { vinheta: 0.6 });
+}
+
+(async () => {
+  const fs = [[900, 'barlow-condensed-latin-900-normal', 'normal'], [900, 'barlow-condensed-latin-900-italic', 'italic'], [800, 'barlow-condensed-latin-800-normal', 'normal']]
+    .map(([w, f, st]) => new FontFace('Barlow Condensed', `url(../assets/fonts/${f}.woff2)`, { weight: String(w), style: st }));
+  await Promise.all(fs.map((f) => f.load().then((ff) => document.fonts.add(ff))));
+  await Promise.all([
+    carregar('estadio_noite', '../assets/fotos/couto_pereira.jpg'), carregar('estadio_dia', '../assets/fotos/neo_quimica.jpg'),
+    ...['trofeu', 'pedro', 'arias', 'sosa', 'neymar'].map((k) => carregar(k, `../build/miniatura/${k}.png`)),
+    ...['FLA', 'PAL', 'CRU', 'SAN'].map((s) => carregar('esc_' + s, `../assets/escudos/${s}.png`)),
+  ]);
+  const c = document.getElementById('c').getContext('2d');
+  c.fillStyle = '#04060A'; c.fillRect(0, 0, W, H);
+  [v1, v2, v3][V - 1](c);
+  window.PRONTO = true;
+})();
+</script></body></html>

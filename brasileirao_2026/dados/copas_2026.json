@@ -1,0 +1,909 @@
+{
+ "LIBERTA": {
+  "fonte": "https://en.wikipedia.org/wiki/2026_Copa_Libertadores",
+  "confrontos": [
+   {
+    "fase": "Second stage",
+    "time1": "Nacional Potosí",
+    "agregado": "1–2",
+    "time2": "Botafogo",
+    "ida": "1–0",
+    "volta": "0–2"
+   },
+   {
+    "fase": "Second stage",
+    "time1": "O'Higgins",
+    "agregado": "2–2 (4–3 p )",
+    "time2": "Bahia",
+    "ida": "1–0",
+    "volta": "1–2"
+   },
+   {
+    "fase": "Third stage",
+    "time1": "Barcelona",
+    "agregado": "2–1",
+    "time2": "Botafogo",
+    "ida": "1–1",
+    "volta": "1–0"
+   },
+   {
+    "fase": "Round of 16",
+    "time1": "Mirassol",
+    "agregado": "1–1 (4–5 p )",
+    "time2": "LDU Quito",
+    "ida": "1–1",
+    "volta": "0–0"
+   },
+   {
+    "fase": "Round of 16",
+    "time1": "Fluminense",
+    "agregado": "1–1 (5–4 p )",
+    "time2": "Independiente Rivadavia",
+    "ida": "0–0",
+    "volta": "1–1"
+   },
+   {
+    "fase": "Round of 16",
+    "time1": "Cruzeiro",
+    "agregado": "2–3",
+    "time2": "Flamengo",
+    "ida": "1–1",
+    "volta": "1–2"
+   },
+   {
+    "fase": "Round of 16",
+    "time1": "Palmeiras",
+    "agregado": "2–1",
+    "time2": "Cerro Porteño",
+    "ida": "1–1",
+    "volta": "1–0"
+   },
+   {
+    "fase": "Round of 16",
+    "time1": "Rosario Central",
+    "agregado": "0–1",
+    "time2": "Corinthians",
+    "ida": "0–0",
+    "volta": "0–1"
+   },
+   {
+    "fase": "Quarter-finals",
+    "time1": "Estudiantes",
+    "agregado": "2–1",
+    "time2": "Corinthians",
+    "ida": "1–1",
+    "volta": "1–0"
+   },
+   {
+    "fase": "Quarter-finals",
+    "time1": "Palmeiras",
+    "agregado": "3–3 (4–3 p )",
+    "time2": "LDU Quito",
+    "ida": "1–0",
+    "volta": "2–3"
+   },
+   {
+    "fase": "Quarter-finals",
+    "time1": "Fluminense",
+    "agregado": "3–2",
+    "time2": "Platense",
+    "ida": "2–0",
+    "volta": "1–2"
+   },
+   {
+    "fase": "Quarter-finals",
+    "time1": "Independiente del Valle",
+    "agregado": "1–3",
+    "time2": "Flamengo",
+    "ida": "0–2",
+    "volta": "1–1"
+   },
+   {
+    "fase": "Semi-finals",
+    "time1": "Estudiantes",
+    "agregado": "0–0 (3–2 p )",
+    "time2": "Flamengo",
+    "ida": "0–0",
+    "volta": "0–0"
+   },
+   {
+    "fase": "Semi-finals",
+    "time1": "Fluminense",
+    "agregado": "2–2 (3–5 p )",
+    "time2": "Palmeiras",
+    "ida": "1–2",
+    "volta": "1–0"
+   }
+  ],
+  "jogos": [
+   {
+    "fase": "Final",
+    "data": "28 November 2026",
+    "mandante": "Palmeiras",
+    "placar": "1–0",
+    "visitante": "Estudiantes (LP)"
+   }
+  ],
+  "grupos": []
+ },
+ "SULAM": {
+  "fonte": "https://en.wikipedia.org/wiki/2026_Copa_Sudamericana",
+  "confrontos": [
+   {
+    "fase": "Knockout round play-offs",
+    "time1": "Bolívar",
+    "agregado": "4–2",
+    "time2": "Grêmio",
+    "ida": "3–2",
+    "volta": "1–0"
+   },
+   {
+    "fase": "Knockout round play-offs",
+    "time1": "Sporting Cristal",
+    "agregado": "0–1",
+    "time2": "Red Bull Bragantino",
+    "ida": "0–0",
+    "volta": "0–1"
+   },
+   {
+    "fase": "Knockout round play-offs",
+    "time1": "Independiente Medellín",
+    "agregado": "2–3",
+    "time2": "Vasco da Gama",
+    "ida": "2–2",
+    "volta": "0–1"
+   },
+   {
+    "fase": "Knockout round play-offs",
+    "time1": "Universidad Central",
+    "agregado": "3–8",
+    "time2": "Santos",
+    "ida": "1–4",
+    "volta": "2–4"
+   },
+   {
+    "fase": "Round of 16",
+    "time1": "Red Bull Bragantino",
+    "agregado": "2–3",
+    "time2": "Atlético Mineiro",
+    "ida": "0–1",
+    "volta": "2–2"
+   },
+   {
+    "fase": "Round of 16",
+    "time1": "Cienciano",
+    "agregado": "6–2",
+    "time2": "Botafogo",
+    "ida": "6–1",
+    "volta": "0–1"
+   },
+   {
+    "fase": "Round of 16",
+    "time1": "Vasco da Gama",
+    "agregado": "4–1",
+    "time2": "Olimpia",
+    "ida": "0–0",
+    "volta": "4–1"
+   },
+   {
+    "fase": "Round of 16",
+    "time1": "Santos",
+    "agregado": "2–1",
+    "time2": "Macará",
+    "ida": "2–1",
+    "volta": "0–0"
+   },
+   {
+    "fase": "Round of 16",
+    "time1": "Bolívar",
+    "agregado": "2–4",
+    "time2": "São Paulo",
+    "ida": "1–1",
+    "volta": "1–3"
+   },
+   {
+    "fase": "Quarter-finals",
+    "time1": "Boca Juniors",
+    "agregado": "2–1",
+    "time2": "São Paulo",
+    "ida": "1–0",
+    "volta": "1–1"
+   },
+   {
+    "fase": "Quarter-finals",
+    "time1": "Santos",
+    "agregado": "4–4 (1–3 p )",
+    "time2": "Atlético Mineiro",
+    "ida": "2–0",
+    "volta": "2–4"
+   },
+   {
+    "fase": "Quarter-finals",
+    "time1": "Santa Fe",
+    "agregado": "0–2",
+    "time2": "Vasco da Gama",
+    "ida": "0–0",
+    "volta": "0–2"
+   },
+   {
+    "fase": "Semi-finals",
+    "time1": "Boca Juniors",
+    "agregado": "3–2",
+    "time2": "Vasco da Gama",
+    "ida": "0–1",
+    "volta": "3–1"
+   },
+   {
+    "fase": "Semi-finals",
+    "time1": "Atlético Mineiro",
+    "agregado": "3–2",
+    "time2": "Montevideo City Torque",
+    "ida": "3–0",
+    "volta": "0–2"
+   }
+  ],
+  "jogos": [
+   {
+    "fase": "Final",
+    "data": "21 November 2026",
+    "mandante": "Atlético Mineiro",
+    "placar": "0–2",
+    "visitante": "Boca Juniors"
+   }
+  ],
+  "grupos": []
+ },
+ "COPA_BR": {
+  "fonte": "https://en.wikipedia.org/wiki/2026_Copa_do_Brasil",
+  "confrontos": [
+   {
+    "fase": "Summary",
+    "time1": "Atlético Mineiro",
+    "agregado": "3–3 (4–2 p )",
+    "time2": "Ceará",
+    "ida": "2–1",
+    "volta": "1–2"
+   },
+   {
+    "fase": "Summary",
+    "time1": "Goiás",
+    "agregado": "2–3",
+    "time2": "Cruzeiro",
+    "ida": "2–2",
+    "volta": "0–1"
+   },
+   {
+    "fase": "Summary",
+    "time1": "Athletico Paranaense",
+    "agregado": "0–0 (4–1 p )",
+    "time2": "Atlético Goianiense",
+    "ida": "0–0",
+    "volta": "0–0"
+   },
+   {
+    "fase": "Summary",
+    "time1": "Flamengo",
+    "agregado": "2–3",
+    "time2": "Vitória",
+    "ida": "2–1",
+    "volta": "0–2"
+   },
+   {
+    "fase": "Summary",
+    "time1": "Grêmio",
+    "agregado": "5–0",
+    "time2": "Confiança",
+    "ida": "2–0",
+    "volta": "3–0"
+   },
+   {
+    "fase": "Summary",
+    "time1": "Paysandu",
+    "agregado": "2–4",
+    "time2": "Vasco da Gama",
+    "ida": "0–2",
+    "volta": "2–2"
+   },
+   {
+    "fase": "Summary",
+    "time1": "Bahia",
+    "agregado": "2–5",
+    "time2": "Remo",
+    "ida": "1–3",
+    "volta": "1–2"
+   },
+   {
+    "fase": "Summary",
+    "time1": "Botafogo",
+    "agregado": "1–2",
+    "time2": "Chapecoense",
+    "ida": "1–0",
+    "volta": "0–2"
+   },
+   {
+    "fase": "Summary",
+    "time1": "Red Bull Bragantino",
+    "agregado": "2–3",
+    "time2": "Mirassol",
+    "ida": "1–1",
+    "volta": "1–2"
+   },
+   {
+    "fase": "Summary",
+    "time1": "Barra",
+    "agregado": "0–2",
+    "time2": "Corinthians",
+    "ida": "0–1",
+    "volta": "0–1"
+   },
+   {
+    "fase": "Summary",
+    "time1": "Operário Ferroviário",
+    "agregado": "1–2",
+    "time2": "Fluminense",
+    "ida": "0–0",
+    "volta": "1–2"
+   },
+   {
+    "fase": "Summary",
+    "time1": "Palmeiras",
+    "agregado": "7–1",
+    "time2": "Jacuipense",
+    "ida": "3–0",
+    "volta": "4–1"
+   },
+   {
+    "fase": "Summary",
+    "time1": "Athletic",
+    "agregado": "3–5",
+    "time2": "Internacional",
+    "ida": "1–2",
+    "volta": "2–3"
+   },
+   {
+    "fase": "Summary",
+    "time1": "Santos",
+    "agregado": "2–0",
+    "time2": "Coritiba",
+    "ida": "0–0",
+    "volta": "2–0"
+   },
+   {
+    "fase": "Summary",
+    "time1": "São Paulo",
+    "agregado": "2–3",
+    "time2": "Juventude",
+    "ida": "1–0",
+    "volta": "1–3"
+   },
+   {
+    "fase": "Summary",
+    "time1": "Vasco da Gama",
+    "agregado": "3–1",
+    "time2": "Fluminense",
+    "ida": "0–0",
+    "volta": "3–1"
+   },
+   {
+    "fase": "Summary",
+    "time1": "Internacional",
+    "agregado": "3–2",
+    "time2": "Corinthians",
+    "ida": "2–0",
+    "volta": "1–2"
+   },
+   {
+    "fase": "Summary",
+    "time1": "Mirassol",
+    "agregado": "1–2",
+    "time2": "Grêmio",
+    "ida": "1–1",
+    "volta": "0–1"
+   },
+   {
+    "fase": "Summary",
+    "time1": "Athletico Paranaense",
+    "agregado": "2–4",
+    "time2": "Vitória",
+    "ida": "2–0",
+    "volta": "0–4"
+   },
+   {
+    "fase": "Summary",
+    "time1": "Atlético Mineiro",
+    "agregado": "1–0",
+    "time2": "Juventude",
+    "ida": "0–0",
+    "volta": "1–0"
+   },
+   {
+    "fase": "Summary",
+    "time1": "Santos",
+    "agregado": "1–0",
+    "time2": "Remo",
+    "ida": "0–0",
+    "volta": "1–0"
+   },
+   {
+    "fase": "Summary",
+    "time1": "Chapecoense",
+    "agregado": "0–2",
+    "time2": "Cruzeiro",
+    "ida": "0–0",
+    "volta": "0–2"
+   },
+   {
+    "fase": "Summary",
+    "time1": "Palmeiras",
+    "agregado": "5–3",
+    "time2": "Fortaleza",
+    "ida": "3–0",
+    "volta": "2–3"
+   },
+   {
+    "fase": "Quarterfinals",
+    "time1": "Internacional",
+    "agregado": "1–3",
+    "time2": "Grêmio",
+    "ida": "0–0",
+    "volta": "1–3"
+   },
+   {
+    "fase": "Quarterfinals",
+    "time1": "Cruzeiro",
+    "agregado": "2–3",
+    "time2": "Atlético Mineiro",
+    "ida": "1–1",
+    "volta": "1–2"
+   },
+   {
+    "fase": "Quarterfinals",
+    "time1": "Vasco da Gama",
+    "agregado": "3–0",
+    "time2": "Vitória",
+    "ida": "1–0",
+    "volta": "2–0"
+   },
+   {
+    "fase": "Quarterfinals",
+    "time1": "Palmeiras",
+    "agregado": "3–0",
+    "time2": "Santos",
+    "ida": "3–0",
+    "volta": "0–0"
+   },
+   {
+    "fase": "Semifinals",
+    "time1": "Grêmio",
+    "agregado": "3–1",
+    "time2": "Atlético Mineiro",
+    "ida": "2–0",
+    "volta": "1–1"
+   },
+   {
+    "fase": "Semifinals",
+    "time1": "Palmeiras",
+    "agregado": "2–2 (5–4 p )",
+    "time2": "Vasco da Gama",
+    "ida": "1–0",
+    "volta": "1–2"
+   }
+  ],
+  "jogos": [
+   {
+    "fase": "Matches",
+    "data": "23 April 2026",
+    "mandante": "Atlético Mineiro",
+    "placar": "2–1",
+    "visitante": "Ceará"
+   },
+   {
+    "fase": "Matches",
+    "data": "13 May 2026",
+    "mandante": "Ceará",
+    "placar": "2–1",
+    "visitante": "Atlético Mineiro"
+   },
+   {
+    "fase": "Matches",
+    "data": "22 April 2026",
+    "mandante": "Goiás",
+    "placar": "2–2",
+    "visitante": "Cruzeiro"
+   },
+   {
+    "fase": "Matches",
+    "data": "12 May 2026",
+    "mandante": "Cruzeiro",
+    "placar": "1–0",
+    "visitante": "Goiás"
+   },
+   {
+    "fase": "Matches",
+    "data": "23 April 2026",
+    "mandante": "Athletico Paranaense",
+    "placar": "0–0",
+    "visitante": "Atlético Goianiense"
+   },
+   {
+    "fase": "Matches",
+    "data": "14 May 2026",
+    "mandante": "Atlético Goianiense",
+    "placar": "0–0",
+    "visitante": "Athletico Paranaense"
+   },
+   {
+    "fase": "Matches",
+    "data": "22 April 2026",
+    "mandante": "Flamengo",
+    "placar": "2–1",
+    "visitante": "Vitória"
+   },
+   {
+    "fase": "Matches",
+    "data": "14 May 2026",
+    "mandante": "Vitória",
+    "placar": "2–0",
+    "visitante": "Flamengo"
+   },
+   {
+    "fase": "Matches",
+    "data": "21 April 2026",
+    "mandante": "Grêmio",
+    "placar": "2–0",
+    "visitante": "Confiança"
+   },
+   {
+    "fase": "Matches",
+    "data": "14 May 2026",
+    "mandante": "Confiança",
+    "placar": "0–3",
+    "visitante": "Grêmio"
+   },
+   {
+    "fase": "Matches",
+    "data": "21 April 2026",
+    "mandante": "Paysandu",
+    "placar": "0–2",
+    "visitante": "Vasco da Gama"
+   },
+   {
+    "fase": "Matches",
+    "data": "13 May 2026",
+    "mandante": "Vasco da Gama",
+    "placar": "2–2",
+    "visitante": "Paysandu"
+   },
+   {
+    "fase": "Matches",
+    "data": "22 April 2026",
+    "mandante": "Bahia",
+    "placar": "1–3",
+    "visitante": "Remo"
+   },
+   {
+    "fase": "Matches",
+    "data": "13 May 2026",
+    "mandante": "Remo",
+    "placar": "2–1",
+    "visitante": "Bahia"
+   },
+   {
+    "fase": "Matches",
+    "data": "21 April 2026",
+    "mandante": "Botafogo",
+    "placar": "1–0",
+    "visitante": "Chapecoense"
+   },
+   {
+    "fase": "Matches",
+    "data": "14 May 2026",
+    "mandante": "Chapecoense",
+    "placar": "2–0",
+    "visitante": "Botafogo"
+   },
+   {
+    "fase": "Matches",
+    "data": "22 April 2026",
+    "mandante": "Red Bull Bragantino",
+    "placar": "1–1",
+    "visitante": "Mirassol"
+   },
+   {
+    "fase": "Matches",
+    "data": "13 May 2026",
+    "mandante": "Mirassol",
+    "placar": "2–1",
+    "visitante": "Red Bull Bragantino"
+   },
+   {
+    "fase": "Matches",
+    "data": "21 April 2026",
+    "mandante": "Barra",
+    "placar": "0–1",
+    "visitante": "Corinthians"
+   },
+   {
+    "fase": "Matches",
+    "data": "14 May 2026",
+    "mandante": "Corinthians",
+    "placar": "1–0",
+    "visitante": "Barra"
+   },
+   {
+    "fase": "Matches",
+    "data": "23 April 2026",
+    "mandante": "Operário Ferroviário",
+    "placar": "0–0",
+    "visitante": "Fluminense"
+   },
+   {
+    "fase": "Matches",
+    "data": "12 May 2026",
+    "mandante": "Fluminense",
+    "placar": "2–1",
+    "visitante": "Operário Ferroviário"
+   },
+   {
+    "fase": "Matches",
+    "data": "23 April 2026",
+    "mandante": "Palmeiras",
+    "placar": "3–0",
+    "visitante": "Jacuipense"
+   },
+   {
+    "fase": "Matches",
+    "data": "13 May 2026",
+    "mandante": "Jacuipense",
+    "placar": "1–4",
+    "visitante": "Palmeiras"
+   },
+   {
+    "fase": "Matches",
+    "data": "22 April 2026",
+    "mandante": "Athletic",
+    "placar": "1–2",
+    "visitante": "Internacional"
+   },
+   {
+    "fase": "Matches",
+    "data": "12 May 2026",
+    "mandante": "Internacional",
+    "placar": "3–2",
+    "visitante": "Athletic"
+   },
+   {
+    "fase": "Matches",
+    "data": "22 April 2026",
+    "mandante": "Santos",
+    "placar": "0–0",
+    "visitante": "Coritiba"
+   },
+   {
+    "fase": "Matches",
+    "data": "13 May 2026",
+    "mandante": "Coritiba",
+    "placar": "0–2",
+    "visitante": "Santos"
+   },
+   {
+    "fase": "Matches",
+    "data": "21 April 2026",
+    "mandante": "São Paulo",
+    "placar": "1–0",
+    "visitante": "Juventude"
+   },
+   {
+    "fase": "Matches",
+    "data": "13 May 2026",
+    "mandante": "Juventude",
+    "placar": "3–1",
+    "visitante": "São Paulo"
+   },
+   {
+    "fase": "Matches",
+    "data": "1 August 2026",
+    "mandante": "Vasco da Gama",
+    "placar": "0–0",
+    "visitante": "Fluminense"
+   },
+   {
+    "fase": "Matches",
+    "data": "5 August 2026",
+    "mandante": "Fluminense",
+    "placar": "1–3",
+    "visitante": "Vasco da Gama"
+   },
+   {
+    "fase": "Matches",
+    "data": "2 August 2026",
+    "mandante": "Internacional",
+    "placar": "2–0",
+    "visitante": "Corinthians"
+   },
+   {
+    "fase": "Matches",
+    "data": "6 August 2026",
+    "mandante": "Corinthians",
+    "placar": "2–1",
+    "visitante": "Internacional"
+   },
+   {
+    "fase": "Matches",
+    "data": "2 August 2026",
+    "mandante": "Mirassol",
+    "placar": "1–1",
+    "visitante": "Grêmio"
+   },
+   {
+    "fase": "Matches",
+    "data": "5 August 2026",
+    "mandante": "Grêmio",
+    "placar": "1–0",
+    "visitante": "Mirassol"
+   },
+   {
+    "fase": "Matches",
+    "data": "3 August 2026",
+    "mandante": "Athletico Paranaense",
+    "placar": "2–0",
+    "visitante": "Vitória"
+   },
+   {
+    "fase": "Matches",
+    "data": "6 August 2026",
+    "mandante": "Vitória",
+    "placar": "4–0",
+    "visitante": "Athletico Paranaense"
+   },
+   {
+    "fase": "Matches",
+    "data": "1 August 2026",
+    "mandante": "Atlético Mineiro",
+    "placar": "0–0",
+    "visitante": "Juventude"
+   },
+   {
+    "fase": "Matches",
+    "data": "4 August 2026",
+    "mandante": "Juventude",
+    "placar": "0–1",
+    "visitante": "Atlético Mineiro"
+   },
+   {
+    "fase": "Matches",
+    "data": "1 August 2026",
+    "mandante": "Santos",
+    "placar": "0–0",
+    "visitante": "Remo"
+   },
+   {
+    "fase": "Matches",
+    "data": "4 August 2026",
+    "mandante": "Remo",
+    "placar": "0–1",
+    "visitante": "Santos"
+   },
+   {
+    "fase": "Matches",
+    "data": "2 August 2026",
+    "mandante": "Chapecoense",
+    "placar": "0–0",
+    "visitante": "Cruzeiro"
+   },
+   {
+    "fase": "Matches",
+    "data": "5 August 2026",
+    "mandante": "Cruzeiro",
+    "placar": "2–0",
+    "visitante": "Chapecoense"
+   },
+   {
+    "fase": "Matches",
+    "data": "2 August 2026",
+    "mandante": "Palmeiras",
+    "placar": "3–0",
+    "visitante": "Fortaleza"
+   },
+   {
+    "fase": "Matches",
+    "data": "5 August 2026",
+    "mandante": "Fortaleza",
+    "placar": "3–2",
+    "visitante": "Palmeiras"
+   },
+   {
+    "fase": "Quarterfinals",
+    "data": "27 August 2026",
+    "mandante": "Internacional",
+    "placar": "0–0",
+    "visitante": "Grêmio"
+   },
+   {
+    "fase": "Quarterfinals",
+    "data": "3 September 2026",
+    "mandante": "Grêmio",
+    "placar": "3 – 1",
+    "visitante": "Internacional"
+   },
+   {
+    "fase": "Quarterfinals",
+    "data": "25 August 2026",
+    "mandante": "Cruzeiro",
+    "placar": "1–1",
+    "visitante": "Atlético Mineiro"
+   },
+   {
+    "fase": "Quarterfinals",
+    "data": "1 September 2026",
+    "mandante": "Atlético Mineiro",
+    "placar": "2–1",
+    "visitante": "Cruzeiro"
+   },
+   {
+    "fase": "Quarterfinals",
+    "data": "26 August 2026",
+    "mandante": "Vasco da Gama",
+    "placar": "1–0",
+    "visitante": "Vitória"
+   },
+   {
+    "fase": "Quarterfinals",
+    "data": "2 September 2026",
+    "mandante": "Vitória",
+    "placar": "0–2",
+    "visitante": "Vasco da Gama"
+   },
+   {
+    "fase": "Quarterfinals",
+    "data": "26 August 2026",
+    "mandante": "Palmeiras",
+    "placar": "3–0",
+    "visitante": "Santos"
+   },
+   {
+    "fase": "Quarterfinals",
+    "data": "2 September 2026",
+    "mandante": "Santos",
+    "placar": "0–0",
+    "visitante": "Palmeiras"
+   },
+   {
+    "fase": "Semifinals",
+    "data": "1 November 2026",
+    "mandante": "Grêmio",
+    "placar": "2–0",
+    "visitante": "Atlético Mineiro"
+   },
+   {
+    "fase": "Semifinals",
+    "data": "7 November 2026",
+    "mandante": "Atlético Mineiro",
+    "placar": "1–1",
+    "visitante": "Grêmio"
+   },
+   {
+    "fase": "Semifinals",
+    "data": "1 November 2026",
+    "mandante": "Palmeiras",
+    "placar": "1–0",
+    "visitante": "Vasco da Gama"
+   },
+   {
+    "fase": "Semifinals",
+    "data": "8 November 2026",
+    "mandante": "Vasco da Gama",
+    "placar": "2–1",
+    "visitante": "Palmeiras"
+   },
+   {
+    "fase": "Final",
+    "data": "6 December 2026",
+    "mandante": "Grêmio",
+    "placar": "v",
+    "visitante": "Palmeiras"
+   }
+  ],
+  "grupos": []
+ }
+}

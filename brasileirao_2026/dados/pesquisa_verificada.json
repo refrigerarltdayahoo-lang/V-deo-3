@@ -1,0 +1,790 @@
+{
+ "_sobre": "Fatos verificados do Brasileirão 2026 (Série A) usados no documentário. Data de referência: 04/12/2026. Cada fato traz a(s) fonte(s) (chave em 'fontes'). 'conta_nossa' = número calculado por nós a partir dos 380 resultados oficiais da CBF (dados/cbf_jogos.json, conferido contra a tabela oficial: 0 diferenças). 'projecao' = opinião/plano noticiado, não fato consumado. Números de tabela vêm SEMPRE da CBF (dados/cbf_classificacao.json).",
+ "data_referencia": "2026-12-04",
+ "fontes": {
+  "cbf_tabela": "https://www.cbf.com.br/futebol-brasileiro/tabelas/campeonato-brasileiro/serie-a/2026",
+  "cbf_clubes": "https://www.cbf.com.br/futebol-brasileiro/times/campeonato-brasileiro/serie-a/2026/<id do clube> (20 páginas, cópias em fontes_brutas/cbf_time_*.html)",
+  "wiki_pt": "https://pt.wikipedia.org/wiki/Campeonato_Brasileiro_de_Futebol_de_2026_-_S%C3%A9rie_A",
+  "wiki_en": "https://en.wikipedia.org/wiki/2026_Campeonato_Brasileiro_S%C3%A9rie_A",
+  "wiki_en_temporadas": "https://en.wikipedia.org/wiki/2026_<clube>_season (20 artigos; cópias em fontes_brutas/wiki_en_temporada_*.html)",
+  "wiki_en_copas": "https://en.wikipedia.org/wiki/2026_Copa_do_Brasil ; https://en.wikipedia.org/wiki/2026_Copa_Libertadores ; https://en.wikipedia.org/wiki/2026_Copa_Sudamericana",
+  "ge_premio": "https://ge.globo.com/futebol/brasileirao-serie-a/noticia/2026/12/03/selecao-do-brasileirao-2026-veja-os-vencedores-do-premio-futebol-do-brasil.ghtml",
+  "espn_bola_prata": "https://www.espn.com.br/futebol/bola-de-prata/artigo/_/id/17594140/flamengo-tem-samuel-lino-como-melhor-do-brasileirao-e-domina-premio-espn-bola-de-prata-veja-a-selecao",
+  "titulo_fla_diariodorio": "https://diariodorio.com/esporte/flamengo/2026/11/21/flamengo-e-decacampeao-brasileiro-apos-empate-com-o-palmeiras-em-sao-paulo.html",
+  "titulo_fla_flashscore": "https://www.flashscore.pt/noticias/brasileirao-flamengo-empata-em-casa-do-palmeiras-1-1-e-sagra-se-campeao/fXrbzFBi/",
+  "titulo_fla_correio": "https://www.correiodamanha.com.br/esporte/esportes/2026/11/336905-flamengo-conquista-o-brasileirao-com-duas-rodadas-de-antecedencia.html",
+  "liberta_opovo": "https://www.opovo.com.br/esportes/2026/11/28/amp/palmeiras-conquista-pela-quarta-vez-a-libertadores-da-america.html",
+  "liberta_folhape": "https://www.folhape.com.br/esportes/palmeiras-tem-sosa-com-heroi-improvavel-bate-o-estudiantes-e/526829/",
+  "liberta_bein": "https://www.beinsports.com/en-us/soccer/conmebol-libertadores/articles/palmeiras-1-0-estudiantes-sosa-goal-maintains-brazils-copa-libertadores-dominance-2026-11-28?un=0N",
+  "sula_correio": "https://www.correiodamanha.com.br/esporte/esportes/2026/11/336904-boca-juniors-bate-o-galo-e-conquista-a-sul-americana.html",
+  "sula_flashscore": "https://www.flashscore.com.br/noticias/atletico-mg-e-dominado-pelo-boca-e-amarga-mais-um-vice-na-sul-americana/8nZXDkzf/",
+  "sula_cnn": "https://cnnespanol.cnn.com/2026/11/21/deportes/boca-juniors-campeon-copa-sudamericana-titulo-efe",
+  "vasco_boca_ida": "https://www.correio24horas.com.br/esportes/vasco-vence-boca-juniors-fora-e-entra-para-grupo-historico-que-bateu-argentinos-na-bombonera-1026",
+  "vasco_boca_volta": "https://netvasco.com.br/n/394869/vasco-perde-para-o-boca-juniors-no-maracana-e-deixa-a-sul-americana-3-a-1",
+  "vasco_semi_2011": "https://netvasco.com.br/n/388655/vasco-nao-chega-a-semifinal-da-copa-sul-americana-desde-2011",
+  "copa_br_final_band": "https://www.band.com.br/esportes/futebol/copa-do-brasil/final-da-copa-do-brasil-data-local-e-regulamento-para-gremio-x-palmeiras",
+  "copa_br_final_abc": "https://abcdoabc.com.br/final-da-copa-do-brasil-sera-as-16h/",
+  "copa_br_final_correio": "https://www.correiodamanha.com.br/esporte/esportes/2026/11/333356-gremio-e-palmeiras-decidirao-a-copa-do-brasil-2026.html",
+  "supercopa_cbf": "https://www.cbf.com.br/futebol-brasileiro/noticias/supercopa-do-brasil/masculino/corinthians-vence-flamengo-e-conquista-supercopa-rei-superbet-2026",
+  "supercopa_cnn": "https://www.cnnbrasil.com.br/esportes/futebol/supercopa-do-brasil/corinthians-surpreende-flamengo-e-e-campeao-da-supercopa-do-brasil-2026/",
+  "nordeste_cbf": "https://www.cbf.com.br/futebol-brasileiro/noticias/copa-nordeste/copa-nordeste-masculino/vitoria-e-pentacampeao-da-copa-do-nordeste",
+  "nordeste_atarde": "https://atarde.com.br/esportes/ecvitoria/vitoria-derrota-o-fortaleza-e-conquista-copa-do-nordeste-apos-16-anos-1391316",
+  "mirassol_ldu": "https://www.opovo.com.br/esportes/2026/08/21/libertadores-mirassol-cai-nos-penaltis-e-ldu-sera-rival-do-palmeiras.html",
+  "bahia_ohiggins": "https://www.band.com.br/esportes/ao-cair-na-libertadores-ceni-diz-enfrentar-momento-mais-dificil-no-bahia-202602260023",
+  "bahia_inedito": "https://atarde.com.br/esportes/bahia-garante-vaga-na-libertadores-2026-e-alcanca-feito-inedito-veja-1370283",
+  "chape_rebaixada_atarde": "https://atarde.com.br/esportes/chapecoense-sofre-virada-e-e-o-primeiro-time-rebaixado-no-brasileirao-1408281",
+  "chape_rebaixada_abc": "https://abcdoabc.com.br/mirassol-vence-e-rebaixa-a-chapecoense-para-a-2/",
+  "remo_volta": "https://www.portaltela.com/esporte/futebol/2026/01/28/remo-volta-a-serie-a-apos-32-anos-e-busca-vaga-em-competicoes-sul-americanas/",
+  "remo_rebaixado": "https://www.oliberal.com/esportes/remo/o-sonho-virou-pesadelo-remo-passou-menos-de-um-ano-na-serie-a-do-brasileir-o-1.1197248",
+  "rodada_final_opovo": "https://mais.opovo.com.br/jornal/esportes/2026/12/01/serie-a-chega-a-rodada-final-com-grandes-equipes-lutando-contra-o-rebaixamento.html",
+  "botafogo_venda_band": "https://www.band.com.br/esportes/saf-do-botafogo-e-colocada-a-venda-em-anuncio-de-jornal-em-meio-a-crise-financeira-202604141318",
+  "botafogo_rj_band": "https://www.band.com.br/esportes/saf-do-botafogo-anuncia-pedido-de-recuperacao-judicial-entenda-202604221444",
+  "botafogo_rj_itatiaia": "https://www.itatiaia.com.br/esportes/futebol/futebol-nacional/futebol-carioca/botafogo/saf-do-botafogo-confirma-pedido-de-recuperacao-judicial-e-cita-perda-de-r-900-milhoes/",
+  "botafogo_divida_itatiaia": "https://www.itatiaia.com.br/esportes/futebol/futebol-nacional/futebol-carioca/botafogo/botafogo-se-posiciona-sobre-situacao-financeira-da-saf-e-estima-divida/",
+  "botafogo_jb": "https://www.jb.com.br/esportes/2026/05/1059646-botafogo-enfrenta-crise-com-textor-afastado-e-divida-bilionaria.html",
+  "botafogo_timesbrasil": "https://timesbrasil.com.br/esportes/botafogo-recuperacao-judicial-afastamento-textor-saf/",
+  "mp1394_congresso": "https://www.congressonacional.leg.br/en_US/materias/medidas-provisorias/-/mpv/175871",
+  "mp1394_senado": "https://www12.senado.leg.br/publicacoes/estudos-legislativos/tipos-de-estudos/sumarios-de-proposicoes/mpv1394",
+  "mp1394_meio": "https://www.meioemensagem.com.br/marketing/mp-das-bets-o-que-acontece-com-os-patrocinios-aos-clubes",
+  "mp1394_atarde_14clubes": "https://atarde.com.br/brasil/fim-das-bets-14-clubes-da-serie-a-podem-perder-patrocinadores-1403514",
+  "mp1394_bnl_1bi": "https://bnldata.com.br/?p=188200",
+  "mp1394_stf": "https://www.correiodamanha.com.br/politica/2026/09/amp/322861-em-inicio-de-guerra-judicial-bets-acionam-stf-e-agu-aciona-justica-contra-elas.html",
+  "mp1394_folhape_clubes": "https://www.folhape.com.br/esportes/veto-as-bets-veja-quais-clubes-do-brasileirao-ja-retiraram/515729/",
+  "dividas_tupi": "https://www.tupi.fm/esportes/corinthians-lidera-ranking-das-maiores-dividas-do-futebol-brasileiro/",
+  "dividas_timesbrasil": "https://timesbrasil.com.br/esportes/dividas-dos-clubes-brasileiros-batem-r-16-bilhoes-em-2025-veja-ranking/",
+  "receita_forbes": "https://forbes.com.br/forbes-money/2026/05/clubes-brasileiros-da-serie-a-registram-faturamento-recorde-de-r-149-bilhoes-mas-dividas-acompanham-crescimento/",
+  "paqueta_band": "https://www.band.com.br/esportes/paqueta-supera-gerson-em-contratacao-mais-cara-da-historia-do-futebol-brasileiro-veja-ranking-202601281509",
+  "paqueta_lance": "https://www.lance.com.br/lancebiz/paqueta-se-torna-a-contratacao-mais-cara-da-historia-do-futebol-brasileiro-veja-ranking.html",
+  "jardim_chegada": "https://observador.pt/2026/03/04/assinou-deu-o-primeiro-treino-e-pode-ganhar-um-titulo-na-estreia-leonardo-jardim-no-flamengo-ate-dezembro-de-2027/",
+  "jardim_saida_itatiaia": "https://www.maisgoias.com.br/esportes/futebol/campeonato-brasileiro/flamengo-e-leonardo-jardim-acertam-rescisao-e-tecnico-deixa-clube-apos-brasileiro-diz-itatiaia/",
+  "jardim_saida_estadao": "https://www.oliberal.com/esportes/flamengo-prepara-reformulacao-do-futebol-apos-titulo-do-brasileirao-sem-leonardo-jardim-e-boto-1.1200282",
+  "zubeldia_band": "https://www.band.com.br/esportes/diretoria-do-fluminense-anuncia-a-demissao-do-treinador-argentino-luis-zubeldia-202608130848",
+  "zubeldia_gazeta": "https://www.gazetaesportiva.com/times/fluminense/fluminense-demite-luis-zubeldia/",
+  "dorival_volta": "https://jovempan.com.br/esportes/futebol/sao-paulo-acerta-retorno-de-dorival-junior-como-tecnico/",
+  "dorival_saida_2027": "https://tribunadejundiai.com.br/mais/esportes/dorival-anuncia-saida-do-sao-paulo-para-2027-junto-a-rafinha/",
+  "mancini_renova": "https://www.lance.com.br/bragantino/red-bull-bragantino-renova-com-vagner-mancini.html",
+  "josue_bandab": "https://www.bandab.com.br/esporte/times/coritiba/josue-destaque-coritiba-melhores-garcons-brasileirao/amp/",
+  "viveros_renovacao": "https://www.itatiaia.com.br/esportes/futebol/futebol-nacional/futebol-do-sul/athletico-pr/odair-explica-situacao-de-viveros-no-athletico-pr-apos-impasse-na-renovacao/",
+  "opta_vasco": "https://www.flashscore.com.br/noticias/futebol-brasileirao-betano-vasco-e-maior-candidato-ao-rebaixamento-no-brasileirao-diz-simulacao-da-opta/bRff8iC5/",
+  "guia_90min": "https://www.90min.com/pt-BR/guia-brasileirao-2026-favoritos-titulo-candidatos-rebaixamento-jogos-1-rodada-mais",
+  "hulk_band": "https://www.band.com.br/esportes/hulk-e-atletico-mg-rescindem-contrato-jogador-tera-despedida-202605011739",
+  "neymar_folhape": "https://www.folhape.com.br/esportes/neymar-marca-dois-e-da-assistencia-no-triunfo-do-santos-sobre-o/526887/",
+  "inter_alan_patrick": "https://www.itatiaia.com.br/esportes/futebol/futebol-nacional/futebol-do-sul/internacional/veja-o-que-disse-alan-patrick-apos-o-inter-se-salvar-do-rebaixamento-no-brasileiro/"
+ },
+ "temporada": {
+  "edicao": {
+   "texto": "71ª edição da Série A; 20 clubes; 380 jogos; pontos corridos em turno e returno.",
+   "fontes": [
+    "wiki_pt"
+   ]
+  },
+  "datas": {
+   "texto": "Começou em 28/01/2026 e terminou em 02/12/2026 (38ª rodada). Pausa para a Copa do Mundo de 11/06 a 19/07.",
+   "fontes": [
+    "wiki_pt",
+    "wiki_en"
+   ]
+  },
+  "gols": {
+   "texto": "1.011 gols, média de 2,66 por jogo.",
+   "fontes": [
+    "wiki_pt"
+   ]
+  },
+  "publico": {
+   "texto": "Público total 9.163.255; média 24.113,8 por partida.",
+   "fontes": [
+    "wiki_pt"
+   ]
+  },
+  "sem_0x0": {
+   "texto": "Recorde: 65 jogos sem 0 a 0 no início do campeonato; o primeiro 0 a 0 foi Chapecoense x Corinthians, 7ª rodada.",
+   "fontes": [
+    "wiki_pt"
+   ]
+  },
+  "impedimento_semiautomatico": {
+   "texto": "Impedimento semiautomático passou a ser usado a partir da 20ª rodada.",
+   "fontes": [
+    "wiki_pt"
+   ]
+  },
+  "regras": {
+   "texto": "Copa do Brasil passou a dar 2 vagas na Libertadores (campeão e vice); limite de 12 jogos para transferência entre clubes da Série A; até 9 estrangeiros relacionados por jogo.",
+   "fontes": [
+    "wiki_pt",
+    "wiki_en"
+   ]
+  },
+  "maiores_goleadas": {
+   "texto": "Vasco 5x0 Coritiba (São Januário, 19/09, 28ª rodada) e Palmeiras 6x1 Remo (Nubank Parque, 05/11, 34ª rodada).",
+   "fontes": [
+    "wiki_pt"
+   ]
+  },
+  "melhor_ataque_defesa": {
+   "texto": "Melhor ataque: Flamengo, 76 gols. Melhor defesa: Palmeiras, 30 gols sofridos.",
+   "fontes": [
+    "cbf_tabela",
+    "wiki_pt"
+   ]
+  },
+  "nome_comercial": {
+   "texto": "O campeonato tinha o nome comercial de uma casa de apostas até setembro, quando a marca foi retirada em razão da MP 1.394/2026.",
+   "fontes": [
+    "wiki_pt",
+    "mp1394_meio"
+   ]
+  },
+  "tv": {
+   "texto": "Direitos de TV: bloco LIBRA com Globo (R$ 1,17 bi por temporada mais pay-per-view); bloco FFU cerca de R$ 1,4 bi em 2026; Amazon R$ 291,5 mi em 2026.",
+   "fontes": [
+    "wiki_pt"
+   ]
+  },
+  "maior_publico": {
+   "texto": "Maior público: 67.251 em Flamengo 0x3 Palmeiras, Maracanã, 23/05 (17ª rodada). Os 10 maiores públicos foram todos do Flamengo no Maracanã. Menor público: 1.731 em Bragantino 2x0 Vitória (17/05).",
+   "fontes": [
+    "wiki_pt"
+   ]
+  }
+ },
+ "titulo": {
+  "campeao": {
+   "texto": "Flamengo campeão com 82 pontos (24V 10E 4D, 76 GP, 33 GC). 9º título oficial (10º contando 1987, não reconhecido pela CBF como exclusivo).",
+   "fontes": [
+    "cbf_tabela",
+    "wiki_pt"
+   ]
+  },
+  "jogo_do_titulo": {
+   "texto": "Título confirmado com 1x1 contra o Palmeiras no Nubank Parque, 36ª rodada (21/11/2026): Arias marcou para o Palmeiras e Samuel Lino empatou. Duas rodadas de antecedência.",
+   "fontes": [
+    "titulo_fla_diariodorio",
+    "titulo_fla_flashscore",
+    "titulo_fla_correio"
+   ]
+  },
+  "palmeiras_vice": {
+   "texto": "Palmeiras vice pela 3ª temporada seguida (2024, 2025, 2026), algo inédito no Brasileirão.",
+   "fontes": [
+    "wiki_pt"
+   ]
+  },
+  "flamengo_mandante_visitante": {
+   "texto": "Flamengo: 46 pontos em casa, 36 fora; invencibilidade de 15 jogos.",
+   "fontes": [
+    "cbf_clubes"
+   ],
+   "conta_nossa": true
+  }
+ },
+ "vagas": {
+  "libertadores_grupos": {
+   "texto": "Flamengo, Palmeiras (também campeão da Libertadores), Cruzeiro, Fluminense, Bahia; Grêmio garantido como finalista da Copa do Brasil.",
+   "fontes": [
+    "wiki_pt"
+   ]
+  },
+  "libertadores_fase2": {
+   "texto": "Athletico-PR e Santos (fase preliminar).",
+   "fontes": [
+    "wiki_pt"
+   ]
+  },
+  "sul_americana": {
+   "texto": "Bragantino, Vasco, Atlético-MG, São Paulo, Corinthians e Coritiba.",
+   "fontes": [
+    "wiki_pt"
+   ]
+  },
+  "rebaixados": {
+   "texto": "Botafogo (17º, 43 pts), Internacional (18º, 41), Remo (19º, 32), Chapecoense (20º, 25).",
+   "fontes": [
+    "cbf_tabela"
+   ]
+  },
+  "desempate_mirassol_gremio": {
+   "texto": "Vitória, Mirassol e Grêmio terminaram com 44 pontos. Mirassol e Grêmio empataram também em vitórias (11), saldo (-8) e gols (42); Mirassol ficou à frente por ter menos cartões amarelos (96 x 97).",
+   "fontes": [
+    "cbf_tabela",
+    "wiki_pt"
+   ]
+  }
+ },
+ "rodada_final": {
+  "botafogo": {
+   "texto": "Botafogo caiu na última rodada (02/12) ao perder de 4x0 para o Santos; Everton Cebolinha fez três gols.",
+   "fontes": [
+    "wiki_en",
+    "rodada_final_opovo"
+   ]
+  },
+  "inter": {
+   "texto": "Inter caiu na última rodada ao perder de 3x2 para o Cruzeiro no Mineirão (59.928 presentes).",
+   "fontes": [
+    "wiki_pt",
+    "cbf_clubes"
+   ]
+  },
+  "remo": {
+   "texto": "Remo rebaixado ao perder de 4x2 para o Athletico (22/11), 364 dias depois de conquistar o acesso.",
+   "fontes": [
+    "remo_rebaixado",
+    "wiki_pt"
+   ]
+  },
+  "chapecoense": {
+   "texto": "Chapecoense foi a primeira rebaixada: perdeu de virada para o Mirassol por 2x1, na Arena Condá, em 03/11 (34ª rodada).",
+   "fontes": [
+    "chape_rebaixada_atarde",
+    "chape_rebaixada_abc"
+   ]
+  }
+ },
+ "premios": {
+  "premio_brasileirao_cbf": {
+   "texto": "Craque: Samuel Lino (Flamengo). Melhor técnico na seleção: Artur Jorge (Cruzeiro). Goleiro: Weverton (Grêmio). Revelação: Renê (Vitória). Artilheiros: Pedro e Viveros. Gol mais bonito: Andrés Gómez (Vasco). Fair play: Atlético-MG. Melhor árbitro: Wilton Pereira Sampaio. Seleção: Weverton; Agustín Giay, Gustavo Gómez, Léo Pereira, Luciano Juba; Jorginho, Marlon Freitas, Arrascaeta, Matheus Pereira; Viveros, Samuel Lino.",
+   "fontes": [
+    "ge_premio",
+    "wiki_pt"
+   ]
+  },
+  "bola_de_prata_espn": {
+   "texto": "Bola de Ouro: Samuel Lino. Técnico: Leonardo Jardim. Revelação: Otávio (Cruzeiro). Gol mais bonito: Kerwin Vargas (Athletico). Seleção: Carlos Miguel; Giay, Gustavo Gómez, Léo Pereira, Luciano Juba; Danilo Santos (Botafogo), Martinelli, Matheus Pereira; Samuel Lino, Viveros, Pedro.",
+   "fontes": [
+    "espn_bola_prata",
+    "wiki_pt"
+   ]
+  }
+ },
+ "artilharia": {
+  "lista": [
+   [
+    "Kevin Viveros",
+    "ATP",
+    21
+   ],
+   [
+    "Pedro",
+    "FLA",
+    21
+   ],
+   [
+    "Gabriel (Gabigol)",
+    "SAN",
+    16
+   ],
+   [
+    "Kaio Jorge",
+    "CRU",
+    16
+   ],
+   [
+    "Samuel Lino",
+    "FLA",
+    14
+   ],
+   [
+    "Renê",
+    "VIT",
+    13
+   ],
+   [
+    "Jonathan Calleri",
+    "SPA",
+    12
+   ],
+   [
+    "Carlos Vinícius",
+    "GRE",
+    11
+   ],
+   [
+    "Luciano Juba",
+    "BAH",
+    11
+   ],
+   [
+    "Matheus Pereira",
+    "CRU",
+    11
+   ]
+  ],
+  "fontes": [
+   "wiki_pt",
+   "wiki_en"
+  ],
+  "assistencias": {
+   "texto": "Josué (Coritiba) líder de assistências (12 na Wikipédia pt; 13 na en). Andreas Pereira (PAL) 10; Carrascal e Samuel Lino (FLA) 9; Garro (COR) e Giovanni Augusto (CHA) 8.",
+   "fontes": [
+    "wiki_pt",
+    "wiki_en",
+    "josue_bandab"
+   ]
+  },
+  "jogos_sem_sofrer_gol": {
+   "texto": "Carlos Miguel (PAL) 15; Rossi (FLA) 14 a 15 conforme a fonte; Hugo Souza (COR) 13; Weverton (GRE) 11; Lucas Arcanjo (VIT) 10.",
+   "fontes": [
+    "wiki_pt",
+    "wiki_en"
+   ]
+  },
+  "hat_tricks": {
+   "texto": "Carlos Vinícius (GRE 5x3 BOT, 04/02); Ferreirinha (SPA 4x1 CRU, 04/04); Arthur Cabral (BOT 3x1 COR, 17/05); Savarino (FLU 4x0 CTB, 08/10); Kaio Jorge (GRE 2x4 CRU, 18/10); Kaio César (COR 4x0 BOT, 18/11); Everton (SAN 4x0 BOT, 02/12).",
+   "fontes": [
+    "wiki_en"
+   ]
+  }
+ },
+ "tecnicos": {
+  "trocas": {
+   "texto": "22 trocas durante o campeonato (tabela 'Mudanças de técnicos', Wikipédia pt, com rodada e posição no momento da saída; cada linha cita notícia do ge).",
+   "fontes": [
+    "wiki_pt"
+   ]
+  },
+  "lista": [
+   {
+    "clube": "CAM",
+    "saiu": "Jorge Sampaoli",
+    "data": "12 de fevereiro",
+    "ultimo_jogo": "Atlético Mineiro 3–3 Remo",
+    "rodada": "3.ª",
+    "posicao": "14.º",
+    "entrou": "Eduardo Domínguez"
+   },
+   {
+    "clube": "VAS",
+    "saiu": "Fernando Diniz",
+    "data": "22 de fevereiro",
+    "ultimo_jogo": "Vasco da Gama 0–1 Fluminense",
+    "rodada": "3.ª",
+    "posicao": "17.º",
+    "entrou": "Renato Gaúcho"
+   },
+   {
+    "clube": "REM",
+    "saiu": "Juan Carlos Osorio",
+    "data": "1 de março",
+    "ultimo_jogo": "Remo 1–2 Paysandu",
+    "rodada": "4.ª",
+    "posicao": "16.º",
+    "entrou": "Léo Condé"
+   },
+   {
+    "clube": "FLA",
+    "saiu": "Filipe Luís",
+    "data": "3 de março",
+    "ultimo_jogo": "Madureira 0–8 Flamengo",
+    "rodada": "4.ª",
+    "posicao": "11.º",
+    "entrou": "Leonardo Jardim"
+   },
+   {
+    "clube": "SPA",
+    "saiu": "Hernán Crespo",
+    "data": "9 de março",
+    "ultimo_jogo": "Palmeiras 2–1 São Paulo",
+    "rodada": "4.ª",
+    "posicao": "2.º",
+    "entrou": "Roger Machado"
+   },
+   {
+    "clube": "CRU",
+    "saiu": "Tite",
+    "data": "15 de março",
+    "ultimo_jogo": "Cruzeiro 3–3 Vasco da Gama",
+    "rodada": "6.ª",
+    "posicao": "19.º",
+    "entrou": "Artur Jorge"
+   },
+   {
+    "clube": "SAN",
+    "saiu": "Juan Pablo Vojvoda",
+    "data": "18 de março",
+    "ultimo_jogo": "Santos 1–2 Internacional",
+    "rodada": "7.ª",
+    "posicao": "16.º",
+    "entrou": "Cuca"
+   },
+   {
+    "clube": "BOT",
+    "saiu": "Martín Anselmi",
+    "data": "22 de março",
+    "ultimo_jogo": "Red Bull Bragantino 1–2 Botafogo",
+    "rodada": "8.ª",
+    "posicao": "15.º",
+    "entrou": "Franclim Carvalho"
+   },
+   {
+    "clube": "CHA",
+    "saiu": "Gilmar Dal Pozzo",
+    "data": "3 de abril",
+    "ultimo_jogo": "Chapecoense 0–4 Atlético Mineiro",
+    "rodada": "9.ª",
+    "posicao": "18.º",
+    "entrou": "Fábio Matias"
+   },
+   {
+    "clube": "COR",
+    "saiu": "Dorival Júnior",
+    "data": "5 de abril",
+    "ultimo_jogo": "Corinthians 0–1 Internacional",
+    "rodada": "10.ª",
+    "posicao": "16.º",
+    "entrou": "Fernando Diniz"
+   },
+   {
+    "clube": "SPA",
+    "saiu": "Roger Machado",
+    "data": "13 de maio",
+    "ultimo_jogo": "Juventude 3–1 São Paulo",
+    "rodada": "15.ª",
+    "posicao": "4.º",
+    "entrou": "Dorival Júnior"
+   },
+   {
+    "clube": "CHA",
+    "saiu": "Fábio Matias",
+    "data": "25 de maio",
+    "ultimo_jogo": "Cruzeiro 2–1 Chapecoense",
+    "rodada": "17.ª",
+    "posicao": "20.º",
+    "entrou": "Rafael Lacerda"
+   },
+   {
+    "clube": "VAS",
+    "saiu": "Renato Gaúcho",
+    "data": "18 de junho",
+    "ultimo_jogo": "Vasco da Gama 0–1 Atlético Mineiro",
+    "rodada": "18.ª",
+    "posicao": "17.º",
+    "entrou": "Pedro Emanuel"
+   },
+   {
+    "clube": "FLU",
+    "saiu": "Luis Zubeldía",
+    "data": "13 de agosto",
+    "ultimo_jogo": "Fluminense 0–0 Independiente Rivadavia",
+    "rodada": "22.ª",
+    "posicao": "4.º",
+    "entrou": "Marcão"
+   },
+   {
+    "clube": "BOT",
+    "saiu": "Franclim Carvalho",
+    "data": "18 de agosto",
+    "ultimo_jogo": "Vitória 1–0 Botafogo",
+    "rodada": "23.ª",
+    "posicao": "11.º",
+    "entrou": "Tite"
+   },
+   {
+    "clube": "GRE",
+    "saiu": "Luís Castro",
+    "data": "13 de setembro",
+    "ultimo_jogo": "Grêmio 1–2 Vasco da Gama",
+    "rodada": "27.ª",
+    "posicao": "15.º",
+    "entrou": "Renato Gaúcho"
+   },
+   {
+    "clube": "REM",
+    "saiu": "Léo Condé",
+    "data": "15 de setembro",
+    "ultimo_jogo": "Bahia 2–1 Remo",
+    "rodada": "27.ª",
+    "posicao": "19.º",
+    "entrou": "Thiago Carpini"
+   },
+   {
+    "clube": "INT",
+    "saiu": "Paulo Pezzolano",
+    "data": "20 de setembro",
+    "ultimo_jogo": "São Paulo 1–0 Internacional",
+    "rodada": "28.ª",
+    "posicao": "18.º",
+    "entrou": "Eduardo Baptista"
+   },
+   {
+    "clube": "COR",
+    "saiu": "Fernando Diniz",
+    "data": "7 de outubro",
+    "ultimo_jogo": "Internacional 2–1 Corinthians",
+    "rodada": "29.ª",
+    "posicao": "16.º",
+    "entrou": "Clarence Seedorf"
+   },
+   {
+    "clube": "CTB",
+    "saiu": "Fernando Seabra",
+    "data": "27 de outubro",
+    "ultimo_jogo": "Coritiba 0–1 Grêmio",
+    "rodada": "32.ª",
+    "posicao": "12.º",
+    "entrou": "Guilherme Bossle (interino)"
+   },
+   {
+    "clube": "VIT",
+    "saiu": "Jair Ventura",
+    "data": "2 de novembro",
+    "ultimo_jogo": "Coritiba 2–0 Vitória",
+    "rodada": "33.ª",
+    "posicao": "14.º",
+    "entrou": "Rafael Lacerda"
+   },
+   {
+    "clube": "CHA",
+    "saiu": "Rafael Lacerda",
+    "data": "9 de novembro",
+    "ultimo_jogo": "Chapecoense 1–2 Mirassol",
+    "rodada": "34.ª",
+    "posicao": "20.º",
+    "entrou": "Vinícius Bergantin"
+   }
+  ],
+  "fim_de_temporada": {
+   "ATP": "Odair Hellmann",
+   "CAM": "Eduardo Domínguez",
+   "BAH": "Rogério Ceni",
+   "BOT": "Tite",
+   "CHA": "Vinícius Bergantin",
+   "COR": "Clarence Seedorf",
+   "CTB": "Bossle (interino)",
+   "CRU": "Artur Jorge",
+   "FLA": "Leonardo Jardim",
+   "FLU": "Marcão (interino)",
+   "GRE": "Renato Gaúcho",
+   "INT": "Eduardo Baptista",
+   "MIR": "Rafael Guanaes",
+   "PAL": "Abel Ferreira",
+   "RBB": "Vagner Mancini",
+   "REM": "Carpini",
+   "SAN": "Cuca",
+   "SPA": "Dorival Júnior",
+   "VAS": "Pedro Emanuel",
+   "VIT": "Rafael Lacerda"
+  },
+  "fontes": [
+   "wiki_pt",
+   "zubeldia_band",
+   "dorival_volta",
+   "jardim_chegada"
+  ]
+ },
+ "copas": {
+  "libertadores": {
+   "texto": "Palmeiras campeão: 1x0 no Estudiantes, 28/11, em Montevidéu; gol de Ramón Sosa no começo do 2º tempo. 4º título (1999, 2020, 2021, 2026), 3º de Abel Ferreira. Na semifinal, Palmeiras eliminou o Fluminense (2x2 no agregado, 5x3 nos pênaltis); o Estudiantes eliminou o Flamengo (0x0, 3x2 nos pênaltis). Mirassol, estreante, caiu nas oitavas para a LDU nos pênaltis. Cruzeiro caiu nas oitavas para o Flamengo (2x3 no agregado). Corinthians caiu nas quartas para o Estudiantes. Bahia caiu na 2ª fase preliminar para o O'Higgins; Botafogo na 3ª fase para o Barcelona-EQU.",
+   "fontes": [
+    "liberta_opovo",
+    "liberta_folhape",
+    "liberta_bein",
+    "wiki_en_copas",
+    "mirassol_ldu",
+    "bahia_ohiggins"
+   ]
+  },
+  "sul_americana": {
+   "texto": "Boca Juniors 2x0 Atlético-MG na final, 21/11, em Barranquilla (Ascacíbar e Merentiel). 3ª final continental seguida perdida pelo Atlético (Libertadores 2024, Sul-Americana 2025, Sul-Americana 2026). Vasco chegou à semifinal pela 1ª vez desde 2011: venceu o Boca por 1x0 na Bombonera (13/10) e perdeu por 3x1 no Maracanã (20/10).",
+   "fontes": [
+    "sula_correio",
+    "sula_flashscore",
+    "sula_cnn",
+    "vasco_boca_ida",
+    "vasco_boca_volta",
+    "vasco_semi_2011"
+   ]
+  },
+  "copa_do_brasil": {
+   "texto": "Final Grêmio x Palmeiras em jogo único em 06/12/2026, 16h, no Mané Garrincha (Brasília) — primeira final em jogo único da história da competição. Ainda não disputada na data de referência. Semifinais: Grêmio 2x0 e 1x1 Atlético-MG; Palmeiras x Vasco 1x0 e 1x2, Palmeiras nos pênaltis. Na quinta fase, Vitória eliminou o Flamengo e Remo eliminou o Bahia.",
+   "fontes": [
+    "copa_br_final_band",
+    "copa_br_final_abc",
+    "copa_br_final_correio",
+    "wiki_en_copas"
+   ]
+  },
+  "supercopa": {
+   "texto": "Corinthians 2x0 Flamengo em 01/02, em Brasília (Gabriel Paulista e Yuri Alberto), público de 71.244; 2º título do Corinthians na competição (1991). Técnico: Dorival Júnior.",
+   "fontes": [
+    "supercopa_cbf",
+    "supercopa_cnn"
+   ]
+  },
+  "copa_do_nordeste": {
+   "texto": "Vitória campeão em 06/06: 2x1 no Fortaleza no Barradão (4x2 no agregado), título após 16 anos.",
+   "fontes": [
+    "nordeste_cbf",
+    "nordeste_atarde"
+   ]
+  },
+  "estaduais": {
+   "texto": "Paulista: Palmeiras. Carioca: Flamengo. Mineiro: Cruzeiro (sobre o Atlético). Gaúcho: Grêmio. Baiano: Bahia, invicto.",
+   "fontes": [
+    "wiki_en_temporadas"
+   ]
+  },
+  "detalhe": "dados/copas_2026.json"
+ },
+ "mercado": {
+  "paqueta": {
+   "texto": "Flamengo contratou Lucas Paquetá do West Ham por cerca de € 42 milhões (≈ R$ 260 mi), a maior contratação da história do futebol brasileiro, superando Gerson (Cruzeiro, € 27 mi).",
+   "fontes": [
+    "paqueta_band",
+    "paqueta_lance"
+   ]
+  },
+  "hulk": {
+   "texto": "Hulk rescindiu com o Atlético-MG (início de maio) e jogou o returno pelo Fluminense (consta como Atlético-MG/Fluminense na lista de assistências).",
+   "fontes": [
+    "hulk_band",
+    "wiki_en"
+   ]
+  },
+  "botafogo_saidas": {
+   "texto": "Botafogo vendeu Marlon Freitas e Barboza ao Palmeiras, Savarino ao Fluminense; contratou Chris Ramos, Ziyech e Tiquinho Soares.",
+   "fontes": [
+    "wiki_en_temporadas"
+   ]
+  },
+  "santos_reforcos": {
+   "texto": "Santos reforçado no meio do ano (Coutinho, Everton Cebolinha, Arthur).",
+   "fontes": [
+    "wiki_en_temporadas"
+   ]
+  }
+ },
+ "economia": {
+  "receita_recorde": {
+   "texto": "Clubes da Série A tiveram faturamento recorde de R$ 14,9 bilhões (balanços de 2025, publicado em maio de 2026), mas as dívidas cresceram junto.",
+   "fontes": [
+    "receita_forbes"
+   ]
+  },
+  "dividas": {
+   "texto": "Dívidas somadas dos maiores clubes ficam em torno de R$ 16 bilhões (balanços 2025). Corinthians lidera o ranking de dívidas (≈ R$ 2,4 a 2,8 bi conforme o critério).",
+   "fontes": [
+    "dividas_timesbrasil",
+    "dividas_tupi"
+   ]
+  },
+  "botafogo_saf": {
+   "texto": "SAF do Botafogo posta à venda em anúncio de jornal (abril), pedido de recuperação judicial (abril), John Textor afastado; dívida estimada acima de R$ 1 bilhão (estimativas variam conforme o critério).",
+   "fontes": [
+    "botafogo_venda_band",
+    "botafogo_rj_band",
+    "botafogo_rj_itatiaia",
+    "botafogo_divida_itatiaia",
+    "botafogo_jb",
+    "botafogo_timesbrasil"
+   ]
+  },
+  "mp_1394": {
+   "texto": "Medida Provisória 1.394/2026 (25/09/2026) proibiu a operação e a publicidade de apostas de quota fixa; clubes tiveram de retirar as marcas. Estimativa de impacto em torno de R$ 1 bilhão por ano para os clubes; 14 clubes da Série A tinham patrocínio de casas de aposta. Casas de aposta acionaram o STF; a MP precisa ser votada pelo Congresso em até 120 dias.",
+   "fontes": [
+    "mp1394_congresso",
+    "mp1394_senado",
+    "mp1394_meio",
+    "mp1394_atarde_14clubes",
+    "mp1394_bnl_1bi",
+    "mp1394_stf",
+    "mp1394_folhape_clubes"
+   ]
+  }
+ },
+ "expectativas_pre_temporada": {
+  "favoritos": {
+   "texto": "Guias de pré-temporada apontavam Flamengo e Palmeiras como favoritos ao título.",
+   "fontes": [
+    "guia_90min"
+   ]
+  },
+  "opta_vasco": {
+   "texto": "Após 3 rodadas, a simulação da Opta dava ao Vasco a maior chance de rebaixamento (52%).",
+   "fontes": [
+    "opta_vasco"
+   ]
+  }
+ },
+ "perspectivas_2027": {
+  "flamengo": {
+   "texto": "Flamengo e Leonardo Jardim acertaram a saída do técnico após o Brasileiro; clube prepara reformulação do futebol (noticiado por Itatiaia e Estadão).",
+   "fontes": [
+    "jardim_saida_itatiaia",
+    "jardim_saida_estadao"
+   ],
+   "projecao": true
+  },
+  "sao_paulo": {
+   "texto": "Dorival anunciou que não fica no São Paulo em 2027.",
+   "fontes": [
+    "dorival_saida_2027"
+   ]
+  },
+  "bragantino": {
+   "texto": "Bragantino renovou com Vagner Mancini.",
+   "fontes": [
+    "mancini_renova"
+   ]
+  },
+  "cruzeiro": {
+   "texto": "Artur Jorge tem contrato até 2030.",
+   "fontes": [
+    "wiki_en_temporadas"
+   ]
+  },
+  "mirassol": {
+   "texto": "Mirassol anunciou em 03/12 a saída de Rafael Guanaes (fim de contrato).",
+   "fontes": [
+    "wiki_en_temporadas"
+   ]
+  },
+  "athletico": {
+   "texto": "Renovação de Viveros chegou a travar no meio do ano.",
+   "fontes": [
+    "viveros_renovacao"
+   ],
+   "projecao": true
+  },
+  "bahia": {
+   "texto": "Bahia garantiu a 3ª Libertadores seguida.",
+   "fontes": [
+    "bahia_inedito",
+    "wiki_pt"
+   ]
+  }
+ },
+ "discrepancias": [
+  {
+   "tema": "Gols de Kaio Jorge no Brasileirão",
+   "valores": "16 (Wikipédia pt/en) x 17 (CBF)",
+   "uso": "narração diz 16 e a arte mostra 16, com nota nas fontes."
+  },
+  {
+   "tema": "Assistências de Josué",
+   "valores": "12 (Wikipédia pt) x 13 (Wikipédia en)",
+   "uso": "narração diz 'líder de assistências' sem número exato."
+  },
+  {
+   "tema": "Jogos sem sofrer gol de Rossi",
+   "valores": "14 (pt) x 15 (en)",
+   "uso": "não citado com número."
+  },
+  {
+   "tema": "Páginas de temporada da Wikipédia en",
+   "valores": "algumas (INT, SPA, CAM, VAS, CRU, FLA, ATP, CTB, FLU) estão desatualizadas no Brasileirão",
+   "uso": "números de Brasileirão vêm só da CBF; das páginas de temporada usamos apenas fatos de outras competições e mercado."
+  },
+  {
+   "tema": "Dívida do Botafogo",
+   "valores": "R$ 1,286 bi (valor a negociar na recuperação judicial) a R$ 2,7 bi (balanços), conforme o critério",
+   "uso": "narração fala em 'dívida bilionária', sem valor único."
+  },
+  {
+   "tema": "Copa do Brasil",
+   "valores": "final em 06/12/2026, depois da data de referência",
+   "uso": "documentário diz que a final ainda será jogada."
+  }
+ ]
+}

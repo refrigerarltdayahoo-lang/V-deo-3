@@ -1,0 +1,6 @@
+# gerados (refeitos pelas ferramentas): quadros, segmentos, mix, cache de trilha, narração em mp3
+build/
+audio/
+node_modules/
+__pycache__/
+*.pyc

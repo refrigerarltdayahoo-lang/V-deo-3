@@ -1,0 +1,4830 @@
+{
+ "ATP": {
+  "fonte": "https://en.wikipedia.org/wiki/2026_Club_Athletico_Paranaense_season",
+  "competicoes": [
+   {
+    "Competition": "Brasileiro Série A",
+    "First match": "28 January 2026",
+    "Starting round": "Matchday 1",
+    "Record Pld": "36",
+    "Record W": "16",
+    "Record D": "9",
+    "Record L": "11",
+    "Record GF": "56",
+    "Record GA": "47",
+    "Record GD": "+9",
+    "Record Win %": "44.44"
+   },
+   {
+    "Competition": "Campeonato Paranaense",
+    "First match": "8 January 2026",
+    "Last match": "22 February 2026",
+    "Starting round": "Matchday 1",
+    "Final position": "Semi-finals",
+    "Record Pld": "10",
+    "Record W": "5",
+    "Record D": "2",
+    "Record L": "3",
+    "Record GF": "20",
+    "Record GA": "10",
+    "Record GD": "+10",
+    "Record Win %": "50.0"
+   },
+   {
+    "Competition": "Copa do Brasil",
+    "First match": "23 April 2026",
+    "Last match": "6 August 2026",
+    "Starting round": "Fifth round",
+    "Final position": "Round of 16",
+    "Record Pld": "4",
+    "Record W": "1",
+    "Record D": "2",
+    "Record L": "1",
+    "Record GF": "2",
+    "Record GA": "4",
+    "Record GD": "−2",
+    "Record Win %": "25.0"
+   },
+   {
+    "Competition": "Copa Paraná",
+    "First match": "23 April 2026",
+    "Last match": "21 November 2026",
+    "Starting round": "First round",
+    "Record Pld": "11",
+    "Record W": "6",
+    "Record D": "2",
+    "Record L": "3",
+    "Record GF": "13",
+    "Record GA": "10",
+    "Record GD": "+3",
+    "Record Win %": "54.55"
+   },
+   {
+    "Competition": "Total",
+    "First match": "Total",
+    "Last match": "Total",
+    "Starting round": "Total",
+    "Final position": "Total",
+    "Record Pld": "61",
+    "Record W": "28",
+    "Record D": "15",
+    "Record L": "18",
+    "Record GF": "91",
+    "Record GA": "71",
+    "Record GD": "+20",
+    "Record Win %": "45.9"
+   }
+  ],
+  "contratacoes": [
+   {
+    "Pos.": "DF",
+    "Player": "Gilberto Junior",
+    "Transferred from": "Palmeiras",
+    "Fee": "Loan",
+    "Date": "27 December 2025"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "Lucas Di Yorio",
+    "Transferred from": "Universidad de Chile",
+    "Fee": "Loan return",
+    "Date": "31 December 2025"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "Dudu",
+    "Transferred from": "Atlético Goianiense",
+    "Fee": "Loan return",
+    "Date": "31 December 2025"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "Mateo Gamarra",
+    "Transferred from": "Cruzeiro",
+    "Fee": "Loan return",
+    "Date": "31 December 2025"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "Gonzalo Mastriani",
+    "Transferred from": "Botafogo",
+    "Fee": "Loan return",
+    "Date": "31 December 2025"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "Hayen Palacios",
+    "Transferred from": "Nacional",
+    "Fee": "Loan return",
+    "Date": "31 December 2025"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "Gastón Benavídez",
+    "Transferred from": "Talleres",
+    "Fee": "Loan made permanent",
+    "Date": "1 January 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Alejandro García",
+    "Transferred from": "Once Caldas",
+    "Fee": "Free",
+    "Date": "1 January 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Jadson",
+    "Transferred from": "Juventude",
+    "Fee": "Free",
+    "Date": "3 January 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Juan Portilla",
+    "Transferred from": "Talleres",
+    "Fee": "Undisclosed",
+    "Date": "3 January 2026"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "Daniel Aguilar",
+    "Transferred from": "Orsomarso U20",
+    "Fee": "Undisclosed",
+    "Date": "22 January 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Luiz Gustavo",
+    "Transferred from": "São Paulo FC",
+    "Fee": "Free",
+    "Date": "23 January 2026"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "Claudinho",
+    "Transferred from": "Desportivo Brasil U20",
+    "Fee": "Undisclosed",
+    "Date": "28 January 2026"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "Jorge Rivaldo",
+    "Transferred from": "Águilas Doradas",
+    "Fee": "Undisclosed",
+    "Date": "1 July 2026"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "Gilberto",
+    "Transferred from": "Bahia",
+    "Fee": "Free",
+    "Date": "1 July 2026"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "Dantas",
+    "Transferred from": "Novorizontino",
+    "Fee": "Loan",
+    "Date": "9 July 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Kerwin Vargas",
+    "Transferred from": "Charlotte FC",
+    "Fee": "Undisclosed",
+    "Date": "31 July 2026"
+   }
+  ],
+  "emprestimos_recebidos": [],
+  "saidas": [
+   {
+    "Pos.": "MF",
+    "Player": "Elan Ricardo",
+    "Transferred to": "Beşiktaş",
+    "Fee": "Loan return",
+    "Date": "31 December 2025"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Patrick",
+    "Transferred to": "Santos",
+    "Fee": "Loan return",
+    "Date": "31 December 2025"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Kevin Velasco",
+    "Transferred to": "Puebla",
+    "Fee": "Loan return",
+    "Date": "31 December 2025"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "Lucas Di Yorio",
+    "Transferred to": "Santos Laguna",
+    "Fee": "Undisclosed",
+    "Date": "1 January 2026"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "Mateo Gamarra",
+    "Transferred to": "Olimpia",
+    "Fee": "Loan",
+    "Date": "1 January 2026"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "Alan Kardec",
+    "Transferred to": "Juventude",
+    "Date": "1 January 2026"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "Hayen Palacios",
+    "Transferred to": "Independiente Medellín",
+    "Fee": "Loan",
+    "Date": "9 February 2026"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "Gonzalo Mastriani",
+    "Transferred to": "América Mineiro",
+    "Fee": "Loan",
+    "Date": "11 March 2026"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "Habraão",
+    "Transferred to": "Sport Recife",
+    "Fee": "Loan",
+    "Date": "26 March 2026"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "Julimar",
+    "Transferred to": "Sharjah FC",
+    "Fee": "Undisclosed",
+    "Date": "13 July 2026"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "Dudu",
+    "Transferred to": "Guarani",
+    "Fee": "Undisclosed",
+    "Date": "24 July 2026"
+   }
+  ],
+  "artilheiros": [],
+  "tecnicos": [],
+  "premios": [],
+  "texto": {
+   "lead": [
+    "In the 2026 season, the 103rd season in its history, Club Athletico Paranaense participates in the Brazilian Série A after a one-season absence, and also competes in the Campeonato Paranaense and the Copa do Brasil ."
+   ]
+  }
+ },
+ "CAM": {
+  "fonte": "https://en.wikipedia.org/wiki/2026_Clube_Atl%C3%A9tico_Mineiro_season",
+  "competicoes": [
+   {
+    "Competition": "Campeonato Brasileiro",
+    "First match": "28 January 2026",
+    "Last match": "2 December 2026",
+    "Starting round": "Matchday 1",
+    "Final position": "TBD",
+    "Record Pld": "34",
+    "Record W": "14",
+    "Record D": "8",
+    "Record L": "12",
+    "Record GF": "44",
+    "Record GA": "40",
+    "Record GD": "4",
+    "Record Win %": "41.18"
+   },
+   {
+    "Competition": "Campeonato Mineiro",
+    "First match": "11 January 2026",
+    "Last match": "8 March 2026",
+    "Starting round": "First stage",
+    "Final position": "Runners-up",
+    "Record Pld": "11",
+    "Record W": "3",
+    "Record D": "7",
+    "Record L": "1",
+    "Record GF": "17",
+    "Record GA": "10",
+    "Record GD": "7",
+    "Record Win %": "27.27"
+   },
+   {
+    "Competition": "Copa do Brasil",
+    "First match": "23 April 2026",
+    "Last match": "7 November 2026",
+    "Starting round": "Fifth round",
+    "Final position": "Semi-finals",
+    "Record Pld": "8",
+    "Record W": "3",
+    "Record D": "3",
+    "Record L": "2",
+    "Record GF": "8",
+    "Record GA": "8",
+    "Record GD": "0",
+    "Record Win %": "37.5"
+   },
+   {
+    "Competition": "Copa Sudamericana",
+    "First match": "8 April 2026",
+    "Last match": "21 November 2026",
+    "Starting round": "Group stage",
+    "Final position": "TBD",
+    "Record Pld": "12",
+    "Record W": "6",
+    "Record D": "2",
+    "Record L": "4",
+    "Record GF": "18",
+    "Record GA": "14",
+    "Record GD": "4",
+    "Record Win %": "50.0"
+   },
+   {
+    "Competition": "Total",
+    "First match": "Total",
+    "Last match": "Total",
+    "Starting round": "Total",
+    "Final position": "Total",
+    "Record Pld": "65",
+    "Record W": "26",
+    "Record D": "20",
+    "Record L": "19",
+    "Record GF": "87",
+    "Record GA": "72",
+    "Record GD": "15",
+    "Record Win %": "40.0"
+   }
+  ],
+  "contratacoes": [
+   {
+    "No.": "16",
+    "Pos": "DF",
+    "Player": "Renan Lodi",
+    "Transferred from": "Unattached",
+    "Fee": "Free transfer",
+    "Date": "1 January 2026"
+   },
+   {
+    "No.": "14",
+    "Pos": "DF",
+    "Player": "Vitor Hugo",
+    "Transferred from": "Bahia",
+    "Fee": "€1,000,000",
+    "Date": "9 January 2026"
+   },
+   {
+    "No.": "8",
+    "Pos": "MF",
+    "Player": "Maycon",
+    "Transferred from": "Shakhtar Donetsk",
+    "Fee": "Free transfer",
+    "Date": "13 January 2026"
+   },
+   {
+    "No.": "27",
+    "Pos": "FW",
+    "Player": "Alan Minda",
+    "Transferred from": "Cercle Brugge",
+    "Fee": "€7,000,000",
+    "Date": "14 January 2026"
+   },
+   {
+    "No.": "23",
+    "Pos": "DF",
+    "Player": "Ángelo Preciado",
+    "Transferred from": "Sparta Prague",
+    "Fee": "€5,000,000",
+    "Date": "16 January 2026"
+   },
+   {
+    "No.": "30",
+    "Pos": "MF",
+    "Player": "Victor Hugo",
+    "Transferred from": "Flamengo",
+    "Fee": "€2,150,000",
+    "Date": "18 January 2026"
+   },
+   {
+    "No.": "9",
+    "Pos": "FW",
+    "Player": "Mateo Cassierra",
+    "Transferred from": "Zenit Saint Petersburg",
+    "Fee": "€8,000,000",
+    "Date": "23 January 2026"
+   },
+   {
+    "No.": "25",
+    "Pos": "MF",
+    "Player": "Tomás Pérez",
+    "Transferred from": "Porto",
+    "Fee": "Loan",
+    "Date": "19 February 2026"
+   },
+   {
+    "No.": "31",
+    "Pos": "GK",
+    "Player": "Robert",
+    "Transferred from": "Athletic",
+    "Fee": "Loan return",
+    "Date": "25 March 2026"
+   },
+   {
+    "No.": "4",
+    "Pos": "DF",
+    "Player": "Ruan Tressoldi",
+    "Transferred from": "Sassuolo",
+    "Fee": "€3,500,000",
+    "Date": "1 July 2026"
+   },
+   {
+    "No.": "15",
+    "Pos": "DF",
+    "Player": "Léo Duarte",
+    "Transferred from": "İstanbul Başakşehir",
+    "Fee": "Free transfer",
+    "Date": "1 July 2026"
+   },
+   {
+    "No.": "18",
+    "Pos": "FW",
+    "Player": "Thiago Borbas",
+    "Transferred from": "Red Bull Bragantino",
+    "Fee": "Loan",
+    "Date": "30 July 2026"
+   },
+   {
+    "No.": "7",
+    "Pos": "MF",
+    "Player": "Fred",
+    "Transferred from": "Fenerbahçe",
+    "Fee": "€2,000,000",
+    "Date": "14 August 2026"
+   },
+   {
+    "No.": "15",
+    "Pos": "MF",
+    "Player": "Kevin Castaño",
+    "Transferred from": "River Plate",
+    "Fee": "Loan",
+    "Date": "14 August 2026"
+   }
+  ],
+  "emprestimos_recebidos": [],
+  "saidas": [
+   {
+    "No.": "8",
+    "Pos": "MF",
+    "Player": "Fausto Vera",
+    "Transferred to": "River Plate",
+    "Fee": "Loan",
+    "Date": "1 January 2026"
+   },
+   {
+    "No.": "14",
+    "Pos": "DF",
+    "Player": "Vitor Hugo",
+    "Transferred to": "Bahia",
+    "Fee": "Loan return",
+    "Date": "1 January 2026"
+   },
+   {
+    "No.": "26",
+    "Pos": "DF",
+    "Player": "Renzo Saravia",
+    "Transferred to": "Unattached",
+    "Fee": "End of contract",
+    "Date": "1 January 2026"
+   },
+   {
+    "No.": "32",
+    "Pos": "GK",
+    "Player": "Gabriel Átila",
+    "Transferred to": "Vila Nova",
+    "Fee": "Free transfer",
+    "Date": "1 January 2026"
+   },
+   {
+    "No.": "38",
+    "Pos": "DF",
+    "Player": "Caio Paulista",
+    "Transferred to": "Palmeiras",
+    "Fee": "Loan return",
+    "Date": "1 January 2026"
+   },
+   {
+    "No.": "—",
+    "Pos": "DF",
+    "Player": "Bruno Fuchs",
+    "Transferred to": "Palmeiras",
+    "Fee": "€4,000,000",
+    "Date": "1 January 2026"
+   },
+   {
+    "No.": "13",
+    "Pos": "DF",
+    "Player": "Guilherme Arana",
+    "Transferred to": "Fluminense",
+    "Fee": "€5,000,000",
+    "Date": "4 January 2026"
+   },
+   {
+    "No.": "19",
+    "Pos": "FW",
+    "Player": "João Marcelo",
+    "Transferred to": "Shabab Al Ahli",
+    "Fee": "Loan",
+    "Date": "5 January 2026"
+   },
+   {
+    "No.": "30",
+    "Pos": "FW",
+    "Player": "Isaac",
+    "Transferred to": "Hellas Verona",
+    "Fee": "Free transfer",
+    "Date": "7 January 2026"
+   },
+   {
+    "No.": "25",
+    "Pos": "MF",
+    "Player": "Gabriel Menino",
+    "Transferred to": "Santos",
+    "Fee": "Loan",
+    "Date": "14 January 2026"
+   },
+   {
+    "No.": "31",
+    "Pos": "GK",
+    "Player": "Robert",
+    "Transferred to": "Athletic",
+    "Fee": "Loan",
+    "Date": "15 January 2026"
+   },
+   {
+    "No.": "77",
+    "Pos": "FW",
+    "Player": "Biel",
+    "Transferred to": "Sporting CP",
+    "Fee": "Loan return",
+    "Date": "28 January 2026"
+   },
+   {
+    "No.": "33",
+    "Pos": "FW",
+    "Player": "Rony",
+    "Transferred to": "Santos",
+    "Fee": "€3,000,000",
+    "Date": "30 January 2026"
+   },
+   {
+    "No.": "—",
+    "Pos": "FW",
+    "Player": "Caio Maia",
+    "Transferred to": "Londrina",
+    "Fee": "Loan",
+    "Date": "5 February 2026"
+   },
+   {
+    "No.": "42",
+    "Pos": "FW",
+    "Player": "Cadu",
+    "Transferred to": "Goiás",
+    "Fee": "Loan",
+    "Date": "10 February 2026"
+   },
+   {
+    "No.": "37",
+    "Pos": "FW",
+    "Player": "Júnior Santos",
+    "Transferred to": "Botafogo",
+    "Fee": "Loan",
+    "Date": "6 March 2026"
+   },
+   {
+    "No.": "7",
+    "Pos": "FW",
+    "Player": "Hulk",
+    "Transferred to": "Unattached",
+    "Fee": "Free transfer",
+    "Date": "2 May 2026"
+   },
+   {
+    "No.": "48",
+    "Pos": "MF",
+    "Player": "Mateus Iseppe",
+    "Transferred to": "Nacional",
+    "Fee": "Loan",
+    "Date": "1 July 2026"
+   },
+   {
+    "No.": "6",
+    "Pos": "DF",
+    "Player": "Júnior Alonso",
+    "Transferred to": "Unattached",
+    "Fee": "Free transfer",
+    "Date": "9 July 2026"
+   },
+   {
+    "No.": "3",
+    "Pos": "DF",
+    "Player": "Iván Román",
+    "Transferred to": "Colo-Colo",
+    "Fee": "Loan",
+    "Date": "8 August 2026"
+   },
+   {
+    "No.": "20",
+    "Pos": "MF",
+    "Player": "Patrick",
+    "Transferred to": "Red Bull Bragantino",
+    "Fee": "Loan",
+    "Date": "11 September 2026"
+   }
+  ],
+  "artilheiros": [],
+  "tecnicos": [],
+  "premios": [],
+  "texto": {
+   "lead": [
+    "The 2026 season is the 112th season in the existence of Clube Atlético Mineiro and the 20th consecutive season in the top flight of Brazilian football . In addition to the national league , Atlético Mineiro participate in this season's editions of the Campeonato Mineiro , the Copa do Brasil and the Copa Sudamericana ."
+   ],
+   "First team squad": [
+    "Note: Flags indicate national team as defined under FIFA eligibility rules ; some limited exceptions apply. Players may hold more than one non-FIFA nationality."
+   ],
+   "Transfer summary": [
+    "Undisclosed fees are not included in the transfer totals."
+   ]
+  }
+ },
+ "BAH": {
+  "fonte": "https://en.wikipedia.org/wiki/2026_Esporte_Clube_Bahia_season",
+  "competicoes": [
+   {
+    "Competition": "Baiano",
+    "First match": "11 January",
+    "Last match": "7 March",
+    "Starting round": "First stage",
+    "Final position": "Winner",
+    "Record Pld": "11",
+    "Record W": "9",
+    "Record D": "2",
+    "Record L": "0",
+    "Record GF": "32",
+    "Record GA": "12",
+    "Record GD": "+20",
+    "Record Win %": "81.82"
+   },
+   {
+    "Competition": "Série A",
+    "First match": "28 January",
+    "Last match": "2 December",
+    "Starting round": "Matchday 1",
+    "Record Pld": "27",
+    "Record W": "12",
+    "Record D": "10",
+    "Record L": "5",
+    "Record GF": "42",
+    "Record GA": "33",
+    "Record GD": "+9",
+    "Record Win %": "44.44"
+   },
+   {
+    "Competition": "Copa Libertadores",
+    "First match": "17 February",
+    "Last match": "25 February",
+    "Starting round": "Second stage",
+    "Final position": "Second stage",
+    "Record Pld": "2",
+    "Record W": "1",
+    "Record D": "0",
+    "Record L": "1",
+    "Record GF": "2",
+    "Record GA": "2",
+    "Record GD": "+0",
+    "Record Win %": "50.0"
+   },
+   {
+    "Competition": "Copa do Brasil",
+    "First match": "22 April",
+    "Last match": "13 May",
+    "Starting round": "Fifth round",
+    "Final position": "Fifth round",
+    "Record Pld": "2",
+    "Record W": "0",
+    "Record D": "0",
+    "Record L": "2",
+    "Record GF": "2",
+    "Record GA": "5",
+    "Record GD": "−3",
+    "Record Win %": "0.0"
+   },
+   {
+    "Competition": "Total",
+    "First match": "Total",
+    "Last match": "Total",
+    "Starting round": "Total",
+    "Final position": "Total",
+    "Record Pld": "42",
+    "Record W": "22",
+    "Record D": "12",
+    "Record L": "8",
+    "Record GF": "78",
+    "Record GA": "52",
+    "Record GD": "+26",
+    "Record Win %": "52.38"
+   }
+  ],
+  "contratacoes": [],
+  "emprestimos_recebidos": [],
+  "saidas": [],
+  "artilheiros": [],
+  "tecnicos": [],
+  "premios": [],
+  "texto": {
+   "lead": [
+    "The 2026 season will be Bahia 's 95th season in the club's history. Bahia will compete in the Série A , Copa Libertadores , Copa do Brasil and Campeonato Baiano ."
+   ],
+   "Squad": [
+    "Note: Flags indicate national team as defined under FIFA eligibility rules ; some limited exceptions apply. Players may hold more than one non-FIFA nationality."
+   ],
+   "Série A": [
+    "(*) Postponed matches due to changes in competition schedules"
+   ]
+  }
+ },
+ "BOT": {
+  "fonte": "https://en.wikipedia.org/wiki/2026_Botafogo_FR_season",
+  "competicoes": [
+   {
+    "Competition": "Campeonato Brasileiro Série A",
+    "First match": "29 January",
+    "Last match": "2 December",
+    "Starting round": "Matchday 1",
+    "Final position": "17th",
+    "Record Pld": "38",
+    "Record W": "11",
+    "Record D": "10",
+    "Record L": "17",
+    "Record GF": "48",
+    "Record GA": "64",
+    "Record GD": "−16",
+    "Record Win %": "28.95"
+   },
+   {
+    "Competition": "Campeonato Carioca",
+    "First match": "15 January",
+    "Last match": "7 March",
+    "Starting round": "Taça Guanabara",
+    "Final position": "Taça Rio winners",
+    "Record Pld": "10",
+    "Record W": "5",
+    "Record D": "1",
+    "Record L": "4",
+    "Record GF": "12",
+    "Record GA": "8",
+    "Record GD": "+4",
+    "Record Win %": "50.0"
+   },
+   {
+    "Competition": "Copa do Brasil",
+    "First match": "21 April",
+    "Last match": "14 May",
+    "Starting round": "Fifth round",
+    "Final position": "Fifth Round",
+    "Record Pld": "2",
+    "Record W": "1",
+    "Record D": "0",
+    "Record L": "1",
+    "Record GF": "1",
+    "Record GA": "2",
+    "Record GD": "−1",
+    "Record Win %": "50.0"
+   },
+   {
+    "Competition": "Copa Libertadores",
+    "First match": "18 February",
+    "Last match": "10 March",
+    "Starting round": "Second stage",
+    "Final position": "Third stage",
+    "Record Pld": "4",
+    "Record W": "1",
+    "Record D": "1",
+    "Record L": "2",
+    "Record GF": "3",
+    "Record GA": "3",
+    "Record GD": "+0",
+    "Record Win %": "25.0"
+   },
+   {
+    "Competition": "Copa Sudamericana",
+    "First match": "9 April",
+    "Last match": "20 August",
+    "Starting round": "Group stage",
+    "Final position": "Round of 16",
+    "Record Pld": "8",
+    "Record W": "6",
+    "Record D": "1",
+    "Record L": "1",
+    "Record GF": "17",
+    "Record GA": "11",
+    "Record GD": "+6",
+    "Record Win %": "75.0"
+   },
+   {
+    "Competition": "Total",
+    "First match": "Total",
+    "Last match": "Total",
+    "Starting round": "Total",
+    "Final position": "Total",
+    "Record Pld": "62",
+    "Record W": "24",
+    "Record D": "13",
+    "Record L": "25",
+    "Record GF": "81",
+    "Record GA": "88",
+    "Record GD": "−7",
+    "Record Win %": "38.71"
+   }
+  ],
+  "contratacoes": [
+   {
+    "Pos.": "DF",
+    "Player": "Ythallo",
+    "Transferred from": "Toronto FC II",
+    "Fee": "Undisclosed",
+    "Date": "4 January 2026"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "Lucas Villalba",
+    "Transferred from": "Nacional",
+    "Fee": "$3,000,000",
+    "Date": "5 January 2026"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "Riquelme",
+    "Transferred from": "Sport",
+    "Fee": "Undisclosed",
+    "Date": "14 January 2026"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "Jhoan Hernández",
+    "Transferred from": "Millonarios",
+    "Fee": "Loan",
+    "Date": "10 February 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Edenilson",
+    "Transferred from": "Grêmio",
+    "Fee": "Undisclosed",
+    "Date": "18 February 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Cristian Medina",
+    "Transferred from": "Estudiantes de La Plata",
+    "Fee": "$100,000",
+    "Date": "20 February 2026"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "Júnior Santos",
+    "Transferred from": "Atlético Mineiro",
+    "Fee": "Loan",
+    "Date": "6 March 2026"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "Nahuel Ferraresi",
+    "Transferred from": "São Paulo",
+    "Fee": "Loan",
+    "Date": "9 March 2026"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "Chris Ramos",
+    "Transferred from": "Cádiz",
+    "Fee": "€5,000,000",
+    "Date": "1 July 2026"
+   },
+   {
+    "Pos.": "GK",
+    "Player": "Gabriel Batista",
+    "Transferred from": "Santa Clara",
+    "Fee": "Undisclosed",
+    "Date": "20 July 2026"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "Lucas Monzón",
+    "Transferred from": "Racing Club de Montevideo",
+    "Fee": "$800,000",
+    "Date": "20 July 2026"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "Paulinho",
+    "Transferred from": "Unattached",
+    "Fee": "Free",
+    "Date": "20 July 2026"
+   },
+   {
+    "Pos.": "GK",
+    "Player": "Warleson",
+    "Transferred from": "Cercle Brugge",
+    "Fee": "€750,000",
+    "Date": "20 July 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Domingos Andrade",
+    "Transferred from": "FC Porto B",
+    "Fee": "Undisclosed",
+    "Date": "22 July 2026"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "Danilo Pereira",
+    "Transferred from": "Rangers",
+    "Fee": "Loan",
+    "Date": "25 July 2026"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "Tiquinho Soares",
+    "Transferred from": "Unattached",
+    "Fee": "Free",
+    "Date": "26 August 2026"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "Arthur Chaves",
+    "Transferred from": "TSG Hoffenheim",
+    "Fee": "Loan",
+    "Date": "4 September 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Hakim Ziyech",
+    "Transferred from": "Wydad AC",
+    "Fee": "Free",
+    "Date": "10 September 2026"
+   }
+  ],
+  "emprestimos_recebidos": [],
+  "saidas": [
+   {
+    "Pos.": "MF",
+    "Player": "Marlon Freitas",
+    "Transferred to": "Palmeiras",
+    "Fee": "€5,500,000",
+    "Date": "4 January 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Jefferson Savarino",
+    "Transferred to": "Fluminense",
+    "Fee": "Undisclosed",
+    "Date": "22 January 2026"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "Alexander Barboza",
+    "Transferred to": "Palmeiras",
+    "Fee": "$4,000,000",
+    "Date": "1 July 2026"
+   },
+   {
+    "Pos.": "GK",
+    "Player": "Neto",
+    "Transferred to": "Juventus",
+    "Fee": "Released",
+    "Date": "1 July 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Diego Hernández",
+    "Transferred to": "Sport Recife",
+    "Fee": "Undisclosed",
+    "Date": "10 July 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Newton",
+    "Transferred to": "São Paulo",
+    "Fee": "€3,000,000",
+    "Date": "17 July 2026"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "Chris Ramos",
+    "Transferred to": "Real Oviedo",
+    "Fee": "Loan",
+    "Date": "20 July 2026"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "Nathan Fernandes",
+    "Transferred to": "Ludogorets Razgrad",
+    "Fee": "Loan",
+    "Date": "21 July 2026"
+   },
+   {
+    "Pos.": "GK",
+    "Player": "Raul",
+    "Transferred to": "AVS",
+    "Fee": "Released",
+    "Date": "31 July 2026"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "Elias Manoel",
+    "Transferred to": "Tijuana",
+    "Fee": "Free",
+    "Date": "4 August 2026"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "Joaquín Correa",
+    "Transferred to": "Estudiantes de La Plata",
+    "Fee": "Undisclosed",
+    "Date": "7 August 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Santiago Rodríguez",
+    "Transferred to": "Columbus Crew",
+    "Fee": "$7,000,000",
+    "Date": "2 September 2026"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "Ythallo",
+    "Transferred to": "Santa Clara",
+    "Fee": "Free",
+    "Date": "2 September 2026"
+   }
+  ],
+  "artilheiros": [
+   {
+    "Rank": "1",
+    "Pos.": "MF",
+    "Player": "Danilo",
+    "Serie A": "10",
+    "Carioca": "0",
+    "Copa": "0",
+    "Libertadores": "1",
+    "Sudamericana": "2",
+    "Total": "13"
+   },
+   {
+    "Rank": "2",
+    "Pos.": "FW",
+    "Player": "Arthur Cabral",
+    "Serie A": "7",
+    "Carioca": "0",
+    "Copa": "0",
+    "Libertadores": "0",
+    "Sudamericana": "2",
+    "Total": "9"
+   },
+   {
+    "Rank": "3",
+    "Pos.": "MF",
+    "Player": "Edenilson",
+    "Serie A": "6",
+    "Carioca": "1",
+    "Copa": "0",
+    "Libertadores": "0",
+    "Sudamericana": "0",
+    "Total": "7"
+   },
+   {
+    "Rank": "3",
+    "Pos.": "DF",
+    "Player": "Alex Telles",
+    "Serie A": "4",
+    "Carioca": "1",
+    "Copa": "1",
+    "Libertadores": "1",
+    "Sudamericana": "0",
+    "Total": "7"
+   },
+   {
+    "Rank": "5",
+    "Pos.": "FW",
+    "Player": "Matheus Martins",
+    "Serie A": "4",
+    "Carioca": "0",
+    "Copa": "0",
+    "Libertadores": "1",
+    "Sudamericana": "1",
+    "Total": "6"
+   },
+   {
+    "Rank": "6",
+    "Pos.": "MF",
+    "Player": "Santiago Rodríguez",
+    "Serie A": "2",
+    "Carioca": "1",
+    "Copa": "0",
+    "Libertadores": "0",
+    "Sudamericana": "0",
+    "Total": "3"
+   },
+   {
+    "Rank": "6",
+    "Pos.": "MF",
+    "Player": "Álvaro Montoro",
+    "Serie A": "1",
+    "Carioca": "1",
+    "Copa": "0",
+    "Libertadores": "0",
+    "Sudamericana": "1",
+    "Total": "3"
+   },
+   {
+    "Rank": "8",
+    "Pos.": "MF",
+    "Player": "Cristian Medina",
+    "Serie A": "1",
+    "Carioca": "0",
+    "Copa": "0",
+    "Libertadores": "0",
+    "Sudamericana": "1",
+    "Total": "2"
+   }
+  ],
+  "tecnicos": [],
+  "premios": [],
+  "texto": {
+   "lead": [
+    "The 2026 season was the 102nd year of competition for Botafogo FR , a Brazilian football club based in Rio de Janeiro . The team competed in the Série A , Campeonato Carioca , Copa do Brasil , and Copa Libertadores ."
+   ],
+   "First team squad": [
+    "Note: Flags indicate national team as defined under FIFA eligibility rules ; some limited exceptions apply. Players may hold more than one non-FIFA nationality."
+   ],
+   "Botafogo B and Youth Academy": [
+    "Note: Flags indicate national team as defined under FIFA eligibility rules ; some limited exceptions apply. Players may hold more than one non-FIFA nationality."
+   ],
+   "Other players under contract": [
+    "Note: Flags indicate national team as defined under FIFA eligibility rules ; some limited exceptions apply. Players may hold more than one non-FIFA nationality."
+   ],
+   "Out on loan": [
+    "Note: Flags indicate national team as defined under FIFA eligibility rules ; some limited exceptions apply. Players may hold more than one non-FIFA nationality."
+   ]
+  }
+ },
+ "CHA": {
+  "fonte": "https://en.wikipedia.org/wiki/2026_Associa%C3%A7%C3%A3o_Chapecoense_de_Futebol_season",
+  "competicoes": [],
+  "contratacoes": [
+   {
+    "Pos.": "DF",
+    "Player": "Rafael Thyere",
+    "Transferred from": "Sport Recife",
+    "Fee": "Undisclosed",
+    "Date": "12 December 2025"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Jean Carlos",
+    "Transferred from": "Criciúma",
+    "Fee": "Undisclosed",
+    "Date": "1 January 2026"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "João Paulo",
+    "Transferred from": "Associação Ferroviária de Esportes",
+    "Fee": "Free",
+    "Date": "1 January 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "João Vitor",
+    "Transferred from": "Centro Sportivo Paraibano",
+    "Fee": "Loan",
+    "Date": "1 January 2026"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "Kauan Faria",
+    "Transferred from": "Goiânia",
+    "Fee": "Undisclosed",
+    "Date": "1 January 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Higor Meritão",
+    "Transferred from": "CRB",
+    "Fee": "Free",
+    "Date": "1 January 2026"
+   },
+   {
+    "Pos.": "GK",
+    "Player": "Anderson",
+    "Transferred from": "Atlético Goianiense",
+    "Fee": "Undisclosed",
+    "Date": "3 January 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Camilo",
+    "Transferred from": "Grêmio",
+    "Fee": "Loan",
+    "Date": "9 January 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Ênio",
+    "Transferred from": "Juventude",
+    "Fee": "Loan",
+    "Date": "9 January 2026"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "Yannick Bolasie",
+    "Transferred from": "Cruzeiro",
+    "Fee": "Free",
+    "Date": "11 January 2026"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "Bruno Pacheco",
+    "Transferred from": "Fortaleza",
+    "Fee": "Free",
+    "Date": "13 January 2026"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "João Bom",
+    "Transferred from": "Volta Redonda U20",
+    "Fee": "Undisclosed",
+    "Date": "17 January 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Maurício Garcez",
+    "Transferred from": "Avaí",
+    "Fee": "Undisclosed",
+    "Date": "2 February 2026"
+   },
+   {
+    "Pos.": "GK",
+    "Player": "Matheus Aurélio",
+    "Transferred from": "Tombense",
+    "Fee": "Loan",
+    "Date": "26 March 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Kevin Ramírez",
+    "Transferred from": "Atlético Goianiense",
+    "Fee": "Loan",
+    "Date": "26 March 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Max",
+    "Transferred from": "Cuiabá",
+    "Fee": "Loan",
+    "Date": "1 July 2026"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "Túlio Eduardo",
+    "Transferred from": "Decisão Goiana",
+    "Fee": "Undisclosed",
+    "Date": "13 July 2026"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "Bruno Tubarão",
+    "Transferred from": "Persija Jakarta",
+    "Fee": "Free",
+    "Date": "23 July 2026"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "Fernando",
+    "Transferred from": "Ceará",
+    "Fee": "Undisclosed",
+    "Date": "24 July 2026"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "Franco Rossi",
+    "Transferred from": "Toluca",
+    "Fee": "Loan",
+    "Date": "29 July 2026"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "Heitor",
+    "Transferred from": "Portimonense",
+    "Fee": "Undisclosed",
+    "Date": "11 August 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Yago Felipe",
+    "Transferred from": "Sport Recife",
+    "Fee": "Undisclosed",
+    "Date": "14 August 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Dylan Borrero",
+    "Transferred from": "América de Cali",
+    "Fee": "Free",
+    "Date": "18 August 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Miguel Carvalho",
+    "Transferred from": "Al Qadsiah",
+    "Fee": "Undisclosed",
+    "Date": "20 August 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Rosivan",
+    "Transferred from": "Maranhão",
+    "Fee": "Undisclosed",
+    "Date": "9 September 2026"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "Dudu",
+    "Transferred from": "Guarani",
+    "Fee": "Loan",
+    "Date": "16 September 2026"
+   }
+  ],
+  "emprestimos_recebidos": [],
+  "saidas": [
+   {
+    "Pos.": "DF",
+    "Player": "Felipe Vieira",
+    "Transferred to": "Vitória",
+    "Fee": "Loan return",
+    "Date": "31 December 2025"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "Gabriel Inocêncio",
+    "Transferred to": "Botafogo-SP",
+    "Fee": "Free",
+    "Date": "1 January 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Robert Santos",
+    "Transferred to": "Atlético Mineiro",
+    "Fee": "Loan",
+    "Date": "1 January 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Vinicius Balieiro",
+    "Transferred to": "Santos",
+    "Fee": "Free",
+    "Date": "1 January 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Thomás",
+    "Fee": "Retired",
+    "Date": "1 January 2026"
+   },
+   {
+    "Pos.": "GK",
+    "Player": "Deivity",
+    "Transferred to": "Volta Redonda",
+    "Fee": "Free",
+    "Date": "4 January 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Jorge Roa Jiménez",
+    "Transferred to": "Amazonas",
+    "Fee": "Free",
+    "Date": "22 January 2026"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "Bressan",
+    "Transferred to": "CRB",
+    "Fee": "Undisclosed",
+    "Date": "5 February 2026"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "Mailson",
+    "Transferred to": "Figueirense",
+    "Fee": "Loan",
+    "Date": "11 March 2026"
+   },
+   {
+    "Pos.": "GK",
+    "Player": "Léo Vieira",
+    "Transferred to": "Bahia",
+    "Fee": "Undisclosed",
+    "Date": "27 March 2026"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "Perotti",
+    "Transferred to": "Sport Recife",
+    "Fee": "Loan",
+    "Date": "27 March 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Jean Carlos",
+    "Transferred to": "Náutico",
+    "Fee": "Undisclosed",
+    "Date": "1 July 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Higor Meritão",
+    "Transferred to": "Vila Nova",
+    "Fee": "Undisclosed",
+    "Date": "4 July 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "João Vitor",
+    "Transferred to": "Centro Sportivo Paraibano",
+    "Fee": "Loan return",
+    "Date": "9 July 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Walter Clar",
+    "Transferred to": "Atlante",
+    "Fee": "Free",
+    "Date": "11 July 2026"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "Bruno Leonardo",
+    "Transferred to": "Hatta",
+    "Fee": "Undisclosed",
+    "Date": "29 July 2026"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "Italo",
+    "Transferred to": "Jeonbuk Hyundai Motors",
+    "Fee": "Loan",
+    "Date": "29 July 2026"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "João Bom",
+    "Transferred to": "Felgueiras",
+    "Fee": "Undisclosed",
+    "Date": "1 August 2026"
+   }
+  ],
+  "artilheiros": [],
+  "tecnicos": [],
+  "premios": [],
+  "texto": {
+   "lead": [
+    "The 2026 season is the 54th season in the history of Associação Chapecoense de Futebol and its first season in the Brazilian Série A since 2021 . The club also competed in the Campeonato Catarinense, Copa do Brasil, and Copa Sul-Sudeste."
+   ]
+  }
+ },
+ "COR": {
+  "fonte": "https://en.wikipedia.org/wiki/2026_SC_Corinthians_Paulista_season",
+  "competicoes": [
+   {
+    "Competition": "Série A",
+    "First match": "28 January 2026",
+    "Last match": "2 December 2026",
+    "Starting round": "Matchday 1",
+    "Final position": "12th place",
+    "Record Pld": "38",
+    "Record W": "12",
+    "Record D": "11",
+    "Record L": "15",
+    "Record GF": "47",
+    "Record GA": "44",
+    "Record GD": "3",
+    "Record Win %": "31.58"
+   },
+   {
+    "Competition": "Copa do Brasil",
+    "First match": "21 April 2026",
+    "Last match": "6 August 2026",
+    "Starting round": "Fifth round",
+    "Final position": "Round of 16",
+    "Record Pld": "4",
+    "Record W": "3",
+    "Record D": "0",
+    "Record L": "1",
+    "Record GF": "4",
+    "Record GA": "3",
+    "Record GD": "1",
+    "Record Win %": "75.0"
+   },
+   {
+    "Competition": "Supercopa do Brasil",
+    "First match": "1 February 2026",
+    "Last match": "1 February 2026",
+    "Starting round": "Final",
+    "Final position": "Winners",
+    "Record Pld": "1",
+    "Record W": "1",
+    "Record D": "0",
+    "Record L": "0",
+    "Record GF": "2",
+    "Record GA": "0",
+    "Record GD": "2",
+    "Record Win %": "100.0"
+   },
+   {
+    "Competition": "Campeonato Paulista",
+    "First match": "11 January 2026",
+    "Last match": "28 February 2026",
+    "Starting round": "League phase",
+    "Final position": "Semi-finals",
+    "Record Pld": "10",
+    "Record W": "4",
+    "Record D": "3",
+    "Record L": "3",
+    "Record GF": "11",
+    "Record GA": "8",
+    "Record GD": "3",
+    "Record Win %": "40.0"
+   },
+   {
+    "Competition": "Copa Libertadores",
+    "First match": "9 April 2026",
+    "Last match": "16 September 2026",
+    "Starting round": "Group stage",
+    "Final position": "Quarter-finals",
+    "Record Pld": "10",
+    "Record W": "4",
+    "Record D": "4",
+    "Record L": "2",
+    "Record GF": "10",
+    "Record GA": "6",
+    "Record GD": "4",
+    "Record Win %": "40.0"
+   },
+   {
+    "Competition": "Total",
+    "First match": "Total",
+    "Last match": "Total",
+    "Starting round": "Total",
+    "Final position": "Total",
+    "Record Pld": "63",
+    "Record W": "24",
+    "Record D": "18",
+    "Record L": "21",
+    "Record GF": "74",
+    "Record GA": "61",
+    "Record GD": "13",
+    "Record Win %": "38.1"
+   }
+  ],
+  "contratacoes": [
+   {
+    "#": "20.0",
+    "Position:": "DF",
+    "Player": "Gabriel Paulista",
+    "Transferred from": "Beşiktaş",
+    "Fee": "Free transfer (Rescinded contract)",
+    "Date": "11 January 2026",
+    "Team": "First team"
+   },
+   {
+    "Position:": "DF",
+    "Player": "Diego Palacios",
+    "Transferred from": "Karpaty Lviv",
+    "Fee": "Loan cancelled",
+    "Date": "21 January 2026",
+    "Team": "First team"
+   },
+   {
+    "#": "20.0",
+    "Position:": "DF",
+    "Player": "Pedro Milans",
+    "Transferred from": "Peñarol",
+    "Fee": "Free transfer (End of contract)",
+    "Date": "21 January 2026",
+    "Team": "First team"
+   },
+   {
+    "Position:": "DF",
+    "Player": "Juninho",
+    "Transferred from": "Maxline Vitebsk",
+    "Fee": "Loan cancelled",
+    "Date": "10 February 2026",
+    "Team": "Academy"
+   },
+   {
+    "#": "26.0",
+    "Position:": "DF",
+    "Player": "Fabrizio Angileri",
+    "Transferred from": "Free agent",
+    "Fee": "Free transfer",
+    "Date": "11 February 2026",
+    "Team": "First team"
+   },
+   {
+    "#": "52.0",
+    "Position:": "MF",
+    "Player": "Zakaria Labyad",
+    "Transferred from": "Free agent",
+    "Fee": "Free transfer",
+    "Date": "20 February 2026",
+    "Team": "First team"
+   },
+   {
+    "#": "77.0",
+    "Position:": "MF",
+    "Player": "Jesse Lingard",
+    "Transferred from": "Free agent",
+    "Fee": "Free transfer",
+    "Date": "6 March 2026",
+    "Team": "First team"
+   },
+   {
+    "Position:": "DF",
+    "Player": "Léo Mana",
+    "Transferred from": "Criciúma",
+    "Fee": "End of loan",
+    "Date": "1 August 2026",
+    "Team": "First team"
+   },
+   {
+    "#": "10.0",
+    "Position:": "FW",
+    "Player": "Memphis Depay",
+    "Transferred from": "Free agent",
+    "Fee": "Free transfer",
+    "Date": "18 August 2026",
+    "Team": "First team"
+   }
+  ],
+  "emprestimos_recebidos": [
+   {
+    "#": "23",
+    "Position": "MF",
+    "Player": "Matheus Pereira",
+    "Loaned from": "Fortaleza",
+    "Date": "16 January 2026",
+    "Loan expires": "31 December 2026",
+    "Team": "First team"
+   },
+   {
+    "#": "37",
+    "Position": "FW",
+    "Player": "Kaio César",
+    "Loaned from": "Al-Hilal",
+    "Date": "29 January 2026",
+    "Loan expires": "31 December 2026",
+    "Team": "First team"
+   },
+   {
+    "#": "29",
+    "Position": "MF",
+    "Player": "Allan",
+    "Loaned from": "Flamengo",
+    "Date": "11 February 2026",
+    "Loan expires": "31 December 2026",
+    "Team": "First team"
+   }
+  ],
+  "saidas": [
+   {
+    "#": "50.0",
+    "Position": "GK",
+    "Player": "Cadu",
+    "Transferred to": "Confiança",
+    "Fee": "Free transfer (Rescinded contract)",
+    "Date": "26 December 2025",
+    "Team": "Academy"
+   },
+   {
+    "#": "11.0",
+    "Position": "FW",
+    "Player": "Ángel Romero",
+    "Transferred to": "Boca Juniors",
+    "Fee": "Free transfer (End of contract)",
+    "Date": "1 January 2026",
+    "Team": "First team"
+   },
+   {
+    "#": "26.0",
+    "Position": "DF",
+    "Player": "Fabrizio Angileri",
+    "Transferred to": "Free agent",
+    "Fee": "End of contract",
+    "Date": "1 January 2026",
+    "Team": "First team"
+   },
+   {
+    "Position": "DF",
+    "Player": "Fagner",
+    "Transferred to": "Cruzeiro",
+    "Fee": "Free transfer (Rescinded contract)",
+    "Date": "7 January 2026",
+    "Team": "First team"
+   },
+   {
+    "Position": "GK",
+    "Player": "Arthur Borghi",
+    "Transferred to": "Hellas Verona",
+    "Fee": "Free transfer (Rescinded contract)",
+    "Date": "9 January 2026",
+    "Team": "Academy"
+   },
+   {
+    "#": "22.0",
+    "Position": "FW",
+    "Player": "Héctor Hernández",
+    "Transferred to": "Gil Vicente",
+    "Fee": "Free transfer (Rescinded contract)",
+    "Date": "27 January 2026",
+    "Team": "First team"
+   },
+   {
+    "Position": "DF",
+    "Player": "Fernando Vera",
+    "Transferred to": "Zalaegerszegi TE",
+    "Fee": "Free transfer (Rescinded contract)",
+    "Date": "10 February 2026",
+    "Team": "Academy"
+   },
+   {
+    "Position": "DF",
+    "Player": "Juninho",
+    "Transferred to": "FK IMT",
+    "Fee": "Free transfer (Rescinded contract)",
+    "Date": "10 February 2026",
+    "Team": "Academy"
+   },
+   {
+    "Position": "MF",
+    "Player": "Thomas Lisboa",
+    "Transferred to": "Tartu JK Tammeka",
+    "Fee": "Free transfer (Rescinded contract)",
+    "Date": "20 February 2026",
+    "Team": "Academy"
+   },
+   {
+    "#": "70.0",
+    "Position": "MF",
+    "Player": "José Andrés Martínez",
+    "Transferred to": "Free agent",
+    "Fee": "Rescinded contract",
+    "Date": "24 February 2026",
+    "Team": "First team"
+   },
+   {
+    "Position": "DF",
+    "Player": "Guilherme Gama",
+    "Transferred to": "Athletico Paranaense",
+    "Fee": "Free transfer (Rescinded contract)",
+    "Date": "1 March 2026",
+    "Team": "Academy"
+   },
+   {
+    "Position": "FW",
+    "Player": "Rodrigão",
+    "Transferred to": "Ceará",
+    "Fee": "Free transfer (Rescinded contract)",
+    "Date": "11 June 2026",
+    "Team": "Academy"
+   },
+   {
+    "Position": "DF",
+    "Player": "Denner",
+    "Transferred to": "Chelsea",
+    "Fee": "€10,000,000 (~R$62,400,000)",
+    "Date": "14 July 2026",
+    "Team": "Academy"
+   },
+   {
+    "Position": "MF",
+    "Player": "Yago Gonçalves",
+    "Transferred to": "Camboriú",
+    "Fee": "Free transfer (Rescinded contract)",
+    "Date": "17 July 2026",
+    "Team": "Academy"
+   },
+   {
+    "#": "10.0",
+    "Position": "FW",
+    "Player": "Memphis Depay",
+    "Transferred to": "Free agent",
+    "Fee": "End of contract",
+    "Date": "1 August 2026",
+    "Team": "First team"
+   }
+  ],
+  "artilheiros": [
+   {
+    "Rank": "1",
+    "Player": "Yuri Alberto",
+    "BR": "6",
+    "CB": "1",
+    "SB": "1",
+    "CP": "2",
+    "CL": "1",
+    "Total": "11"
+   },
+   {
+    "Rank": "2",
+    "Player": "Kaio César",
+    "BR": "9",
+    "CB": "0",
+    "SB": "0",
+    "CP": "0",
+    "CL": "1",
+    "Total": "10"
+   },
+   {
+    "Rank": "3",
+    "Player": "Gustavo Henrique",
+    "BR": "4",
+    "CB": "1",
+    "SB": "0",
+    "CP": "1",
+    "CL": "3",
+    "Total": "9"
+   },
+   {
+    "Rank": "4",
+    "Player": "André",
+    "BR": "4",
+    "CB": "0",
+    "SB": "0",
+    "CP": "2",
+    "CL": "0",
+    "Total": "6"
+   },
+   {
+    "Rank": "4",
+    "Player": "Matheus Bidu",
+    "BR": "6",
+    "CB": "0",
+    "SB": "0",
+    "CP": "0",
+    "CL": "0",
+    "Total": "6"
+   },
+   {
+    "Rank": "6",
+    "Player": "Breno Bidon",
+    "BR": "2",
+    "CB": "0",
+    "SB": "0",
+    "CP": "1",
+    "CL": "1",
+    "Total": "4"
+   },
+   {
+    "Rank": "7",
+    "Player": "Rodrigo Garro",
+    "BR": "3",
+    "CB": "0",
+    "SB": "0",
+    "CP": "0",
+    "CL": "0",
+    "Total": "3"
+   },
+   {
+    "Rank": "7",
+    "Player": "Raniele",
+    "BR": "2",
+    "CB": "0",
+    "SB": "0",
+    "CP": "0",
+    "CL": "1",
+    "Total": "3"
+   }
+  ],
+  "tecnicos": [],
+  "premios": [],
+  "texto": {
+   "lead": [
+    "The 2026 season was the 117th season in the history of Sport Club Corinthians Paulista . It covered the period from January 2026 to December 2026. There was a mid-season break due to the 2026 FIFA World Cup in June–July.",
+    "Corinthians was coming off a successful campaign by achieving a national double after winning the Copa do Brasil (fourth overall) and state league (31st overall). The club made its return to the Supercopa do Brasil , as the competition was not held between 1992 and 2019 (a period in which Corinthians won six league titles and three cup titles).",
+    "This season marked the first major change in years at the Brazilian football calendar. The Brasileirão started in January, before the end of the state leagues. The Copa do Brasil was restructured to feature more teams (with all clubs from the Série A joining the competition later than usual), as well as having its final match in a neutral venue. The state leagues also had a major reduction in matchdays to better accommodate the calendar.",
+    "The club held elections in November to determine the new president and deliberative council for the 2027–2029 term."
+   ],
+   "Board and management changes": [
+    "On 23 December 2025, the club announced the resignation of football executive director Fabinho Soldado via a mutual agreement. He was in charge of the position since January 2024. Four days later, then CEO of Fortaleza Marcelo Paz was announced as his substitute.",
+    "On 13 April, Júlio César (who previously joined the club's youth squad as a goalkeeper in 2002 and played for the club between 2005 and 2014) was announced as the new football manager. He will work alongside Paz to integrate the athletes and technical staff with the executive portion of the football department.",
+    "On 20 October, Paz was sacked from his position. The decision was made considering the recurring poor performances and the torcidas organizadas (mainly Gaviões da Fiel ) pressure. Júlio César will take charge of his duties in an interim manner until the end of the season."
+   ],
+   "Financial crisis, Public Prosecutor's Office investigation and judicial intervention request": [
+    "In July 2025, the Public Prosecutor's Office of São Paulo (MPSP) formally charged former club president Augusto Melo, along with former directors and businessmen, with criminal association, money laundering, and qualified theft over a R$1.4 million payment to a suspected shell intermediary in the VaideBet sponsorship deal. The outcome was Melo's impeachment being approved in August and then current vice-president Osmar Stabile being elected on 25 August 2025.",
+    "In November 2025, criminal prosecutor Cassio Roberto Conserino submitted a representation to the Public Assets and Social Justice division listing 25 grounds for judicial intervention. Consequently, on 5 December 2025, prosecutor Luiz Ambra Neto opened a confidential civil inquiry into reckless management, rising debt, FIFA transfer bans, misappropriation of club materials, and irregular corporate credit card expenses.",
+    "Throughout 2026, parallel criminal proceedings resulted in former presidents Andrés Sánchez , Duílio Monteiro Alves, and Augusto Melo, as well as vice-president Armando Mendonça, becoming defendants on charges including embezzlement and money laundering. Incumbent president Osmar Stabile was also indicted regarding private security expenses, though the court rejected the charges against him.",
+    "Between August and October 2026, the civil inquiry surpassed 3,000 pages and compiled over ten testimonies, focusing on financial mismanagement, structural governance failures, and harmful contracts, while the club failed to finalize a proposed Conduct Adjustment Term (TAC). On 16–17 November 2026, facing a severe cash flow shortage and defaulting on an installment of its Centralized Enforcement Regime (RCE), Corinthians filed for a 60-day precautionary injunction to suspend debt executions and mediate with creditors, formally acknowledging a total debt of approximately R$2.8 billion.",
+    "On 23 November, the MPSP filed a 112-page public civil action at the Tatuapé Civil Court requesting an injunction to immediately remove president Osmar Stabile and his vice-presidents, appoint an independent three-member intervention committee for an initial three-month period, and mandate statutory reforms — without suspending the football department or the club's presidential election scheduled for 28 November. On 24 November, the club issued an official statement questioning the timing of the filing just days before the election and confirming that the current administration would remain in office pending a judicial ruling.",
+    "On 26 November, judge Tamara Hochgreb Matos of the 1st Civil Court of Tatuapé denied the MPSP's request for immediate judicial intervention and the removal of Stabile and vice-president Armando Mendonça, postponing a final decision until after the 28 November presidential election. While acknowledging the gravity of the club's financial situation, the judge cited the impending election, the principle of minimal interference in sports organizations, and ongoing debt oversight by São Paulo's 2nd Bankruptcy Court. However, the judge granted a precautionary injunction requiring the club to preserve all administrative and election records, prohibiting the anticipation of revenues beyond 31 December 2026, and mandating prior judicial notice for loans, asset sales, or contracts exceeding R$5 million.",
+    "On 30 November, Judge Henrique Inoue of São Paulo's 2nd Bankruptcy and Judicial Reorganization Court partially granted Corinthians' precautionary injunction request, suspending debt executions totaling approximately R$862.5 million for 60 days to facilitate court-supervised mediation with around 250 creditors. The ruling also temporarily suspended player registration sanctions imposed by the Brazilian Football Confederation 's National Chamber of Dispute Resolution (CNRD), though the court denied requests to lift FIFA transfer bans (over debts to Philadelphia Union and FC Midtjylland ) and to preserve a defaulted federal tax settlement with the National Treasury."
+   ],
+   "Presidential election": [
+    "Following the impeachment and permanent removal of president Augusto Melo in August 2025, an indirect election held by the Deliberative Council appointed Osmar Stabile to serve an interim mandate through December 2026. Stabile opted not to run for a full term in order to focus on financial restructuring and debt negotiations with Caixa Econômica Federal regarding the Neo Química Arena .",
+    "On 31 August 2026, the club's electoral commission scheduled the general assembly for 28 November 2026, at the Parque São Jorge headquarters to elect the president, two vice-presidents, and 200 Deliberative Council members (plus 50 alternates) for the 2027–2029 triennium. Approximately 4,000 eligible club members — meeting the requirements of at least five years of uninterrupted membership, good financial standing, and facial biometric registration, excluding Fiel Torcedor supporter-program members— were cleared to vote.",
+    "In the lead-up to the vote, challenges seeking to disqualify Castro and Santoro were rejected by the Deliberative Council, while Janikian's candidacy was reinstated on appeal by the electoral commission after a prior judicial conviction was overturned. Campaign debates centered on restructuring the club's R$2.8 billion debt, settling the Neo Química Arena financing, bylaw reforms (which had previously been blocked twice in court by life councilors), and potential governance models such as a Sociedade Anônima do Futebol (SAF) or the supporter-led SAFiel initiative.",
+    "The election took place on 28 November, at Parque São Jorge , drawing 2,501 voters — a relatively low turnout among the roughly 10,000 eligible club members. Janikian ( Corinthians de Verdade ticket), alongside vice-presidents Antônio Jorge Rachid Júnior and Simone Martins dos Anjos, was elected president for the 2027–2029 term with 971 votes (39.84% of valid votes), defeating Santoro (694), Mendes (473), Castro (227), and Schiavenato (72), with 39 blank and 25 invalid ballots. Janikian, who campaigned on cost reductions, contract reviews, a spending cap, and preserving the club's non-profit association model against conversion into a SAF, is scheduled to take office on 4 January.",
+    "Janikian's candidacy and election generated significant controversy among club members, opposition figures, and supporters over his legal history, unpaid debts to the club, and ties to traditional political factions. In July 2026, the Santa Catarina Court of Justice (TJ-SC) convicted Janikian in the second instance for crimes against the tax order involving R$5.6 million in unpaid state taxes (ICMS), sentencing him to three years, one month, and 15 days in an open regime. Based on Brazil's General Sports Law and Clean Slate rules, the club's Electoral Commission initially barred his candidacy in late October following disqualification requests from club members. However, after the TJ-SC's 5th Criminal Chamber unanimously annulled the virtual appellate ruling due to a procedural notification error—restoring his prior first-instance acquittal pending a new in-person appeal hearing—the Electoral Commission and Deliberative Council president Romeu Tuma Júnior overturned the ban and reinstated him on the ballot. During the campaign, media reports also revealed that Janikian owed Corinthians R$620,000 for the rental and catering services of a VIP box at the Neo Química Arena between 2021 and 2023, while a televised debate on November 27 was marked by a backstage altercation after Janikian accused an opposing vice-presidential candidate of tax evasion.",
+    "Additionally, opponents and supporters questioned his historical association with Renovação e Transparência , the political group led by former president Andrés Sanchez that governed Corinthians from 2007 to 2023—an era widely criticized for accumulating much of the club's debt and whose former leaders became defendants in the 2026 Public Prosecutor's Office criminal investigations. Janikian had served as football director for roughly three months in 2015 during the Renovação e Transparência administration of president Roberto de Andrade, leaving amid internal friction and public criticism. During the 2026 campaign, he sought to distance himself from the faction, stating that his 2015 appointment stemmed from a personal relationship rather than political alignment, noting that he had voted in favor of Sanchez's expulsion from the club, and pledging complete independence from traditional political groups. In the concurrent Deliberative Council vote, the Renovação e Transparência slate also secured seats, placing eighth among elected slates with 141 votes."
+   ],
+   "Squad": [
+    "Note: Flags indicate national team as defined under FIFA eligibility rules ; some limited exceptions apply. Players may hold more than one non-FIFA nationality."
+   ],
+   "Managerial changes": [
+    "On 5 April, Dorival Júnior was fired right after a 1–0 home defeat against Internacional , which extended the club's winless run to nine matches.",
+    "The following day, Fernando Diniz was announced as the club's new manager. He previously played for the club as a midfielder between 1997 and 1998. On 7 October, Diniz was sacked after a 2–1 away loss to Internacional, which marked the club's seventh loss in a row in the Brasileirão and also extended the winless streak to eight matches, following the club's elimination at the quarterfinals of the Libertadores on 16 September. The club's current U-20 coach William Batista was announced as the caretaker for their next training sessions and the next match against Palmeiras on 11 October.",
+    "On 11 October, former Netherlands international footballer Clarence Seedorf was announced as the club's new manager. Due to a delay in his registration, Seedorf wasn't able to coach the team against Vitória on 19 October (with assistant manager Leonardo Porto filling in) and only made his official debut on 24 October against Vasco da Gama ."
+   ],
+   "Disciplinary record": [
+    "Source: Only competitive matches Ordered by , and = Number of bookings ; = Number of sending offs after a second yellow card; = Number of sending offs by a direct red card."
+   ],
+   "Campeonato Paulista": [
+    "The 2026 Campeonato Paulista was the first edition to feature the single-league format , which replaced the group format used until the previous season. The 16 teams were divided in four pots of 4 teams (Corinthians was in pot A). Each team played eight matches, four at home and four away, against eight different opponents (all teams in pot A faced each other, then two teams of pot B and C each, and then one team from pot D), with all 16 teams ranked in a single league table. The top eight teams qualified for the quarterfinals. The two overall worst teams were relegated."
+   ]
+  }
+ },
+ "CTB": {
+  "fonte": "https://en.wikipedia.org/wiki/2026_Coritiba_Foot_Ball_Club_season",
+  "competicoes": [
+   {
+    "Competition": "Campeonato Brasileiro Série A",
+    "First match": "28 January 2026",
+    "Starting round": "Matchday 1",
+    "Record Pld": "36",
+    "Record W": "12",
+    "Record D": "9",
+    "Record L": "15",
+    "Record GF": "41",
+    "Record GA": "52",
+    "Record GD": "−11",
+    "Record Win %": "033.33"
+   },
+   {
+    "Competition": "Campeonato Paranaense",
+    "First match": "7 January 2026",
+    "Last match": "21 February 2026",
+    "Record Pld": "0",
+    "Record W": "0",
+    "Record D": "0",
+    "Record L": "0",
+    "Record GF": "0",
+    "Record GA": "0",
+    "Record GD": "+0",
+    "Record Win %": "—"
+   },
+   {
+    "Competition": "Copa do Brasil",
+    "First match": "22 April 2026",
+    "Last match": "13 May 2026",
+    "Starting round": "Fifth round",
+    "Final position": "Fifth round",
+    "Record Pld": "2",
+    "Record W": "0",
+    "Record D": "1",
+    "Record L": "1",
+    "Record GF": "0",
+    "Record GA": "2",
+    "Record GD": "−2",
+    "Record Win %": "000.00"
+   },
+   {
+    "Competition": "Total",
+    "First match": "Total",
+    "Last match": "Total",
+    "Starting round": "Total",
+    "Final position": "Total",
+    "Record Pld": "38",
+    "Record W": "12",
+    "Record D": "10",
+    "Record L": "16",
+    "Record GF": "41",
+    "Record GA": "54",
+    "Record GD": "−13",
+    "Record Win %": "031.58"
+   }
+  ],
+  "contratacoes": [
+   {
+    "Pos.": "MF",
+    "Player": "Wallisson",
+    "Transferred from": "Moreirense",
+    "Date": "6 December 2025"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "Pedro Rocha",
+    "Transferred from": "Remo",
+    "Date": "11 December 2025"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Willian Oliveira",
+    "Transferred from": "Vitória",
+    "Date": "13 December 2025"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "Tinga",
+    "Transferred from": "Fortaleza",
+    "Date": "23 December 2025"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "Maicon",
+    "Transferred from": "Vasco da Gama",
+    "Fee": "Free",
+    "Date": "4 January 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Gustavo",
+    "Transferred from": "Shabab Al Ahli",
+    "Fee": "Undisclosed",
+    "Date": "7 January 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Joaquín Lavega",
+    "Transferred from": "Fluminense",
+    "Fee": "Loan",
+    "Date": "8 January 2026"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "Thiago Santos",
+    "Transferred from": "Fluminense",
+    "Date": "10 January 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Breno Lopes",
+    "Transferred from": "Fortaleza",
+    "Fee": "R$15 million",
+    "Date": "15 January 2026"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "Felipe Jonatan",
+    "Transferred from": "Fortaleza",
+    "Fee": "Free",
+    "Date": "16 February 2026"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "Renato Marques",
+    "Transferred from": "Mirassol",
+    "Fee": "Loan",
+    "Date": "25 March 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Brian Ocampo",
+    "Transferred from": "Cádiz",
+    "Fee": "Free",
+    "Date": "3 July 2026"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "Rodrigo Gelado",
+    "Transferred from": "Athletic Club",
+    "Fee": "Loan return",
+    "Date": "3 September 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Nicolás Fonseca",
+    "Transferred from": "Club León",
+    "Fee": "Loan",
+    "Date": "10 September 2026"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "Fabricio Bustos",
+    "Transferred from": "River Plate",
+    "Fee": "Free",
+    "Date": "16 September 2026"
+   }
+  ],
+  "emprestimos_recebidos": [],
+  "saidas": [
+   {
+    "Pos.": "FW",
+    "Player": "Dellatorre",
+    "Transferred to": "Vila Nova",
+    "Fee": "Free",
+    "Date": "3 December 2025"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Everaldo",
+    "Transferred to": "Santa Cruz",
+    "Date": "4 December 2025"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Nicolas Careca",
+    "Transferred to": "Novorizontino",
+    "Fee": "Undisclosed",
+    "Date": "25 December 2025"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "Gustavo Coutinho",
+    "Transferred to": "Sport Recife",
+    "Fee": "Loan return",
+    "Date": "31 December 2025"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Filipe Machado",
+    "Transferred to": "Vitória",
+    "Fee": "Loan return",
+    "Date": "31 December 2025"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "Alex Silva",
+    "Transferred to": "Ceará",
+    "Fee": "Free",
+    "Date": "1 January 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Geovane",
+    "Transferred to": "Atlético Goianiense",
+    "Fee": "Free",
+    "Date": "1 January 2026"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "Zeca",
+    "Transferred to": "Athletic Club",
+    "Fee": "Free",
+    "Date": "13 January 2026"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "Guilherme Aquino",
+    "Transferred to": "Avaí",
+    "Fee": "Loan",
+    "Date": "20 January 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Carlos de Pena",
+    "Transferred to": "Sport Recife",
+    "Fee": "Free",
+    "Date": "26 January 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Clayson",
+    "Transferred to": "Sport Recife",
+    "Fee": "Free",
+    "Date": "29 January 2026"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "Iury Castilho",
+    "Transferred to": "Sport Recife",
+    "Fee": "Loan",
+    "Date": "30 January 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Jean Gabriel",
+    "Transferred to": "Figueirense",
+    "Fee": "Loan",
+    "Date": "24 March 2026"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "Felipe Guimarães",
+    "Transferred to": "Atlético Goianiense",
+    "Fee": "Loan",
+    "Date": "27 March 2026"
+   },
+   {
+    "Pos.": "GK",
+    "Player": "Gabriel Leite",
+    "Fee": "End of contract",
+    "Date": "1 July 2026"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "Iury Castilho",
+    "Transferred to": "Albirex Niigata",
+    "Fee": "Loan",
+    "Date": "1 August 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Wallisson",
+    "Transferred to": "Mirassol",
+    "Fee": "Undisclosed",
+    "Date": "1 August 2026"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "João Almeida",
+    "Transferred to": "Le Mans",
+    "Fee": "Loan",
+    "Date": "7 September 2026"
+   }
+  ],
+  "artilheiros": [],
+  "tecnicos": [],
+  "premios": [],
+  "texto": {
+   "lead": [
+    "During its 117th season in 2026, Coritiba Foot Ball Club returns to the Campeonato Brasileiro Série A for the first time since 2023 and also competes in the Campeonato Paranaense and the Copa do Brasil."
+   ],
+   "Campeonato Brasileiro Série A": [
+    "The competition schedule was released on 16 December 2025."
+   ]
+  }
+ },
+ "CRU": {
+  "fonte": "https://en.wikipedia.org/wiki/2026_Cruzeiro_Esporte_Clube_season",
+  "competicoes": [
+   {
+    "Competition": "Campeonato Mineiro",
+    "First match": "10 January",
+    "Last match": "8 March",
+    "Starting round": "First stage",
+    "Final position": "Winners",
+    "Record Pld": "11",
+    "Record W": "8",
+    "Record D": "0",
+    "Record L": "3",
+    "Record GF": "18",
+    "Record GA": "8",
+    "Record GD": "10",
+    "Record Win %": "72.73"
+   },
+   {
+    "Competition": "Copa do Brasil",
+    "First match": "22 April",
+    "Last match": "1 September",
+    "Starting round": "Fifth round",
+    "Final position": "Quarter-finals",
+    "Record Pld": "6",
+    "Record W": "2",
+    "Record D": "3",
+    "Record L": "1",
+    "Record GF": "7",
+    "Record GA": "5",
+    "Record GD": "2",
+    "Record Win %": "33.33"
+   },
+   {
+    "Competition": "Copa Libertadores",
+    "First match": "7 April",
+    "Last match": "19 August",
+    "Starting round": "Group stage",
+    "Final position": "Round of 16",
+    "Record Pld": "8",
+    "Record W": "3",
+    "Record D": "3",
+    "Record L": "2",
+    "Record GF": "10",
+    "Record GA": "6",
+    "Record GD": "4",
+    "Record Win %": "37.5"
+   },
+   {
+    "Competition": "Campeonato Brasileiro Série A",
+    "First match": "29 January",
+    "Last match": "2 December",
+    "Starting round": "Matchday 1",
+    "Final position": "TBD",
+    "Record Pld": "33",
+    "Record W": "17",
+    "Record D": "6",
+    "Record L": "10",
+    "Record GF": "52",
+    "Record GA": "46",
+    "Record GD": "6",
+    "Record Win %": "51.52"
+   },
+   {
+    "Competition": "Total",
+    "First match": "Total",
+    "Last match": "Total",
+    "Starting round": "Total",
+    "Final position": "Total",
+    "Record Pld": "58",
+    "Record W": "30",
+    "Record D": "12",
+    "Record L": "16",
+    "Record GF": "87",
+    "Record GA": "65",
+    "Record GD": "22",
+    "Record Win %": "51.72"
+   }
+  ],
+  "contratacoes": [],
+  "emprestimos_recebidos": [],
+  "saidas": [],
+  "artilheiros": [],
+  "tecnicos": [],
+  "premios": [],
+  "texto": {
+   "lead": [
+    "The 2026 season is the 106th in the Cruzeiro Esporte Clube' s existence.",
+    "Along with the Campeonato Brasileiro Série A , the club also compete in the Campeonato Mineiro , in the Copa do Brasil and in the Copa Libertadores ."
+   ],
+   "Current squad": [
+    "Note: Flags indicate national team as defined under FIFA eligibility rules ; some limited exceptions apply. Players may hold more than one non-FIFA nationality."
+   ],
+   "Youth team": [
+    "Note: Flags indicate national team as defined under FIFA eligibility rules ; some limited exceptions apply. Players may hold more than one non-FIFA nationality."
+   ],
+   "Other players under contract": [
+    "Note: Flags indicate national team as defined under FIFA eligibility rules ; some limited exceptions apply. Players may hold more than one non-FIFA nationality."
+   ],
+   "Out on loan": [
+    "Note: Flags indicate national team as defined under FIFA eligibility rules ; some limited exceptions apply. Players may hold more than one non-FIFA nationality."
+   ]
+  }
+ },
+ "FLA": {
+  "fonte": "https://en.wikipedia.org/wiki/2026_CR_Flamengo_season",
+  "competicoes": [
+   {
+    "Competition": "Série A",
+    "First match": "28 January 2026",
+    "Last match": "2 December 2026",
+    "Starting round": "Matchday 1",
+    "Final position": "Winner",
+    "Record Pld": "36",
+    "Record W": "24",
+    "Record D": "8",
+    "Record L": "4",
+    "Record GF": "74",
+    "Record GA": "31",
+    "Record GD": "+43",
+    "Record Win %": "66.67"
+   },
+   {
+    "Competition": "Copa do Brasil",
+    "First match": "22 April 2026",
+    "Last match": "14 May 2026",
+    "Starting round": "Fifth round",
+    "Final position": "Fifth round",
+    "Record Pld": "2",
+    "Record W": "1",
+    "Record D": "0",
+    "Record L": "1",
+    "Record GF": "2",
+    "Record GA": "3",
+    "Record GD": "−1",
+    "Record Win %": "50.0"
+   },
+   {
+    "Competition": "Campeonato Carioca",
+    "First match": "11 January 2026",
+    "Last match": "8 March 2026",
+    "Starting round": "Group stage",
+    "Final position": "Winners",
+    "Record Pld": "10",
+    "Record W": "5",
+    "Record D": "2",
+    "Record L": "3",
+    "Record GF": "24",
+    "Record GA": "10",
+    "Record GD": "+14",
+    "Record Win %": "50.0"
+   },
+   {
+    "Competition": "Copa Libertadores",
+    "First match": "8 April 2026",
+    "Last match": "22 October 2026",
+    "Starting round": "Group stage",
+    "Final position": "Semi-finals",
+    "Record Pld": "12",
+    "Record W": "7",
+    "Record D": "5",
+    "Record L": "0",
+    "Record GF": "20",
+    "Record GA": "5",
+    "Record GD": "+15",
+    "Record Win %": "58.33"
+   },
+   {
+    "Competition": "Supercopa do Brasil",
+    "First match": "1 February 2026",
+    "Last match": "1 February 2026",
+    "Starting round": "Final",
+    "Final position": "Runners-up",
+    "Record Pld": "1",
+    "Record W": "0",
+    "Record D": "0",
+    "Record L": "1",
+    "Record GF": "0",
+    "Record GA": "2",
+    "Record GD": "−2",
+    "Record Win %": "0.0"
+   },
+   {
+    "Competition": "Recopa Sudamericana",
+    "First match": "19 February 2026",
+    "Last match": "26 February 2026",
+    "Starting round": "Final",
+    "Final position": "Runners-up",
+    "Record Pld": "2",
+    "Record W": "0",
+    "Record D": "0",
+    "Record L": "2",
+    "Record GF": "2",
+    "Record GA": "4",
+    "Record GD": "−2",
+    "Record Win %": "0.0"
+   },
+   {
+    "Competition": "Total",
+    "First match": "Total",
+    "Last match": "Total",
+    "Starting round": "Total",
+    "Final position": "Total",
+    "Record Pld": "63",
+    "Record W": "37",
+    "Record D": "15",
+    "Record L": "11",
+    "Record GF": "122",
+    "Record GA": "55",
+    "Record GD": "+67",
+    "Record Win %": "58.73"
+   }
+  ],
+  "contratacoes": [
+   {
+    "Pos.": "DF",
+    "Player": "Vitão",
+    "Transferred from": "Internacional",
+    "Fee": "R$66.9m / €10.2m",
+    "Date": "1 January 2026",
+    "Team": "First team"
+   },
+   {
+    "Pos.": "GK",
+    "Player": "Andrew",
+    "Transferred from": "Gil Vicente",
+    "Fee": "R$9.4m / €1.5m",
+    "Date": "15 January 2026",
+    "Team": "First team"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Lucas Paquetá",
+    "Transferred from": "West Ham United",
+    "Fee": "R$262.1m / €42.0m",
+    "Date": "30 January 2026",
+    "Team": "First team"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "Ramires",
+    "Transferred from": "Mirassol",
+    "Fee": "Free",
+    "Date": "3 February 2026",
+    "Team": "Youth team"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "Josmar",
+    "Transferred from": "Avaí",
+    "Fee": "Free",
+    "Date": "3 February 2026",
+    "Team": "Youth team"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Rayan Lucas",
+    "Transferred from": "Sporting",
+    "Fee": "Loan return",
+    "Date": "1 July 2026",
+    "Team": "First team"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "Lorran",
+    "Transferred from": "Pisa SC",
+    "Fee": "Loan return",
+    "Date": "1 July 2026",
+    "Team": "First team"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Andrew Nathan",
+    "Transferred from": "Bahia",
+    "Fee": "Free",
+    "Date": "15 July 2026",
+    "Team": "Youth team"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "Anthony Valencia",
+    "Transferred from": "Royal Antwerp",
+    "Fee": "R$29.9m / €5.0m",
+    "Date": "1 September 2026",
+    "Team": "First team"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "Joaquín Freitas",
+    "Transferred from": "River Plate",
+    "Fee": "R$35.9m / €6.0m",
+    "Date": "1 September 2026",
+    "Team": "First team"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "Matías Viña",
+    "Transferred from": "River Plate",
+    "Fee": "Loan return",
+    "Date": "11 September 2026",
+    "Team": "First team"
+   },
+   {
+    "Pos.": "Total",
+    "Player": "Total",
+    "Transferred from": "Total",
+    "Fee": "R$404.2m / €64.7m"
+   }
+  ],
+  "emprestimos_recebidos": [
+   {
+    "Pos.": "DF",
+    "Player": "Ernest Muñoz",
+    "Loaned from": "Portuguesa",
+    "Fee": "Free",
+    "Start": "3 February 2026",
+    "End": "31 December 2026",
+    "Team": "Youth team"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Juan Sayago",
+    "Loaned from": "River Plate",
+    "Fee": "Free",
+    "Start": "12 February 2026",
+    "End": "31 December 2026",
+    "Team": "Youth team"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Diego Reyes",
+    "Loaned from": "Club América",
+    "Fee": "Free",
+    "Start": "4 March 2026",
+    "End": "31 December 2026",
+    "Team": "Youth team"
+   },
+   {
+    "Pos.": "Total",
+    "Player": "Total",
+    "Loaned from": "Total",
+    "Fee": "R$0m / €0m"
+   }
+  ],
+  "saidas": [
+   {
+    "Pos.": "FW",
+    "Player": "Petterson Novaes",
+    "Transferred to": "Free agent",
+    "Fee": "Released",
+    "Date": "15 December 2025",
+    "Team": "First team"
+   },
+   {
+    "Pos.": "GK",
+    "Player": "Matheus Cunha",
+    "Transferred to": "Cruzeiro",
+    "Fee": "End of contract",
+    "Date": "1 January 2026",
+    "Team": "First team"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "Cleiton",
+    "Transferred to": "VfL Wolfsburg",
+    "Fee": "End of contract",
+    "Date": "1 January 2026",
+    "Team": "First team"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "Pablo",
+    "Transferred to": "São Bernardo",
+    "Fee": "End of contract",
+    "Date": "1 January 2026",
+    "Team": "First team"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "Pedro Leão",
+    "Transferred to": "Orlando City",
+    "Fee": "Free",
+    "Date": "1 January 2026",
+    "Team": "Youth team"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "Juninho",
+    "Transferred to": "Pumas UNAM",
+    "Fee": "R$32.3m / €5.0m",
+    "Date": "1 January 2026",
+    "Team": "First team"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Victor Hugo",
+    "Transferred to": "Atlético Mineiro",
+    "Fee": "R$13.4m / €2.2m",
+    "Date": "18 January 2026",
+    "Team": "First team"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "Michael",
+    "Transferred to": "Free agent",
+    "Fee": "Released",
+    "Date": "30 January 2026",
+    "Team": "First team"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "Iago Teodoro",
+    "Transferred to": "Orlando City",
+    "Fee": "R$7.3m / €1.2m",
+    "Date": "7 February 2026",
+    "Team": "First team"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "Ryan Roberto",
+    "Transferred to": "Shakhtar Donetsk",
+    "Fee": "R$56.0m / €9.5m",
+    "Date": "1 July 2026",
+    "Team": "First team"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "João Pedro Da Mata",
+    "Transferred to": "Konyaspor",
+    "Fee": "R$1.5m / €0.26m",
+    "Date": "11 July 2026",
+    "Team": "Youth team"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Rayan Lucas",
+    "Transferred to": "Alverca",
+    "Fee": "Free",
+    "Date": "8 August 2026",
+    "Team": "First team"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "Gonzalo Plata",
+    "Transferred to": "Dynamo Moscow",
+    "Fee": "R$60.2m / €10.0m",
+    "Date": "28 August 2026",
+    "Team": "First team"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "Wallace Yan",
+    "Transferred to": "Red Bull Bragantino",
+    "Fee": "R$36.1m / €6.0m",
+    "Date": "2 September 2026",
+    "Team": "First team"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "Guilherme Gomes",
+    "Transferred to": "Gil Vicente",
+    "Fee": "R$2.4m / €0.4m",
+    "Date": "2 September 2026",
+    "Team": "First team"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "Everton",
+    "Transferred to": "Santos",
+    "Fee": "Free",
+    "Date": "9 September 2026",
+    "Team": "First team"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "Lorran",
+    "Transferred to": "Sharjah",
+    "Fee": "R$7.7m / €1.3m",
+    "Date": "18 September 2026",
+    "Team": "First team"
+   },
+   {
+    "Pos.": "Total",
+    "Player": "Total",
+    "Transferred to": "Total",
+    "Fee": "R$156.7m / €25.86m"
+   }
+  ],
+  "artilheiros": [
+   {
+    "Rank": "1",
+    "Pos.": "FW",
+    "No.": "9",
+    "Player": "Pedro",
+    "Série A": "20",
+    "Copa do Brasil": "1",
+    "Libertadores": "2",
+    "Carioca": "6",
+    "Other": "0",
+    "Total": "29"
+   },
+   {
+    "Rank": "2",
+    "Pos.": "FW",
+    "No.": "16",
+    "Player": "Samuel Lino",
+    "Série A": "12",
+    "Copa do Brasil": "0",
+    "Libertadores": "1",
+    "Carioca": "2",
+    "Other": "0",
+    "Total": "15"
+   },
+   {
+    "Rank": "3",
+    "Pos.": "MF",
+    "No.": "20",
+    "Player": "Lucas Paquetá",
+    "Série A": "7",
+    "Copa do Brasil": "–",
+    "Libertadores": "3",
+    "Carioca": "3",
+    "Other": "0",
+    "Total": "13"
+   },
+   {
+    "Rank": "4",
+    "Pos.": "MF",
+    "No.": "10",
+    "Player": "Giorgian de Arrascaeta",
+    "Série A": "4",
+    "Copa do Brasil": "0",
+    "Libertadores": "4",
+    "Carioca": "1",
+    "Other": "1",
+    "Total": "10"
+   },
+   {
+    "Rank": "5",
+    "Pos.": "FW",
+    "No.": "27",
+    "Player": "Bruno Henrique",
+    "Série A": "2",
+    "Copa do Brasil": "0",
+    "Libertadores": "5",
+    "Carioca": "2",
+    "Other": "0",
+    "Total": "9"
+   },
+   {
+    "Rank": "6",
+    "Pos.": "MF",
+    "No.": "15",
+    "Player": "Jorge Carrascal",
+    "Série A": "7",
+    "Copa do Brasil": "0",
+    "Libertadores": "0",
+    "Carioca": "1",
+    "Other": "0",
+    "Total": "8"
+   },
+   {
+    "Rank": "7",
+    "Pos.": "FW",
+    "No.": "7",
+    "Player": "Luiz Araújo",
+    "Série A": "2",
+    "Copa do Brasil": "0",
+    "Libertadores": "1",
+    "Carioca": "1",
+    "Other": "0",
+    "Total": "4"
+   },
+   {
+    "Rank": "7",
+    "Pos.": "MF",
+    "No.": "21",
+    "Player": "Jorginho",
+    "Série A": "3",
+    "Copa do Brasil": "0",
+    "Libertadores": "0",
+    "Carioca": "0",
+    "Other": "1",
+    "Total": "4"
+   }
+  ],
+  "tecnicos": [
+   {
+    "Name": "Filipe Luís",
+    "Nat": "Brazil",
+    "Record G": "12.0",
+    "Record W": "6.0",
+    "Record D": "1.0",
+    "Record L": "5.0",
+    "Record GF": "28.0",
+    "Record GA": "14.0",
+    "Record GD": "+14",
+    "Record Win %": "50.0"
+   },
+   {
+    "Name": "Leonardo Jardim",
+    "Nat": "Portugal",
+    "Record G": "46.0",
+    "Record W": "30.0",
+    "Record D": "12.0",
+    "Record L": "4.0",
+    "Record GF": "89.0",
+    "Record GA": "33.0",
+    "Record GD": "+56",
+    "Record Win %": "65.22"
+   },
+   {
+    "Name": "Bruno Pivetti (interim)",
+    "Nat": "Brazil",
+    "Record G": "3.0",
+    "Record W": "0.0",
+    "Record D": "1.0",
+    "Record L": "2.0",
+    "Record GF": "2.0",
+    "Record GA": "6.0",
+    "Record GD": "−4",
+    "Record Win %": "0.0"
+   },
+   {
+    "Name": "Total",
+    "Nat": "Total",
+    "Record G": "61.0",
+    "Record W": "36.0",
+    "Record D": "14.0",
+    "Record L": "11.0",
+    "Record GF": "119.0",
+    "Record GA": "53.0",
+    "Record GD": "+66",
+    "Record Win %": "59.02"
+   }
+  ],
+  "premios": [],
+  "texto": {
+   "lead": [
+    "The 2026 season is Clube de Regatas do Flamengo's 131st year of existence, their 115th football season, and their 56th in the Campeonato Brasileiro Série A , having never been relegated from the top division. In addition to the 2026 Campeonato Brasileiro Série A , Flamengo also compete in the 2026 Supercopa do Brasil , 2026 Recopa Sudamericana , 2026 CONMEBOL Copa Libertadores , 2026 Copa do Brasil , and the 2026 Campeonato Carioca , the top tier of Rio de Janeiro's state football."
+   ],
+   "Supercopa do Brasil": [
+    "Flamengo qualified for the 2026 Supercopa do Brasil by winning the Série A ."
+   ],
+   "Recopa Sudamericana": [
+    "Flamengo qualified for the 2026 Recopa Sudamericana by winning the 2025 Copa Libertadores ."
+   ],
+   "Copa Libertadores": [
+    "The draw for the group stage was held on 19 March 2026 on the CONMEBOL headquarters in Luque , Paraguay .",
+    "The draw for the round of 16 was held on 29 May 2026."
+   ],
+   "Roster": [
+    "List of currently full members of the professional team, youth players are also often used. Ages on 31 December 2026."
+   ],
+   "Appearances": [
+    "Players in italics have left the club before the end of the season. † Denotes two way player, available to play for youth and professional team."
+   ],
+   "National Team statistics": [
+    "Appearances and goals while playing for Flamengo , includes only FIFA matches."
+   ],
+   "Attendance": [
+    "Includes all competition home matches in the 2026 season. Attendances recorded represent actual gate attendance, not paid attendance."
+   ]
+  }
+ },
+ "FLU": {
+  "fonte": "https://en.wikipedia.org/wiki/2026_Fluminense_FC_season",
+  "competicoes": [
+   {
+    "Competition": "Campeonato Brasileiro Série A",
+    "First match": "28 January 2026",
+    "Starting round": "Matchday 1",
+    "Record Pld": "35",
+    "Record W": "17",
+    "Record D": "9",
+    "Record L": "9",
+    "Record GF": "56",
+    "Record GA": "42",
+    "Record GD": "+14",
+    "Record Win %": "48.57"
+   },
+   {
+    "Competition": "Campeonato Carioca",
+    "First match": "14 January 2026",
+    "Last match": "8 March 2026",
+    "Starting round": "League Phase",
+    "Final position": "Runner-up",
+    "Record Pld": "10",
+    "Record W": "7",
+    "Record D": "2",
+    "Record L": "1",
+    "Record GF": "14",
+    "Record GA": "7",
+    "Record GD": "+7",
+    "Record Win %": "70.0"
+   },
+   {
+    "Competition": "Copa do Brasil",
+    "First match": "23 April 2026",
+    "Last match": "6 August 2026",
+    "Starting round": "Fifth Round",
+    "Final position": "Round of 16",
+    "Record Pld": "4",
+    "Record W": "1",
+    "Record D": "2",
+    "Record L": "1",
+    "Record GF": "3",
+    "Record GA": "4",
+    "Record GD": "−1",
+    "Record Win %": "25.0"
+   },
+   {
+    "Competition": "Copa Libertadores",
+    "First match": "7 April 2026",
+    "Last match": "21 October 2026",
+    "Starting round": "Group Stage",
+    "Final position": "Semi-finals",
+    "Record Pld": "12",
+    "Record W": "4",
+    "Record D": "4",
+    "Record L": "4",
+    "Record GF": "12",
+    "Record GA": "11",
+    "Record GD": "+1",
+    "Record Win %": "33.33"
+   },
+   {
+    "Competition": "Total",
+    "First match": "Total",
+    "Last match": "Total",
+    "Starting round": "Total",
+    "Final position": "Total",
+    "Record Pld": "61",
+    "Record W": "29",
+    "Record D": "17",
+    "Record L": "15",
+    "Record GF": "85",
+    "Record GA": "64",
+    "Record GD": "+21",
+    "Record Win %": "47.54"
+   }
+  ],
+  "contratacoes": [
+   {
+    "Pos.": "DF",
+    "Player": "Jemmes",
+    "Transferred from": "Mirassol",
+    "Fee": "~$4,000,000",
+    "Date": "1 January 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Nonato",
+    "Transferred from": "Santos",
+    "Fee": "Undisclosed",
+    "Date": "1 January 2026"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "Guilherme Arana",
+    "Transferred from": "Atlético Mineiro",
+    "Fee": "€5,000,000",
+    "Date": "2 January 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Jefferson Savarino",
+    "Transferred from": "Botafogo",
+    "Fee": "~$7,500,000",
+    "Date": "22 January 2026"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "Rodrigo Castillo",
+    "Transferred from": "Lanús",
+    "Fee": "~$10,000,000",
+    "Date": "3 March 2026"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "Julián Millán",
+    "Transferred from": "Nacional",
+    "Fee": "$4,000,000",
+    "Date": "3 March 2026"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "Hulk",
+    "Transferred from": "Atlético Mineiro",
+    "Fee": "Free",
+    "Date": "1 July 2026"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "Thiago Silva",
+    "Transferred from": "FC Porto",
+    "Fee": "Free",
+    "Date": "1 July 2026"
+   }
+  ],
+  "emprestimos_recebidos": [],
+  "saidas": [],
+  "artilheiros": [],
+  "tecnicos": [],
+  "premios": [],
+  "texto": {
+   "lead": [
+    "The 2026 season is the 124th season in the history of Fluminense Football Club , wherein it competes in the Campeonato Brasileiro Série A, the Campeonato Carioca, the Copa do Brasil, and the Copa Libertadores. The season began on 14 January."
+   ]
+  }
+ },
+ "GRE": {
+  "fonte": "https://en.wikipedia.org/wiki/2026_Gr%C3%AAmio_FBPA_season",
+  "competicoes": [
+   {
+    "Competition": "Campeonato Brasileiro Série A",
+    "First match": "28 January",
+    "Last match": "2 December",
+    "Starting round": "Matchday 1",
+    "Final position": "16th",
+    "Record Pld": "38",
+    "Record W": "11",
+    "Record D": "11",
+    "Record L": "16",
+    "Record GF": "42",
+    "Record GA": "50",
+    "Record GD": "−8",
+    "Record Win %": "28.95"
+   },
+   {
+    "Competition": "Campeonato Gaúcho",
+    "First match": "10 January",
+    "Last match": "8 March",
+    "Starting round": "Group stage",
+    "Final position": "Winners",
+    "Record Pld": "11",
+    "Record W": "5",
+    "Record D": "4",
+    "Record L": "2",
+    "Record GF": "21",
+    "Record GA": "9",
+    "Record GD": "+12",
+    "Record Win %": "45.45"
+   },
+   {
+    "Competition": "Copa do Brasil",
+    "First match": "21 April",
+    "Last match": "TBD",
+    "Starting round": "Fifth round",
+    "Final position": "TBD",
+    "Record Pld": "8",
+    "Record W": "5",
+    "Record D": "3",
+    "Record L": "0",
+    "Record GF": "13",
+    "Record GA": "3",
+    "Record GD": "+10",
+    "Record Win %": "62.5"
+   },
+   {
+    "Competition": "Copa CONMEBOL Sudamericana",
+    "First match": "8 April",
+    "Last match": "30 July",
+    "Starting round": "Group stage",
+    "Final position": "Knockout round play-offs",
+    "Record Pld": "8",
+    "Record W": "3",
+    "Record D": "2",
+    "Record L": "3",
+    "Record GF": "10",
+    "Record GA": "7",
+    "Record GD": "+3",
+    "Record Win %": "37.5"
+   },
+   {
+    "Competition": "Total",
+    "First match": "Total",
+    "Last match": "Total",
+    "Starting round": "Total",
+    "Final position": "Total",
+    "Record Pld": "65",
+    "Record W": "24",
+    "Record D": "20",
+    "Record L": "21",
+    "Record GF": "86",
+    "Record GA": "69",
+    "Record GD": "+17",
+    "Record Win %": "36.92"
+   }
+  ],
+  "contratacoes": [],
+  "emprestimos_recebidos": [],
+  "saidas": [],
+  "artilheiros": [
+   {
+    "Rank": "1",
+    "No.": "95",
+    "Pos.": "FW",
+    "Player": "Carlos Vinícius",
+    "Campeonato Brasileiro": "11",
+    "Campeonato Gaúcho": "5",
+    "Copa do Brasil": "5",
+    "Copa Sudamericana": "2",
+    "Total": "23"
+   },
+   {
+    "Rank": "2",
+    "No.": "9",
+    "Pos.": "FW",
+    "Player": "Francis Amuzu",
+    "Campeonato Brasileiro": "4",
+    "Campeonato Gaúcho": "3",
+    "Copa do Brasil": "2",
+    "Copa Sudamericana": "2",
+    "Total": "11"
+   },
+   {
+    "Rank": "3",
+    "No.": "22",
+    "Pos.": "FW",
+    "Player": "Martin Braithwaite",
+    "Campeonato Brasileiro": "2",
+    "Campeonato Gaúcho": "0",
+    "Copa do Brasil": "2",
+    "Copa Sudamericana": "2",
+    "Total": "6"
+   },
+   {
+    "Rank": "4",
+    "No.": "6",
+    "Pos.": "DF",
+    "Player": "Gustavo Martins",
+    "Campeonato Brasileiro": "4",
+    "Campeonato Gaúcho": "1",
+    "Copa do Brasil": "0",
+    "Copa Sudamericana": "0",
+    "Total": "5"
+   },
+   {
+    "Rank": "4",
+    "No.": "7",
+    "Pos.": "FW",
+    "Player": "Cristian Pavon",
+    "Campeonato Brasileiro": "3",
+    "Campeonato Gaúcho": "0",
+    "Copa do Brasil": "1",
+    "Copa Sudamericana": "1",
+    "Total": "5"
+   },
+   {
+    "Rank": "6",
+    "No.": "11",
+    "Pos.": "FW",
+    "Player": "Tetê",
+    "Campeonato Brasileiro": "2",
+    "Campeonato Gaúcho": "1",
+    "Copa do Brasil": "0",
+    "Copa Sudamericana": "1",
+    "Total": "4"
+   },
+   {
+    "Rank": "7",
+    "No.": "37",
+    "Pos.": "MF",
+    "Player": "Gabriel Mec",
+    "Campeonato Brasileiro": "2",
+    "Campeonato Gaúcho": "0",
+    "Copa do Brasil": "0",
+    "Copa Sudamericana": "1",
+    "Total": "3"
+   },
+   {
+    "Rank": "7",
+    "No.": "—",
+    "Pos.": "MF",
+    "Player": "Edenilson",
+    "Campeonato Brasileiro": "1",
+    "Campeonato Gaúcho": "2",
+    "Copa do Brasil": "0",
+    "Copa Sudamericana": "0",
+    "Total": "3"
+   }
+  ],
+  "tecnicos": [],
+  "premios": [],
+  "texto": {
+   "lead": [
+    "The 2026 season is the Grêmio Foot-Ball Porto Alegrense ' s 123rd season in existence and the club's. In addition to the Campeonato Brasileiro Série A , Grêmio participates in this season's editions of the Copa do Brasil , the Campeonato Gaúcho , and the Copa CONMEBOL Sudamericana ."
+   ],
+   "Campeonato Gaúcho": [
+    "The group stage fixtures were announced on 21 November 2025.",
+    "Note : Match numbers indicated on the left hand side are references to the matchday scheduled by the Campeonato Gaúcho and not the order matches were played after postponements and rescheduled matches."
+   ],
+   "Campeonato Brasileiro Série A": [
+    "The league fixtures were announced on 16 December 2025."
+   ],
+   "Copa CONMEBOL Sudamericana": [
+    "The draw for the group stage was held on 19 March 2026, 20:00 UTC−03:00 , at the CONMEBOL Convention Centre in Luque , Paraguay ."
+   ],
+   "Copa do Brasil": [
+    "The draw for the fifth round was held on 23 March, 14:00 UTC−03:00 , at the CBF headquarters in Rio de Janeiro ."
+   ]
+  }
+ },
+ "INT": {
+  "fonte": "https://en.wikipedia.org/wiki/2026_Sport_Club_Internacional_season",
+  "competicoes": [
+   {
+    "Competition": "Série A",
+    "First match": "28 January 2026",
+    "Last match": "2 December 2026",
+    "Starting round": "Matchday 1",
+    "Final position": "TBD",
+    "Record Pld": "36",
+    "Record W": "9",
+    "Record D": "11",
+    "Record L": "16",
+    "Record GF": "41",
+    "Record GA": "49",
+    "Record GD": "−8",
+    "Record Win %": "25.0"
+   },
+   {
+    "Competition": "Campeonato Gaúcho",
+    "First match": "11 January 2026",
+    "Last match": "8 March 2026",
+    "Starting round": "Group stage",
+    "Final position": "Runners-up",
+    "Record Pld": "11",
+    "Record W": "8",
+    "Record D": "1",
+    "Record L": "2",
+    "Record GF": "25",
+    "Record GA": "10",
+    "Record GD": "+15",
+    "Record Win %": "72.73"
+   },
+   {
+    "Competition": "Copa do Brasil",
+    "First match": "22 April 2026",
+    "Last match": "3 September 2026",
+    "Starting round": "Fifth round",
+    "Final position": "Quarter-finals",
+    "Record Pld": "6",
+    "Record W": "3",
+    "Record D": "1",
+    "Record L": "2",
+    "Record GF": "9",
+    "Record GA": "8",
+    "Record GD": "+1",
+    "Record Win %": "50.0"
+   },
+   {
+    "Competition": "Recopa Gaúcha",
+    "First match": "6 May 2026",
+    "Last match": "6 May 2026",
+    "Starting round": "Final",
+    "Final position": "Winners",
+    "Record Pld": "1",
+    "Record W": "1",
+    "Record D": "0",
+    "Record L": "0",
+    "Record GF": "2",
+    "Record GA": "1",
+    "Record GD": "+1",
+    "Record Win %": "100.0"
+   },
+   {
+    "Competition": "Total",
+    "First match": "Total",
+    "Last match": "Total",
+    "Starting round": "Total",
+    "Final position": "Total",
+    "Record Pld": "54",
+    "Record W": "21",
+    "Record D": "13",
+    "Record L": "20",
+    "Record GF": "77",
+    "Record GA": "68",
+    "Record GD": "+9",
+    "Record Win %": "38.89"
+   }
+  ],
+  "contratacoes": [],
+  "emprestimos_recebidos": [],
+  "saidas": [],
+  "artilheiros": [],
+  "tecnicos": [],
+  "premios": [],
+  "texto": {
+   "lead": [
+    "The 2026 season is Sport Club Internacional's 116th season in existence. As well as the Campeonato Brasileiro Série A , the club competes in the Copa do Brasil , the Campeonato Gaúcho and the Recopa Gaúcha ."
+   ],
+   "First team": [
+    "Note: Flags indicate national team as defined under FIFA eligibility rules ; some limited exceptions apply. Players may hold more than one non-FIFA nationality."
+   ],
+   "Youth players": [
+    "Note: Flags indicate national team as defined under FIFA eligibility rules ; some limited exceptions apply. Players may hold more than one non-FIFA nationality."
+   ],
+   "Serie A": [
+    "The league fixtures was announced on 16 December 2025."
+   ]
+  }
+ },
+ "MIR": {
+  "fonte": "https://en.wikipedia.org/wiki/2026_Mirassol_Futebol_Clube_season",
+  "competicoes": [
+   {
+    "Competition": "Campeonato Brasileiro Série A",
+    "First match": "29 January 2026",
+    "Last match": "2 December 2026",
+    "Starting round": "Matchday 1",
+    "Final position": "15th",
+    "Record Pld": "38",
+    "Record W": "11",
+    "Record D": "11",
+    "Record L": "16",
+    "Record GF": "42",
+    "Record GA": "50",
+    "Record GD": "−8",
+    "Record Win %": "28.95"
+   },
+   {
+    "Competition": "Campeonato Paulista",
+    "First match": "11 January 2026",
+    "Last match": "15 February 2026",
+    "Starting round": "First stage",
+    "Final position": "First stage",
+    "Record Pld": "8",
+    "Record W": "2",
+    "Record D": "2",
+    "Record L": "4",
+    "Record GF": "10",
+    "Record GA": "8",
+    "Record GD": "+2",
+    "Record Win %": "25.0"
+   },
+   {
+    "Competition": "Copa do Brasil",
+    "First match": "22 April 2026",
+    "Last match": "6 August 2026",
+    "Starting round": "Fifth round",
+    "Final position": "Round of 16",
+    "Record Pld": "4",
+    "Record W": "1",
+    "Record D": "2",
+    "Record L": "1",
+    "Record GF": "4",
+    "Record GA": "4",
+    "Record GD": "+0",
+    "Record Win %": "25.0"
+   },
+   {
+    "Competition": "Copa Libertadores",
+    "First match": "8 April 2026",
+    "Last match": "20 August 2026",
+    "Starting round": "Group stage",
+    "Final position": "Round of 16",
+    "Record Pld": "8",
+    "Record W": "4",
+    "Record D": "2",
+    "Record L": "2",
+    "Record GF": "8",
+    "Record GA": "5",
+    "Record GD": "+3",
+    "Record Win %": "50.0"
+   },
+   {
+    "Competition": "Total",
+    "First match": "Total",
+    "Last match": "Total",
+    "Starting round": "Total",
+    "Final position": "Total",
+    "Record Pld": "58",
+    "Record W": "18",
+    "Record D": "17",
+    "Record L": "23",
+    "Record GF": "64",
+    "Record GA": "67",
+    "Record GD": "−3",
+    "Record Win %": "31.03"
+   }
+  ],
+  "contratacoes": [
+   {
+    "Pos.": "MF",
+    "Player": "Aldo Filho",
+    "Transferred from": "Ituano",
+    "Fee": "Undisclosed",
+    "Date": "16 December 2025"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "Nathan Fogaça",
+    "Transferred from": "Novorizontino",
+    "Fee": "Free",
+    "Date": "26 December 2025"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Yuri Lara",
+    "Transferred from": "Yokohama FC",
+    "Fee": "Free",
+    "Date": "3 January 2026"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "André Luis",
+    "Transferred from": "Shanghai Shenhua",
+    "Fee": "Free",
+    "Date": "3 January 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Lucas Oliveira",
+    "Transferred from": "Vasco da Gama",
+    "Fee": "Free",
+    "Date": "4 January 2026"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "Rodrigo Rodrigues",
+    "Transferred from": "Operário Ferroviário",
+    "Fee": "Free",
+    "Date": "4 January 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Denilson",
+    "Transferred from": "Cuiabá",
+    "Fee": "Undisclosed",
+    "Date": "5 January 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Lucas Mugni",
+    "Transferred from": "Ceará",
+    "Fee": "Free",
+    "Date": "5 January 2026"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "Willian Machado",
+    "Transferred from": "Ceará",
+    "Fee": "$1.5 million",
+    "Date": "6 January 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Antonio Galeano",
+    "Transferred from": "Nacional",
+    "Fee": "Undisclosed",
+    "Date": "8 January 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Eduardo",
+    "Transferred from": "Cruzeiro",
+    "Fee": "Free",
+    "Date": "9 January 2026"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "Igor Formiga",
+    "Transferred from": "Juventude",
+    "Fee": "Undisclosed",
+    "Date": "14 January 2026"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "Rodrigues",
+    "Transferred from": "San Jose Earthquakes",
+    "Fee": "Free",
+    "Date": "15 January 2026"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "Everton Galdino",
+    "Transferred from": "FC Tokyo",
+    "Fee": "Loan",
+    "Date": "20 January 2026"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "Victor Luis",
+    "Transferred from": "Vasco da Gama",
+    "Fee": "Undisclosed",
+    "Date": "14 February 2026"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "Tiquinho Soares",
+    "Transferred from": "Santos",
+    "Fee": "Loan",
+    "Date": "20 February 2026"
+   },
+   {
+    "Pos.": "GK",
+    "Player": "Georgemy",
+    "Transferred from": "Criciúma",
+    "Fee": "Free",
+    "Date": "3 March 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Gabriel Pires",
+    "Transferred from": "Portuguesa",
+    "Fee": "Undisclosed",
+    "Date": "4 March 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Luiz Filipe",
+    "Transferred from": "Athletic Club",
+    "Fee": "Loan return",
+    "Date": "26 March 2026"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "Alesson",
+    "Transferred from": "Torpedo Moscow",
+    "Fee": "Undisclosed",
+    "Date": "1 July 2026"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "Edson Carioca",
+    "Transferred from": "Goiás",
+    "Fee": "R$ 1.5 million",
+    "Date": "1 July 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Japa",
+    "Transferred from": "Cruzeiro",
+    "Fee": "Loan",
+    "Date": "9 July 2026"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "Gabriel Knesowitsch",
+    "Transferred from": "Cuiabá",
+    "Fee": "Loan",
+    "Date": "10 July 2026"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "Elias",
+    "Transferred from": "Vila Nova",
+    "Fee": "Loan",
+    "Date": "11 July 2026"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "Bruno Santos",
+    "Transferred from": "Londrina",
+    "Fee": "Undisclosed",
+    "Date": "12 July 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Fernandinho",
+    "Transferred from": "Ceará",
+    "Fee": "Free",
+    "Date": "14 July 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Gustavo Cazonatti",
+    "Transferred from": "Sporting Cristal",
+    "Fee": "Free",
+    "Date": "17 July 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Gustavo Silva",
+    "Transferred from": "Júbilo Iwata",
+    "Fee": "Free",
+    "Date": "21 July 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Wallisson",
+    "Transferred from": "Coritiba",
+    "Fee": "R$ 3 million",
+    "Date": "1 August 2026"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "Zé Roberto",
+    "Transferred from": "Sport Recife",
+    "Fee": "Free",
+    "Date": "11 September 2026"
+   }
+  ],
+  "emprestimos_recebidos": [],
+  "saidas": [
+   {
+    "Pos.": "MF",
+    "Player": "Matheus Sales",
+    "Transferred to": "Botafogo-SP",
+    "Fee": "Free",
+    "Date": "6 December 2025"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Gabriel Santana",
+    "Transferred to": "Sporting Cristal",
+    "Fee": "Free",
+    "Date": "18 December 2025"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Danielzinho",
+    "Transferred to": "São Paulo",
+    "Fee": "End of contract",
+    "Date": "19 December 2025"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "Da Silva",
+    "Transferred to": "Botafogo-PB",
+    "Fee": "Free",
+    "Date": "23 December 2025"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "Jemmes",
+    "Transferred to": "Fluminense",
+    "Fee": "$4 million",
+    "Date": "29 December 2025"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "Chico da Costa",
+    "Transferred to": "Cerro Porteño",
+    "Fee": "Loan return",
+    "Date": "31 December 2025"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Matheus Bianqui",
+    "Transferred to": "Coritiba",
+    "Fee": "Loan return",
+    "Date": "31 December 2025"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Yago Felipe",
+    "Transferred to": "Bahia",
+    "Fee": "Loan return",
+    "Date": "31 December 2025"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Roni",
+    "Transferred to": "AVS",
+    "Fee": "Undisclosed",
+    "Date": "6 January 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Guilherme Marques",
+    "Transferred to": "Atlético Goianiense",
+    "Fee": "Free",
+    "Date": "9 January 2026"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "Cristian Renato",
+    "Transferred to": "Busan IPark",
+    "Fee": "Undisclosed",
+    "Date": "16 January 2026"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "Felipe Jonatan",
+    "Transferred to": "Fortaleza",
+    "Fee": "Loan return",
+    "Date": "27 January 2026"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "Lucas Ramon",
+    "Transferred to": "São Paulo",
+    "Fee": "Free",
+    "Date": "3 February 2026"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "Luiz Otávio",
+    "Transferred to": "Ceará",
+    "Fee": "Undisclosed",
+    "Date": "13 February 2026"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "Renato Marques",
+    "Transferred to": "Coritiba",
+    "Fee": "Loan",
+    "Date": "25 March 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Lucas Mugni",
+    "Transferred to": "Ceará",
+    "Fee": "Undisclosed",
+    "Date": "2 July 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Yuri Lima",
+    "Transferred to": "Júbilo Iwata",
+    "Fee": "Contract terminated",
+    "Date": "2 July 2026"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "Rodrigues",
+    "Transferred to": "Kalamata",
+    "Date": "13 July 2026"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "Tiquinho Soares",
+    "Transferred to": "Santos",
+    "Fee": "Loan return (early)",
+    "Date": "17 July 2026"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "Nathan Fogaça",
+    "Transferred to": "Fortaleza",
+    "Fee": "Undisclosed",
+    "Date": "18 July 2026"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "Everton Galdino",
+    "Transferred to": "FC Tokyo",
+    "Fee": "Loan return (early)",
+    "Date": "23 July 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Gabriel Pires",
+    "Transferred to": "Juventude",
+    "Fee": "Undisclosed",
+    "Date": "31 July 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Antonio Galeano",
+    "Transferred to": "Remo",
+    "Fee": "Undisclosed",
+    "Date": "13 August 2026"
+   }
+  ],
+  "artilheiros": [
+   {
+    "Rank": "1",
+    "Pos": "MF",
+    "Player": "Eduardo",
+    "Série A": "8.0",
+    "Campeonato Paulista": "1.0",
+    "Copa do Brasil": "0.0",
+    "Copa Libertadores": "2.0",
+    "Total": "11.0"
+   },
+   {
+    "Rank": "2",
+    "Pos": "FW",
+    "Player": "Edson Carioca",
+    "Série A": "4.0",
+    "Campeonato Paulista": "0.0",
+    "Copa do Brasil": "1.0",
+    "Copa Libertadores": "0.0",
+    "Total": "5.0"
+   },
+   {
+    "Rank": "2",
+    "Pos": "DF",
+    "Player": "Igor Formiga",
+    "Série A": "4.0",
+    "Campeonato Paulista": "1.0",
+    "Copa do Brasil": "0.0",
+    "Copa Libertadores": "0.0",
+    "Total": "5.0"
+   },
+   {
+    "Rank": "4",
+    "Pos": "FW",
+    "Player": "André Luis",
+    "Série A": "3.0",
+    "Campeonato Paulista": "1.0",
+    "Copa do Brasil": "0.0",
+    "Copa Libertadores": "0.0",
+    "Total": "4.0"
+   },
+   {
+    "Rank": "4",
+    "Pos": "FW",
+    "Player": "Bruno Santos",
+    "Série A": "3.0",
+    "Campeonato Paulista": "0.0",
+    "Copa do Brasil": "1.0",
+    "Copa Libertadores": "0.0",
+    "Total": "4.0"
+   },
+   {
+    "Rank": "6",
+    "Pos": "DF",
+    "Player": "João Victor",
+    "Série A": "2.0",
+    "Campeonato Paulista": "0.0",
+    "Copa do Brasil": "0.0",
+    "Copa Libertadores": "1.0",
+    "Total": "3.0"
+   },
+   {
+    "Rank": "6",
+    "Pos": "FW",
+    "Player": "Nathan Fogaça",
+    "Série A": "2.0",
+    "Campeonato Paulista": "0.0",
+    "Copa do Brasil": "0.0",
+    "Copa Libertadores": "1.0",
+    "Total": "3.0"
+   },
+   {
+    "Rank": "6",
+    "Pos": "FW",
+    "Player": "Negueba",
+    "Série A": "2.0",
+    "Campeonato Paulista": "1.0",
+    "Copa do Brasil": "0.0",
+    "Copa Libertadores": "0.0",
+    "Total": "3.0"
+   }
+  ],
+  "tecnicos": [],
+  "premios": [],
+  "texto": {
+   "lead": [
+    "In the 2026 season, Mirassol Futebol Clube competed in the Campeonato Brasileiro Série A , the Campeonato Paulista , and the Copa do Brasil . It also participated, for the first time in its history, in a continental competition, the Copa Libertadores .",
+    "This represented the first full season led by coach Rafael Guanaes . Paulinho , the club's executive director of football, left his position on 3 October to join Cruzeiro after a 16-month tenure.",
+    "On 3 December, the club announced the departure of coach Guanaes following the expiration of his contract."
+   ]
+  }
+ },
+ "PAL": {
+  "fonte": "https://en.wikipedia.org/wiki/2026_SE_Palmeiras_season",
+  "competicoes": [
+   {
+    "Competition": "Campeonato Paulista",
+    "First match": "10 January 2026",
+    "Last match": "8 March 2026",
+    "Starting round": "League phase",
+    "Final position": "Winners",
+    "Record Pld": "12",
+    "Record W": "9",
+    "Record D": "1",
+    "Record L": "2",
+    "Record GF": "17",
+    "Record GA": "9",
+    "Record GD": "8",
+    "Record Win %": "075.00"
+   },
+   {
+    "Competition": "Série A",
+    "First match": "28 January 2026",
+    "Last match": "2 December 2026",
+    "Starting round": "Matchday 1",
+    "Final position": "Runners-up",
+    "Record Pld": "38",
+    "Record W": "21",
+    "Record D": "12",
+    "Record L": "5",
+    "Record GF": "65",
+    "Record GA": "30",
+    "Record GD": "35",
+    "Record Win %": "055.26"
+   },
+   {
+    "Competition": "Copa Libertadores",
+    "First match": "8 April 2026",
+    "Last match": "28 November 2026",
+    "Starting round": "Group stage",
+    "Final position": "Winners",
+    "Record Pld": "13",
+    "Record W": "7",
+    "Record D": "3",
+    "Record L": "3",
+    "Record GF": "18",
+    "Record GA": "11",
+    "Record GD": "7",
+    "Record Win %": "053.85"
+   },
+   {
+    "Competition": "Copa do Brasil",
+    "First match": "23 April 2026",
+    "Last match": "6 December 2026",
+    "Starting round": "Fifth round",
+    "Final position": "TBD",
+    "Record Pld": "8",
+    "Record W": "5",
+    "Record D": "1",
+    "Record L": "2",
+    "Record GF": "17",
+    "Record GA": "6",
+    "Record GD": "11",
+    "Record Win %": "062.50"
+   },
+   {
+    "Competition": "FIFA Intercontinental Cup",
+    "First match": "9 December 2026",
+    "Last match": "TBD",
+    "Starting round": "Second round",
+    "Final position": "TBD",
+    "Record Pld": "0",
+    "Record W": "0",
+    "Record D": "0",
+    "Record L": "0",
+    "Record GF": "0",
+    "Record GA": "0",
+    "Record GD": "0",
+    "Record Win %": "—"
+   },
+   {
+    "Competition": "Total",
+    "First match": "Total",
+    "Last match": "Total",
+    "Starting round": "Total",
+    "Final position": "Total",
+    "Record Pld": "71",
+    "Record W": "42",
+    "Record D": "17",
+    "Record L": "12",
+    "Record GF": "117",
+    "Record GA": "56",
+    "Record GD": "61",
+    "Record Win %": "059.15"
+   }
+  ],
+  "contratacoes": [
+   {
+    "Pos.": "DF",
+    "Player": "Bruno Fuchs",
+    "Transferred from": "Atlético Mineiro",
+    "Fee/notes": "$4,000,000",
+    "Date": "18 December 2025"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Marlon Freitas",
+    "Transferred from": "Botafogo",
+    "Fee/notes": "€5,500,000",
+    "Date": "4 January 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Jhon Arias",
+    "Transferred from": "Wolverhampton",
+    "Fee/notes": "€25,000,000",
+    "Date": "7 February 2026"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "Alexander Barboza",
+    "Transferred from": "Botafogo",
+    "Fee/notes": "$4,000,000",
+    "Date": "22 May 2026"
+   },
+   {
+    "Pos.": "GK",
+    "Player": "Bruno Bertinato",
+    "Transferred from": "Portuguesa",
+    "Fee/notes": "Sign.",
+    "Date": "25 August 2026"
+   }
+  ],
+  "emprestimos_recebidos": [],
+  "saidas": [
+   {
+    "Pos.": "MF",
+    "Player": "Aníbal Moreno",
+    "Transferred to": "River Plate",
+    "Fee/notes": "$7,000,000",
+    "Date": "21 December 2025"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "Micael",
+    "Transferred to": "Inter Miami CF",
+    "Fee/notes": "Loan.",
+    "Date": "7 January 2026"
+   },
+   {
+    "Pos.": "GK",
+    "Player": "Weverton",
+    "Transferred to": "Grêmio",
+    "Fee/notes": "Sign.",
+    "Date": "15 January 2026"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "Facundo Torres",
+    "Transferred to": "Austin FC",
+    "Fee/notes": "$9,500,000",
+    "Date": "23 January 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Raphael Veiga",
+    "Transferred to": "Club América",
+    "Fee/notes": "Loan.",
+    "Date": "3 February 2026"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "Bruno Rodrigues",
+    "Transferred to": "Cruzeiro",
+    "Fee/notes": "Loan.",
+    "Date": "18 February 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Figueiredo",
+    "Fee/notes": "Released.",
+    "Date": "12 June 2026"
+   },
+   {
+    "Pos.": "GK",
+    "Player": "Aranha",
+    "Transferred to": "Moreirense",
+    "Fee/notes": "Loan.",
+    "Date": "26 June 2026"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "Naves",
+    "Transferred to": "Necaxa",
+    "Fee/notes": "$3,000,000",
+    "Date": "21 July 2026"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "Luighi",
+    "Transferred to": "New York City FC",
+    "Fee/notes": "Loan.",
+    "Date": "28 July 2026"
+   },
+   {
+    "Pos.": "GK",
+    "Player": "Kaique",
+    "Transferred to": "Sporting",
+    "Fee/notes": "€4,000,000",
+    "Date": "29 August 2026"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "Allan",
+    "Transferred to": "Manchester City",
+    "Fee/notes": "€40,000,000",
+    "Date": "31 August 2026"
+   }
+  ],
+  "artilheiros": [],
+  "tecnicos": [],
+  "premios": [],
+  "texto": {
+   "lead": [
+    "The 2026 season is the 112th in Sociedade Esportiva Palmeiras ' existence. This season Palmeiras is participating in the Campeonato Paulista , Copa Libertadores , Copa do Brasil , Série A and FIFA Intercontinental Cup .",
+    "In the league, the club became the first to finish as runners-up for the third consecutive time. However, in the continental competition, the Copa Libertadores, Palmeiras won a record fourth title and secured a berth in the 2029 FIFA Club World Cup ."
+   ],
+   "Squad information": [
+    "Note: Flags indicate national team as defined under FIFA eligibility rules ; some limited exceptions apply. Players may hold more than one non-FIFA nationality."
+   ],
+   "Campeonato Paulista": [
+    "The basic schedule was announced on 27 November 2025. And the full schedule was announced on 20 December 2025."
+   ],
+   "Série A": [
+    "The basic schedule was announced on 15 December 2025."
+   ],
+   "Copa do Brasil": [
+    "The draw to determine the order of the matches was held on 10 September 2026."
+   ]
+  }
+ },
+ "RBB": {
+  "fonte": "https://en.wikipedia.org/wiki/2026_Red_Bull_Bragantino_season",
+  "competicoes": [],
+  "contratacoes": [
+   {
+    "Pos.": "MF",
+    "Player": "Ignacio Sosa",
+    "Transferred from": "Peñarol",
+    "Date": "1 January 2026"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "Alix Vinicius",
+    "Transferred from": "Atlético Goianiense",
+    "Date": "6 January 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Rodriguinho",
+    "Transferred from": "São Paulo",
+    "Date": "27 January 2026"
+   },
+   {
+    "Pos.": "GK",
+    "Player": "Tiago Volpi",
+    "Transferred from": "Grêmio",
+    "Date": "27 January 2026"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "José María Herrera",
+    "Transferred from": "Fortaleza",
+    "Date": "30 January 2026"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "Thiago Borbas",
+    "Transferred from": "Real Oviedo",
+    "Fee": "Loan return",
+    "Date": "30 June 2026"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "Werik Popó",
+    "Transferred from": "Fagiano Okayama",
+    "Fee": "Loan return",
+    "Date": "30 June 2026"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "Gustavo Marques",
+    "Transferred from": "Benfica B",
+    "Fee": "~€3,500,000",
+    "Date": "1 July 2026"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "Wallace Yan",
+    "Transferred from": "Flamengo",
+    "Fee": "~€6,000,000",
+    "Date": "2 September 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Patrick",
+    "Transferred from": "Atlético Mineiro",
+    "Fee": "Loan",
+    "Date": "11 September 2026"
+   }
+  ],
+  "emprestimos_recebidos": [],
+  "saidas": [
+   {
+    "Pos.": "FW",
+    "Player": "Thiago Borbas",
+    "Transferred to": "Real Oviedo",
+    "Fee": "Loan",
+    "Date": "2 January 2026"
+   },
+   {
+    "Pos.": "GK",
+    "Player": "Lucão",
+    "Transferred to": "Gil Vicente",
+    "Date": "16 January 2026"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "Luan Cândido",
+    "Transferred to": "Vitória",
+    "Fee": "Loan",
+    "Date": "24 January 2026"
+   },
+   {
+    "Pos.": "FW",
+    "Player": "Talisson",
+    "Transferred to": "Rapid București",
+    "Date": "27 January 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Jhon Jhon",
+    "Transferred to": "Zenit Saint Petersburg",
+    "Date": "28 January 2026"
+   },
+   {
+    "Pos.": "MF",
+    "Player": "Ignacio Laquintana",
+    "Transferred to": "Huesca",
+    "Fee": "Loan",
+    "Date": "2 February 2026"
+   },
+   {
+    "Pos.": "DF",
+    "Player": "Kevyn Monteiro",
+    "Transferred to": "Moreirense",
+    "Fee": "€175,000",
+    "Date": "1 July 2026"
+   }
+  ],
+  "artilheiros": [],
+  "tecnicos": [],
+  "premios": [],
+  "texto": {
+   "lead": [
+    "In the 2026 season, Red Bull Bragantino competes in the Campeonato Brasileiro Série A, the Campeonato Paulista, the Copa do Brasil, and the Copa Sudamericana."
+   ]
+  }
+ },
+ "REM": {
+  "fonte": "https://en.wikipedia.org/wiki/2026_Clube_do_Remo_season",
+  "competicoes": [
+   {
+    "Competition": "Campeonato Brasileiro Série A",
+    "First match": "28 January 2026",
+    "Last match": "2 December 2026",
+    "Starting round": "Matchday 1",
+    "Final position": "19th",
+    "Record Pld": "38",
+    "Record W": "7",
+    "Record D": "11",
+    "Record L": "20",
+    "Record GF": "42",
+    "Record GA": "67",
+    "Record GD": "−25",
+    "Record Win %": "18.42"
+   },
+   {
+    "Competition": "Campeonato Paraense",
+    "First match": "24 January 2026",
+    "Last match": "8 March 2026",
+    "Starting round": "League phase",
+    "Final position": "2nd",
+    "Record Pld": "10",
+    "Record W": "3",
+    "Record D": "6",
+    "Record L": "1",
+    "Record GF": "14",
+    "Record GA": "10",
+    "Record GD": "+4",
+    "Record Win %": "30.0"
+   },
+   {
+    "Competition": "Copa do Brasil",
+    "First match": "22 April 2026",
+    "Last match": "4 August 2026",
+    "Starting round": "Fifth round",
+    "Final position": "Round of 16",
+    "Record Pld": "4",
+    "Record W": "2",
+    "Record D": "1",
+    "Record L": "1",
+    "Record GF": "5",
+    "Record GA": "3",
+    "Record GD": "+2",
+    "Record Win %": "50.0"
+   },
+   {
+    "Competition": "Copa Norte",
+    "First match": "26 March 2026",
+    "Last match": "29 April 2026",
+    "Starting round": "Group stage",
+    "Final position": "Group stage",
+    "Record Pld": "5",
+    "Record W": "2",
+    "Record D": "1",
+    "Record L": "2",
+    "Record GF": "6",
+    "Record GA": "6",
+    "Record GD": "+0",
+    "Record Win %": "40.0"
+   },
+   {
+    "Competition": "Super Copa Grão-Pará",
+    "First match": "18 January 2026",
+    "Last match": "18 January 2026",
+    "Starting round": "Final",
+    "Final position": "Winners",
+    "Record Pld": "1",
+    "Record W": "1",
+    "Record D": "0",
+    "Record L": "0",
+    "Record GF": "2",
+    "Record GA": "1",
+    "Record GD": "+1",
+    "Record Win %": "100.0"
+   },
+   {
+    "Competition": "Total",
+    "First match": "Total",
+    "Last match": "Total",
+    "Starting round": "Total",
+    "Final position": "Total",
+    "Record Pld": "58",
+    "Record W": "15",
+    "Record D": "19",
+    "Record L": "24",
+    "Record GF": "69",
+    "Record GA": "87",
+    "Record GD": "−18",
+    "Record Win %": "25.86"
+   }
+  ],
+  "contratacoes": [],
+  "emprestimos_recebidos": [],
+  "saidas": [],
+  "artilheiros": [],
+  "tecnicos": [],
+  "premios": [],
+  "texto": {
+   "lead": [
+    "The 2026 season is the 113th in Remo's existence. This season Remo participate in the Campeonato Brasileiro Série A , the Campeonato Paraense , the Copa do Brasil , the Copa Norte and the Super Copa Grão-Pará .",
+    "On 22 November, Remo was officially relegated to Série B after only one season, with two matchdays remaining. The club finished in 19th place. In the Campeonato Paraense, the team finished as runner-up after losing the finals to its biggest rival, Paysandu, 2–1 on aggregate.",
+    "In the Copa do Brasil, as a Série A team, Remo entered the fifth round, where it eliminated Bahia by a 5–2 aggregate score. However, in the Round of 16, it was eliminated by Santos after a 1–0 aggregate loss. In the Copa Norte, the team was eliminated in the group stage, finishing in 4th place.",
+    "In the Super Copa Grão Pará, Remo won the title after defeating Águia de Marabá 2–1."
+   ],
+   "Copa do Brasil": [
+    "As a Série A side, Remo entered the Copa do Brasil in the fifth round."
+   ]
+  }
+ },
+ "SAN": {
+  "fonte": "https://en.wikipedia.org/wiki/2026_Santos_FC_season",
+  "competicoes": [
+   {
+    "Competition": "Série A",
+    "First match": "28 January 2026",
+    "Last match": "2 December 2026",
+    "Starting round": "Matchday 1",
+    "Final position": "7th",
+    "Record Pld": "38",
+    "Record W": "15",
+    "Record D": "11",
+    "Record L": "12",
+    "Record GF": "58",
+    "Record GA": "53",
+    "Record GD": "5",
+    "Record Win %": "39.47"
+   },
+   {
+    "Competition": "Copa do Brasil",
+    "First match": "22 April 2026",
+    "Last match": "3 September 2026",
+    "Starting round": "Fifth round",
+    "Final position": "Quarter-finals",
+    "Record Pld": "6",
+    "Record W": "2",
+    "Record D": "3",
+    "Record L": "1",
+    "Record GF": "3",
+    "Record GA": "3",
+    "Record GD": "0",
+    "Record Win %": "33.33"
+   },
+   {
+    "Competition": "Campeonato Paulista",
+    "First match": "10 January 2026",
+    "Last match": "22 February 2026",
+    "Starting round": "League phase",
+    "Final position": "Quarter-finals",
+    "Record Pld": "9",
+    "Record W": "3",
+    "Record D": "3",
+    "Record L": "3",
+    "Record GF": "13",
+    "Record GA": "9",
+    "Record GD": "4",
+    "Record Win %": "33.33"
+   },
+   {
+    "Competition": "Copa Sudamericana",
+    "First match": "8 April 2026",
+    "Last match": "16 September 2026",
+    "Starting round": "Group stage",
+    "Final position": "Quarter-finals",
+    "Record Pld": "12",
+    "Record W": "5",
+    "Record D": "5",
+    "Record L": "2",
+    "Record GF": "22",
+    "Record GA": "14",
+    "Record GD": "8",
+    "Record Win %": "41.67"
+   },
+   {
+    "Competition": "Total",
+    "First match": "Total",
+    "Last match": "Total",
+    "Starting round": "Total",
+    "Final position": "Total",
+    "Record Pld": "65",
+    "Record W": "25",
+    "Record D": "22",
+    "Record L": "18",
+    "Record GF": "96",
+    "Record GA": "79",
+    "Record GD": "17",
+    "Record Win %": "38.46"
+   }
+  ],
+  "contratacoes": [],
+  "emprestimos_recebidos": [],
+  "saidas": [],
+  "artilheiros": [],
+  "tecnicos": [],
+  "premios": [],
+  "texto": {
+   "lead": [
+    "The 2026 season was Santos FC 's 114th season in existence, and the second consecutive in the top flight of Brazilian football. The club also competed in the Campeonato Paulista , the Copa do Brasil , and the Copa Sudamericana ."
+   ],
+   "Squad information": [
+    "Source: SantosFC.com.br (for appearances and goals) and FPF (for contracts). Players in italic are not registered for the Campeonato Brasileiro Série A ."
+   ],
+   "Appearances and goals": [
+    "Source: Match reports in Competitive matches , Soccerway . Players in italic have departed the club before the end of the season."
+   ],
+   "Goalscorers": [
+    "Source: Match reports in Competitive matches . Players in italic have departed the club before the end of the season."
+   ],
+   "Disciplinary record": [
+    "Source: Match reports in Competitive matches , Soccerway = Number of bookings; = Number of sending offs after a second yellow card; = Number of sending offs by a direct red card. Players in italic have departed the club before the end of the season."
+   ],
+   "Copa Sudamericana": [
+    "The draw for the final stage was held on 29 May 2026."
+   ]
+  }
+ },
+ "SPA": {
+  "fonte": "https://en.wikipedia.org/wiki/2026_S%C3%A3o_Paulo_FC_season",
+  "competicoes": [
+   {
+    "Competition": "Série A",
+    "First match": "28 January 2026",
+    "Last match": "2 December 2026",
+    "Starting round": "Matchday 1",
+    "Final position": "TBD",
+    "Record Pld": "34",
+    "Record W": "12",
+    "Record D": "8",
+    "Record L": "14",
+    "Record GF": "39",
+    "Record GA": "39",
+    "Record GD": "+0",
+    "Record Win %": "35.29"
+   },
+   {
+    "Competition": "Campeonato Paulista",
+    "First match": "11 January 2026",
+    "Last match": "1 March 2026",
+    "Starting round": "League phase",
+    "Final position": "Semi-final",
+    "Record Pld": "10",
+    "Record W": "5",
+    "Record D": "1",
+    "Record L": "4",
+    "Record GF": "14",
+    "Record GA": "15",
+    "Record GD": "−1",
+    "Record Win %": "50.0"
+   },
+   {
+    "Competition": "Copa do Brasil",
+    "First match": "21 April 2026",
+    "Last match": "13 May 2026",
+    "Starting round": "Fifth round",
+    "Final position": "Fifth round",
+    "Record Pld": "2",
+    "Record W": "1",
+    "Record D": "0",
+    "Record L": "1",
+    "Record GF": "2",
+    "Record GA": "3",
+    "Record GD": "−1",
+    "Record Win %": "50.0"
+   },
+   {
+    "Competition": "Copa Sudamericana",
+    "First match": "7 April 2026",
+    "Last match": "15 September 2026",
+    "Starting round": "Group stage",
+    "Final position": "Quarter-finals",
+    "Record Pld": "10",
+    "Record W": "4",
+    "Record D": "5",
+    "Record L": "1",
+    "Record GF": "11",
+    "Record GA": "5",
+    "Record GD": "+6",
+    "Record Win %": "40.0"
+   },
+   {
+    "Competition": "Total",
+    "First match": "Total",
+    "Last match": "Total",
+    "Starting round": "Total",
+    "Final position": "Total",
+    "Record Pld": "56",
+    "Record W": "22",
+    "Record D": "14",
+    "Record L": "20",
+    "Record GF": "66",
+    "Record GA": "62",
+    "Record GD": "+4",
+    "Record Win %": "39.29"
+   }
+  ],
+  "contratacoes": [],
+  "emprestimos_recebidos": [],
+  "saidas": [],
+  "artilheiros": [],
+  "tecnicos": [],
+  "premios": [],
+  "texto": {
+   "lead": [
+    "The 2026 season will be São Paulo 's 97th season in the club's history and their 66th in the top-flight of Brazilian football . Along with Série A, São Paulo compete in the Campeonato Paulista , Copa do Brasil and Copa Sudamericana ."
+   ],
+   "First-team squad": [
+    "Note: Flags indicate national team as defined under FIFA eligibility rules ; some limited exceptions apply. Players may hold more than one non-FIFA nationality."
+   ],
+   "Youth players": [
+    "Note: Flags indicate national team as defined under FIFA eligibility rules ; some limited exceptions apply. Players may hold more than one non-FIFA nationality."
+   ],
+   "Other players under contract": [
+    "Note: Flags indicate national team as defined under FIFA eligibility rules ; some limited exceptions apply. Players may hold more than one non-FIFA nationality."
+   ],
+   "Out on loan": [
+    "Note: Flags indicate national team as defined under FIFA eligibility rules ; some limited exceptions apply. Players may hold more than one non-FIFA nationality."
+   ],
+   "Copa Sudamericana": [
+    "The draw for the group stage was held on 19 March 2026, 20:00 PYT ( UTC−3 ), at the CONMEBOL Convention Centre in Luque , Paraguay .",
+    "The draw for the round of 16 was held in 29 May, 12:00 PYST ( UTC−3 ), at the CONMEBOL Convention Centre in Luque , Paraguay ."
+   ],
+   "Série A": [
+    "The league fixtures was announced on 16 December 2025."
+   ]
+  }
+ },
+ "VAS": {
+  "fonte": "https://en.wikipedia.org/wiki/2026_CR_Vasco_da_Gama_season",
+  "competicoes": [
+   {
+    "Competition": "Campeonato Carioca",
+    "First match": "15 January 2026",
+    "Last match": "1 March 2026",
+    "Starting round": "Group stage",
+    "Final position": "Semi-finals",
+    "Record Pld": "9",
+    "Record W": "3",
+    "Record D": "4",
+    "Record L": "2",
+    "Record GF": "11",
+    "Record GA": "6",
+    "Record GD": "+5",
+    "Record Win %": "33.33"
+   },
+   {
+    "Competition": "Campeonato Brasileiro Série A",
+    "First match": "26 February 2026",
+    "Last match": "2 December 2026",
+    "Starting round": "Matchday 1",
+    "Final position": "TBD",
+    "Record Pld": "35",
+    "Record W": "13",
+    "Record D": "8",
+    "Record L": "14",
+    "Record GF": "47",
+    "Record GA": "51",
+    "Record GD": "−4",
+    "Record Win %": "37.14"
+   },
+   {
+    "Competition": "Copa do Brasil",
+    "First match": "21 April 2026",
+    "Last match": "8 November 2026",
+    "Starting round": "Fifth round",
+    "Final position": "Semi-finals",
+    "Record Pld": "8",
+    "Record W": "5",
+    "Record D": "2",
+    "Record L": "1",
+    "Record GF": "12",
+    "Record GA": "5",
+    "Record GD": "+7",
+    "Record Win %": "62.5"
+   },
+   {
+    "Competition": "Copa Sudamericana",
+    "First match": "7 April 2026",
+    "Last match": "20 October 2026",
+    "Starting round": "Group stage",
+    "Final position": "Semi-finals",
+    "Record Pld": "14",
+    "Record W": "7",
+    "Record D": "4",
+    "Record L": "3",
+    "Record GF": "22",
+    "Record GA": "12",
+    "Record GD": "+10",
+    "Record Win %": "50.0"
+   },
+   {
+    "Competition": "Total",
+    "First match": "Total",
+    "Last match": "Total",
+    "Starting round": "Total",
+    "Final position": "Total",
+    "Record Pld": "66",
+    "Record W": "28",
+    "Record D": "18",
+    "Record L": "20",
+    "Record GF": "92",
+    "Record GA": "74",
+    "Record GD": "+18",
+    "Record Win %": "42.42"
+   }
+  ],
+  "contratacoes": [],
+  "emprestimos_recebidos": [],
+  "saidas": [],
+  "artilheiros": [],
+  "tecnicos": [],
+  "premios": [],
+  "texto": {
+   "lead": [
+    "The 2026 season is the 129th season in the history of Club de Regatas Vasco da Gama . The club competed in the Campeonato Brasileiro Série A , the Campeonato Carioca , the Copa do Brasil , and the Copa Sudamericana ."
+   ],
+   "January": [
+    "On 2 January 2026, almost two weeks after playing in the 2025 Copa do Brasil finals , Vasco da Gama began its preparation for the 2026 season with 24 of its players at the training center. On 5 January, Vasco da Gama renewed the loan of Carlos Cuesta until the end of the year. On 11 January, Vasco da Gama acquired the loan of Johan Rojas from Monterrey . Three days later, the club announced the signing of Alan Saldivia from Colo-Colo . On 15 January, Vasco da Gama debuted in the Campeonato Carioca with a 4–2 win against Maricá . On 17 January, the club reached an agreement with Cerro Porteño for the sale of Pablo Vegetti , the team's top scorer for three consecutive seasons. On 21 January, the club signed Marino Hinestroza from Atlético Nacional and Brenner from Udinese . On 24 January, Vasco da Gama completed a sale of Rayan to AFC Bournemouth for €28.5 million, plus bonuses of €6.5 million, making it the biggest sale in the club's history. On 29 January, Vasco da Gama debuted in the Campeonato Brasileiro Série A , losing away 2–1 against Mirassol ."
+   ],
+   "February": [
+    "On 4 February, Vasco and América-MG announced a pre-contract for the transfer of Paulinho , with the 21-year-old joining the club in June. On 7 February, Vasco da Gama secured the loan of Cuiabano from Nottingham Forest and the signing of Claudio Spinelli from Independiente del Valle . On 14 February, in the match against Volta Redonda for the quarterfinals of the Campeonato Carioca, captain Philippe Coutinho did not return from the locker room for the second half. On 20 February, Vasco da Gama announced the early termination of Philippe Coutinho's contract, after the player requested his departure from the club due to mental health issues. On 22 February, the club announced the dismissal of coach Fernando Diniz , after a 1–0 defeat against Fluminense in the first leg of the Campeonato Carioca semi-finals."
+   ],
+   "March": [
+    "On 3 March, Vasco da Gama announced the signing of Renato Gaúcho as their new coach until December 2026. On 6 March, the club chose Johan Rojas to inherit the number 10 shirt following Philippe Coutinho 's departure. In Renato's first match in charge, the team defeated the then league leaders Palmeiras 2–1, coming from behind. Renato chose Thiago Mendes to be the new team captain. Next, they drew 3–3 with Cruzeiro , beat Fluminense 3–2 with a goal in additional time and beat Grêmio 2–1."
+   ],
+   "April": [
+    "On 7 April, Vasco da Gama made its debut in the Copa Sudamericana in a 0–0 away draw against Barracas Central . On that occasion, Renato Gaúcho chose not to travel for the game and fielded most of the team with reserve players and youth academy players. On 14 April, the club lost 2–1 to Audax Italiano at home. After the game, Renato mocked CONMEBOL , saying that \"the club's priority is the Brasileiro\". On 23 April, CONMEBOL suspended Renato Gaúcho for the next three Copa Sudamericana matches due to his absence from the first game. On 21 April, Vasco da Gama debuted in the Copa do Brasil in the fifth round, winning 2–0 away against Paysandu , with two goals from Claudio Spinelli . On 30 April, the team won at home against Olimpia 3–0 and took the lead of their group in the Copa Sudamericana."
+   ],
+   "May": [
+    "On 2 May, the team drew 2–2 with their rivals Flamengo , with both of Vasco's goals coming in the final minutes of the match. In the following days, they defeated Audax Italiano in the Copa Sudamericana and Athletico Paranaense in the league, and drew with Paysandu in the second leg of the Copa do Brasil fifth round, securing qualification. On 20 May, Vasco fielded a reserve squad for an away match against Olimpia in the Copa Sudamericana group stage, losing 3–1; this outraged a large portion of the fanbase, as the team should have fielded its key players—a win would have guaranteed the top spot in the group and direct advancement to the round of 16. Although the team beat Barracas Central 3–0 in the next match, Olimpia's victory over Audax Italiano meant Vasco finished second in the group and had to play in the knockout playoff round. Vasco went on to lose their final three league matches before the break for the FIFA World Cup , keeping them in the relegation zone throughout that period."
+   ],
+   "June": [
+    "On 18 June, Renato Gaúcho was dismissed from his position due to the players' dissatisfaction with some of the coach's statements. On 23 June, the Rio de Janeiro courts removed chairman Pedrinho from the management of the SAF , granting a request by 777 Partners . This hindered the club from hiring a new coach."
+   ],
+   "July": [
+    "On 10 July, the courts suspended the judicial intervention and returned the management of the SAF to Pedrinho . In the same day, Vasco announced Pedro Emanuel as the new head coach. On 11 July, Vasco announced Paulinho as a new signing. The team returned from the break with a 1–0 away loss to EC Vitória . The team returned from the break with a 1–0 away loss to Vitória. They faced Independiente Medellín in the Copa Sudamericana knockout play-offs, drawing 2–2 away and then winning 1–0 at home."
+   ],
+   "August": [
+    "Subsequently, they eliminated their rival Fluminense in the round of 16 of the Copa do Brasil, with a 0–0 draw at home and a 3–1 win away, both matches at the Maracanã . In the league, Vasco drew 0–0 with Bahia and lost 0–3 to Santos and 1–4 to Palmeiras , keeping the team in the relegation zone. On the other hand, they eliminated Olimpia in the round of 16 of the Copa Sudamericana with a 4–1 away victory in the second leg; and eliminated EC Vitória in the quarterfinals of the Copa do Brasil by winning the two legs. On 29 August, they defeated Cruzeiro 3–1 at home in the league."
+   ]
+  }
+ },
+ "VIT": {
+  "fonte": "https://en.wikipedia.org/wiki/2026_Esporte_Clube_Vit%C3%B3ria_season",
+  "competicoes": [
+   {
+    "Competition": "Baiano",
+    "First match": "10 January",
+    "Last match": "7 March",
+    "Starting round": "First stage",
+    "Final position": "Runners-up",
+    "Record Pld": "11",
+    "Record W": "4",
+    "Record D": "5",
+    "Record L": "2",
+    "Record GF": "15",
+    "Record GA": "7",
+    "Record GD": "+8",
+    "Record Win %": "36.36"
+   },
+   {
+    "Competition": "Série A",
+    "First match": "28 January",
+    "Last match": "2 December",
+    "Starting round": "Matchday 1",
+    "Final position": "14th",
+    "Record Pld": "38",
+    "Record W": "12",
+    "Record D": "8",
+    "Record L": "18",
+    "Record GF": "44",
+    "Record GA": "60",
+    "Record GD": "−16",
+    "Record Win %": "31.58"
+   },
+   {
+    "Competition": "Copa do Nordeste",
+    "First match": "25 March",
+    "Last match": "6 June",
+    "Starting round": "Group stage",
+    "Final position": "Winners",
+    "Record Pld": "10",
+    "Record W": "8",
+    "Record D": "1",
+    "Record L": "1",
+    "Record GF": "29",
+    "Record GA": "15",
+    "Record GD": "+14",
+    "Record Win %": "80.0"
+   },
+   {
+    "Competition": "Copa do Brasil",
+    "First match": "22 April",
+    "Last match": "14 May",
+    "Starting round": "Fifth round",
+    "Final position": "Quarter-finals",
+    "Record Pld": "6",
+    "Record W": "2",
+    "Record D": "0",
+    "Record L": "4",
+    "Record GF": "7",
+    "Record GA": "7",
+    "Record GD": "+0",
+    "Record Win %": "33.33"
+   },
+   {
+    "Competition": "Total",
+    "First match": "Total",
+    "Last match": "Total",
+    "Starting round": "Total",
+    "Final position": "Total",
+    "Record Pld": "65",
+    "Record W": "26",
+    "Record D": "14",
+    "Record L": "25",
+    "Record GF": "95",
+    "Record GA": "89",
+    "Record GD": "+6",
+    "Record Win %": "40.0"
+   }
+  ],
+  "contratacoes": [],
+  "emprestimos_recebidos": [],
+  "saidas": [],
+  "artilheiros": [],
+  "tecnicos": [],
+  "premios": [],
+  "texto": {
+   "lead": [
+    "The 2026 season will be Esporte Clube Vitória 's 127th season in club's history. The club will compete in the Campeonato Baiano , Copa do Brasil , Copa do Nordeste and Série A ."
+   ],
+   "Squad": [
+    "Note: Flags indicate national team as defined under FIFA eligibility rules ; some limited exceptions apply. Players may hold more than one non-FIFA nationality."
+   ],
+   "Série A": [
+    "(*) Postponed matches due to changes in competition schedules"
+   ]
+  }
+ }
+}

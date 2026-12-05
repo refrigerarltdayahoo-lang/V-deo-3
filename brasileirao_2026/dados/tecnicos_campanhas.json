@@ -1,0 +1,513 @@
+{
+ "FLA": [
+  {
+   "tecnico": "Filipe Luís",
+   "de": "2026-01-01",
+   "ate": "2026-03-03",
+   "j": 3,
+   "v": 1,
+   "e": 1,
+   "d": 1,
+   "pts": 4,
+   "aprov": 44.4,
+   "de_rodada": 1,
+   "ate_rodada": 3
+  },
+  {
+   "tecnico": "Leonardo Jardim",
+   "de": "2026-03-04",
+   "ate": "2026-12-31",
+   "j": 35,
+   "v": 23,
+   "e": 9,
+   "d": 3,
+   "pts": 78,
+   "aprov": 74.3,
+   "de_rodada": 4,
+   "ate_rodada": 38
+  }
+ ],
+ "CRU": [
+  {
+   "tecnico": "Tite",
+   "de": "2026-01-01",
+   "ate": "2026-03-15",
+   "j": 6,
+   "v": 0,
+   "e": 3,
+   "d": 3,
+   "pts": 3,
+   "aprov": 16.7,
+   "de_rodada": 1,
+   "ate_rodada": 6
+  },
+  {
+   "tecnico": "Artur Jorge",
+   "de": "2026-03-22",
+   "ate": "2026-12-31",
+   "j": 31,
+   "v": 22,
+   "e": 3,
+   "d": 6,
+   "pts": 69,
+   "aprov": 74.2,
+   "de_rodada": 8,
+   "ate_rodada": 38
+  }
+ ],
+ "SPA": [
+  {
+   "tecnico": "Hernán Crespo",
+   "de": "2026-01-01",
+   "ate": "2026-03-09",
+   "j": 4,
+   "v": 3,
+   "e": 1,
+   "d": 0,
+   "pts": 10,
+   "aprov": 83.3,
+   "de_rodada": 1,
+   "ate_rodada": 4
+  },
+  {
+   "tecnico": "Roger Machado",
+   "de": "2026-03-10",
+   "ate": "2026-05-13",
+   "j": 11,
+   "v": 4,
+   "e": 2,
+   "d": 5,
+   "pts": 14,
+   "aprov": 42.4,
+   "de_rodada": 5,
+   "ate_rodada": 15
+  },
+  {
+   "tecnico": "Dorival Júnior",
+   "de": "2026-05-14",
+   "ate": "2026-12-31",
+   "j": 23,
+   "v": 6,
+   "e": 7,
+   "d": 10,
+   "pts": 25,
+   "aprov": 36.2,
+   "de_rodada": 16,
+   "ate_rodada": 38
+  }
+ ],
+ "SAN": [
+  {
+   "tecnico": "Juan Pablo Vojvoda",
+   "de": "2026-01-01",
+   "ate": "2026-03-18",
+   "j": 7,
+   "v": 1,
+   "e": 3,
+   "d": 3,
+   "pts": 6,
+   "aprov": 28.6,
+   "de_rodada": 1,
+   "ate_rodada": 7
+  },
+  {
+   "tecnico": "Cuca",
+   "de": "2026-03-19",
+   "ate": "2026-12-31",
+   "j": 31,
+   "v": 14,
+   "e": 8,
+   "d": 9,
+   "pts": 50,
+   "aprov": 53.8,
+   "de_rodada": 8,
+   "ate_rodada": 38
+  }
+ ],
+ "BOT": [
+  {
+   "tecnico": "Martín Anselmi",
+   "de": "2026-01-01",
+   "ate": "2026-03-22",
+   "j": 6,
+   "v": 2,
+   "e": 0,
+   "d": 4,
+   "pts": 6,
+   "aprov": 33.3,
+   "de_rodada": 1,
+   "ate_rodada": 8
+  },
+  {
+   "tecnico": "Franclim Carvalho",
+   "de": "2026-03-23",
+   "ate": "2026-08-18",
+   "j": 16,
+   "v": 6,
+   "e": 6,
+   "d": 4,
+   "pts": 24,
+   "aprov": 50.0,
+   "de_rodada": 4,
+   "ate_rodada": 23
+  },
+  {
+   "tecnico": "Tite",
+   "de": "2026-09-16",
+   "ate": "2026-12-31",
+   "j": 12,
+   "v": 3,
+   "e": 2,
+   "d": 7,
+   "pts": 11,
+   "aprov": 30.6,
+   "de_rodada": 21,
+   "ate_rodada": 38
+  }
+ ],
+ "COR": [
+  {
+   "tecnico": "Dorival Júnior",
+   "de": "2026-01-01",
+   "ate": "2026-04-05",
+   "j": 10,
+   "v": 2,
+   "e": 4,
+   "d": 4,
+   "pts": 10,
+   "aprov": 33.3,
+   "de_rodada": 1,
+   "ate_rodada": 10
+  },
+  {
+   "tecnico": "Fernando Diniz",
+   "de": "2026-04-06",
+   "ate": "2026-10-07",
+   "j": 19,
+   "v": 6,
+   "e": 4,
+   "d": 9,
+   "pts": 22,
+   "aprov": 38.6,
+   "de_rodada": 11,
+   "ate_rodada": 29
+  },
+  {
+   "tecnico": "Clarence Seedorf",
+   "de": "2026-10-11",
+   "ate": "2026-12-31",
+   "j": 9,
+   "v": 4,
+   "e": 3,
+   "d": 2,
+   "pts": 15,
+   "aprov": 55.6,
+   "de_rodada": 30,
+   "ate_rodada": 38
+  }
+ ],
+ "VAS": [
+  {
+   "tecnico": "Fernando Diniz",
+   "de": "2026-01-01",
+   "ate": "2026-02-22",
+   "j": 3,
+   "v": 0,
+   "e": 1,
+   "d": 2,
+   "pts": 1,
+   "aprov": 11.1,
+   "de_rodada": 1,
+   "ate_rodada": 3
+  },
+  {
+   "tecnico": "Renato Gaúcho",
+   "de": "2026-02-23",
+   "ate": "2026-06-18",
+   "j": 15,
+   "v": 5,
+   "e": 4,
+   "d": 6,
+   "pts": 19,
+   "aprov": 42.2,
+   "de_rodada": 4,
+   "ate_rodada": 18
+  },
+  {
+   "tecnico": "Pedro Emanuel",
+   "de": "2026-07-10",
+   "ate": "2026-12-31",
+   "j": 20,
+   "v": 10,
+   "e": 3,
+   "d": 7,
+   "pts": 33,
+   "aprov": 55.0,
+   "de_rodada": 19,
+   "ate_rodada": 38
+  }
+ ],
+ "CAM": [
+  {
+   "tecnico": "Jorge Sampaoli",
+   "de": "2026-01-01",
+   "ate": "2026-02-12",
+   "j": 3,
+   "v": 0,
+   "e": 2,
+   "d": 1,
+   "pts": 2,
+   "aprov": 22.2,
+   "de_rodada": 1,
+   "ate_rodada": 3
+  },
+  {
+   "tecnico": "Eduardo Domínguez",
+   "de": "2026-02-13",
+   "ate": "2026-12-31",
+   "j": 35,
+   "v": 14,
+   "e": 8,
+   "d": 13,
+   "pts": 50,
+   "aprov": 47.6,
+   "de_rodada": 4,
+   "ate_rodada": 38
+  }
+ ],
+ "REM": [
+  {
+   "tecnico": "Juan Carlos Osorio",
+   "de": "2026-01-01",
+   "ate": "2026-03-01",
+   "j": 4,
+   "v": 0,
+   "e": 3,
+   "d": 1,
+   "pts": 3,
+   "aprov": 25.0,
+   "de_rodada": 1,
+   "ate_rodada": 4
+  },
+  {
+   "tecnico": "Léo Condé",
+   "de": "2026-03-02",
+   "ate": "2026-09-15",
+   "j": 23,
+   "v": 5,
+   "e": 5,
+   "d": 13,
+   "pts": 20,
+   "aprov": 29.0,
+   "de_rodada": 5,
+   "ate_rodada": 27
+  },
+  {
+   "tecnico": "Thiago Carpini",
+   "de": "2026-09-16",
+   "ate": "2026-12-31",
+   "j": 11,
+   "v": 2,
+   "e": 3,
+   "d": 6,
+   "pts": 9,
+   "aprov": 27.3,
+   "de_rodada": 28,
+   "ate_rodada": 38
+  }
+ ],
+ "CHA": [
+  {
+   "tecnico": "Gilmar Dal Pozzo",
+   "de": "2026-01-01",
+   "ate": "2026-04-03",
+   "j": 8,
+   "v": 1,
+   "e": 4,
+   "d": 3,
+   "pts": 7,
+   "aprov": 29.2,
+   "de_rodada": 1,
+   "ate_rodada": 9
+  },
+  {
+   "tecnico": "Fábio Matias",
+   "de": "2026-04-04",
+   "ate": "2026-05-25",
+   "j": 8,
+   "v": 0,
+   "e": 2,
+   "d": 6,
+   "pts": 2,
+   "aprov": 8.3,
+   "de_rodada": 10,
+   "ate_rodada": 17
+  },
+  {
+   "tecnico": "Rafael Lacerda",
+   "de": "2026-05-26",
+   "ate": "2026-11-09",
+   "j": 17,
+   "v": 3,
+   "e": 3,
+   "d": 11,
+   "pts": 12,
+   "aprov": 23.5,
+   "de_rodada": 4,
+   "ate_rodada": 34
+  },
+  {
+   "tecnico": "Vinícius Bergantin",
+   "de": "2026-11-10",
+   "ate": "2026-12-31",
+   "j": 5,
+   "v": 1,
+   "e": 1,
+   "d": 3,
+   "pts": 4,
+   "aprov": 26.7,
+   "de_rodada": 21,
+   "ate_rodada": 38
+  }
+ ],
+ "FLU": [
+  {
+   "tecnico": "Luis Zubeldía",
+   "de": "2026-01-01",
+   "ate": "2026-08-13",
+   "j": 22,
+   "v": 9,
+   "e": 8,
+   "d": 5,
+   "pts": 35,
+   "aprov": 53.0,
+   "de_rodada": 1,
+   "ate_rodada": 22
+  },
+  {
+   "tecnico": "Marcão",
+   "de": "2026-08-14",
+   "ate": "2026-12-31",
+   "j": 16,
+   "v": 9,
+   "e": 1,
+   "d": 6,
+   "pts": 28,
+   "aprov": 58.3,
+   "de_rodada": 23,
+   "ate_rodada": 38
+  }
+ ],
+ "GRE": [
+  {
+   "tecnico": "Luís Castro",
+   "de": "2026-01-01",
+   "ate": "2026-09-13",
+   "j": 26,
+   "v": 7,
+   "e": 7,
+   "d": 12,
+   "pts": 28,
+   "aprov": 35.9,
+   "de_rodada": 1,
+   "ate_rodada": 27
+  },
+  {
+   "tecnico": "Renato Gaúcho",
+   "de": "2026-09-14",
+   "ate": "2026-12-31",
+   "j": 12,
+   "v": 4,
+   "e": 4,
+   "d": 4,
+   "pts": 16,
+   "aprov": 44.4,
+   "de_rodada": 21,
+   "ate_rodada": 38
+  }
+ ],
+ "INT": [
+  {
+   "tecnico": "Paulo Pezzolano",
+   "de": "2026-01-01",
+   "ate": "2026-09-20",
+   "j": 28,
+   "v": 6,
+   "e": 10,
+   "d": 12,
+   "pts": 28,
+   "aprov": 33.3,
+   "de_rodada": 1,
+   "ate_rodada": 28
+  },
+  {
+   "tecnico": "Eduardo Baptista",
+   "de": "2026-09-21",
+   "ate": "2026-12-31",
+   "j": 10,
+   "v": 4,
+   "e": 1,
+   "d": 5,
+   "pts": 13,
+   "aprov": 43.3,
+   "de_rodada": 29,
+   "ate_rodada": 38
+  }
+ ],
+ "CTB": [
+  {
+   "tecnico": "Fernando Seabra",
+   "de": "2026-01-01",
+   "ate": "2026-10-27",
+   "j": 32,
+   "v": 10,
+   "e": 9,
+   "d": 13,
+   "pts": 39,
+   "aprov": 40.6,
+   "de_rodada": 1,
+   "ate_rodada": 32
+  },
+  {
+   "tecnico": "Guilherme Bossle",
+   "de": "2026-10-28",
+   "ate": "2026-12-31",
+   "j": 6,
+   "v": 2,
+   "e": 2,
+   "d": 2,
+   "pts": 8,
+   "aprov": 44.4,
+   "de_rodada": 33,
+   "ate_rodada": 38
+  }
+ ],
+ "VIT": [
+  {
+   "tecnico": "Jair Ventura",
+   "de": "2026-01-01",
+   "ate": "2026-11-02",
+   "j": 33,
+   "v": 10,
+   "e": 8,
+   "d": 15,
+   "pts": 38,
+   "aprov": 38.4,
+   "de_rodada": 1,
+   "ate_rodada": 33
+  },
+  {
+   "tecnico": "Rafael Lacerda",
+   "de": "2026-11-10",
+   "ate": "2026-12-31",
+   "j": 4,
+   "v": 2,
+   "e": 0,
+   "d": 2,
+   "pts": 6,
+   "aprov": 50.0,
+   "de_rodada": 35,
+   "ate_rodada": 38
+  }
+ ]
+}
