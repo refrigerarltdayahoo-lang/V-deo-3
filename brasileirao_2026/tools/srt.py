@@ -87,7 +87,9 @@ def gerar_srt(pals):
     while mudou:
         mudou = False
         for k, c in enumerate(cues):
-            if c[-1]["b"] - c[0]["a"] >= 0.85 or len(cues) == 1:
+            # duração na tela: a legenda vai até 0,2 s depois da fala, mas para antes da seguinte começar
+            fim = min(c[-1]["b"] + 0.2, cues[k + 1][0]["a"] - 0.04) if k + 1 < len(cues) else c[-1]["b"] + 0.2
+            if fim - c[0]["a"] >= 0.85 or len(cues) == 1:
                 continue
             if k > 0 and cabe(cues[k - 1] + c) and c[0]["a"] - cues[k - 1][-1]["b"] < 0.8:
                 cues[k - 1] = cues[k - 1] + c
@@ -100,6 +102,7 @@ def gerar_srt(pals):
                 mudou = True
                 break
     out = []
+    fim_ant = 0.0
     for k, c in enumerate(cues):
         a = c[0]["a"]
         b = c[-1]["b"] + 0.2
@@ -107,6 +110,9 @@ def gerar_srt(pals):
         b = min(b, prox - 0.04)
         if b - a < 0.9:
             b = min(a + 0.9, prox - 0.04)
+        if b - a < 0.9:  # sem espaço depois: entra um pouco antes, na pausa que sobra da legenda anterior (até 0,4 s)
+            a = max(fim_ant + 0.04, b - 0.9, a - 0.4)
+        fim_ant = b
         txt = quebrar(" ".join(x["w"] for x in c))
         out.append(f"{k + 1}\n{fmt(a)} --> {fmt(b)}\n{txt}\n")
     return "\n".join(out)
