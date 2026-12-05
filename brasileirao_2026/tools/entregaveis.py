@@ -204,7 +204,6 @@ Sobre apostas: o documentário trata a Medida Provisória 1.394/2026 e a depend�
 Capítulos
 {chr(10).join(linhas)}
 
-Fontes, licenças das fotos e créditos completos: ver FONTES_E_CREDITOS.md (anexo à publicação).
 Fotos: Wikimedia Commons, com licenças livres e autor creditado na tela. Escudos: marcas dos respectivos clubes, uso editorial sem alteração.
 Miniatura: {"; ".join(creditos_miniatura(curto=True))}. Fotos recortadas e tratadas; logotipos de apostas removidos. Miniatura sob CC BY-SA 4.0. Trilha e efeitos: compostos para este vídeo. Nenhuma imagem foi gerada por inteligência artificial.
 

@@ -40,7 +40,6 @@ Capítulos
 43:31 De olho em 2027 (o definido e as projeções)
 46:05 Fim
 
-Fontes, licenças das fotos e créditos completos: ver FONTES_E_CREDITOS.md (anexo à publicação).
 Fotos: Wikimedia Commons, com licenças livres e autor creditado na tela. Escudos: marcas dos respectivos clubes, uso editorial sem alteração.
 Miniatura: Troféu do Brasileirão: Phill ad, CC BY 4.0, Wikimedia Commons; Pedro (Flamengo): Jester77aa08, CC BY-SA 4.0, Wikimedia Commons; Jhon Arias (Palmeiras): Pichotito1821, CC BY 4.0, Wikimedia Commons; Ramón Sosa (Palmeiras): NullReason, CC BY-SA 4.0, Wikimedia Commons; Neymar (Santos): JoãoDaCunhaNeto, CC0, Wikimedia Commons; Estádio lotado (Couto Pereira): Custodiotiago1986, CC BY-SA 4.0, Wikimedia Commons; Estádio lotado (Arena Corinthians): Legionarius, CC BY-SA 3.0, Wikimedia Commons. Fotos recortadas e tratadas; logotipos de apostas removidos. Miniatura sob CC BY-SA 4.0. Trilha e efeitos: compostos para este vídeo. Nenhuma imagem foi gerada por inteligência artificial.
 
