@@ -1,0 +1,22 @@
+{
+ "id": "L02",
+ "quem": "ADRIAN",
+ "texto": "Apaga! Apaga! Apaga!",
+ "palavras": [
+  {
+   "p": "Apaga",
+   "t0": 0.095,
+   "t1": 0.72
+  },
+  {
+   "p": "Apaga",
+   "t0": 1.5,
+   "t1": 2.125
+  },
+  {
+   "p": "Apaga",
+   "t0": 2.909,
+   "t1": 3.534
+  }
+ ]
+}

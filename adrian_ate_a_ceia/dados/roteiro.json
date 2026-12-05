@@ -1,0 +1,158 @@
+{
+  "titulo": "Dia 1: o Adrian inventou uma namorada pra ceia de Natal",
+  "dias_para_ceia": 19,
+  "vozes": {
+    "NARRADORA": {
+      "voz": "pt-BR-ThalitaMultilingualNeural",
+      "rate": "+18%",
+      "pitch": "+0Hz"
+    },
+    "ADRIAN": {
+      "voz": "pt-BR-AntonioNeural",
+      "rate": "+10%",
+      "pitch": "+14Hz"
+    },
+    "MAE": {
+      "voz": "pt-BR-FranciscaNeural",
+      "rate": "+12%",
+      "pitch": "-4Hz"
+    },
+    "TIA": {
+      "voz": "pt-BR-FranciscaNeural",
+      "rate": "+20%",
+      "pitch": "+26Hz"
+    }
+  },
+  "falas": [
+    {
+      "id": "L01",
+      "quem": "NARRADORA",
+      "texto": "O Adrian mentiu pra família inteira."
+    },
+    {
+      "id": "L02",
+      "quem": "ADRIAN",
+      "texto": "Apaga! Apaga! Apaga!"
+    },
+    {
+      "id": "L03",
+      "quem": "NARRADORA",
+      "texto": "A tia Cleide perguntou das namoradinhas pela quadragésima vez."
+    },
+    {
+      "id": "L04",
+      "quem": "NARRADORA",
+      "texto": "E ele respondeu: tô namorando, sim."
+    },
+    {
+      "id": "L05",
+      "quem": "NARRADORA",
+      "texto": "Às três da manhã. De pijama de dinossauro."
+    },
+    {
+      "id": "L06",
+      "quem": "NARRADORA",
+      "texto": "A mãe viu. E a mãe respondeu."
+    },
+    {
+      "id": "L07",
+      "quem": "MAE",
+      "texto": "Namorando?! Traz ela na ceia de Natal! A família toda quer conhecer!"
+    },
+    {
+      "id": "L08",
+      "quem": "NARRADORA",
+      "texto": "A ceia."
+    },
+    {
+      "id": "L09",
+      "quem": "NARRADORA",
+      "texto": "Agora olha o estado dele."
+    },
+    {
+      "id": "L11",
+      "quem": "NARRADORA",
+      "texto": "O quarto tem mais copo sujo que a cozinha."
+    },
+    {
+      "id": "L12",
+      "quem": "NARRADORA",
+      "texto": "A última mulher que falou com ele foi a do GPS."
+    },
+    {
+      "id": "L13",
+      "quem": "NARRADORA",
+      "texto": "E o único relacionamento sério dele é com essa espada de madeira."
+    },
+    {
+      "id": "L14",
+      "quem": "TIA",
+      "texto": "Manda uma foto de vocês dois juntinhos pra tia ver!"
+    },
+    {
+      "id": "L15",
+      "quem": "ADRIAN",
+      "texto": "Juntinhos..."
+    },
+    {
+      "id": "L16",
+      "quem": "NARRADORA",
+      "texto": "Ele pegou o esfregão. Botou a peruca do Carnaval. E mandou."
+    },
+    {
+      "id": "L17",
+      "quem": "TIA",
+      "texto": "Adrian... ela é de pano?"
+    },
+    {
+      "id": "L18",
+      "quem": "MAE",
+      "texto": "Que moça magrinha. Ela come?"
+    },
+    {
+      "id": "L19",
+      "quem": "NARRADORA",
+      "texto": "E a família toda confirmou."
+    },
+    {
+      "id": "L20",
+      "quem": "NARRADORA",
+      "texto": "Quarenta e três parentes. Quarenta e três perguntas."
+    },
+    {
+      "id": "L21",
+      "quem": "NARRADORA",
+      "texto": "Faltam dezenove dias. Namorada: zero por cento."
+    },
+    {
+      "id": "L22",
+      "quem": "NARRADORA",
+      "texto": "Como ele sai dessa? Comenta uma palavra: vizinha ou atriz?"
+    },
+    {
+      "id": "L23",
+      "quem": "NARRADORA",
+      "texto": "Vizinha, que só falou com ele uma vez: pra reclamar da espada."
+    },
+    {
+      "id": "L24",
+      "quem": "NARRADORA",
+      "texto": "Ou atriz, de aluguel, com os quarenta e sete reais que ele tem."
+    },
+    {
+      "id": "L25",
+      "quem": "NARRADORA",
+      "texto": "A mais comentada decide o dia dois."
+    },
+    {
+      "id": "L26",
+      "quem": "NARRADORA",
+      "texto": "Ah, e a vó já comprou o presente dela."
+    },
+    {
+      "id": "L27",
+      "quem": "ADRIAN",
+      "texto": "Não. Não, não, não!"
+    }
+  ]
+}

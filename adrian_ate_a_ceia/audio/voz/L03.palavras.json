@@ -1,0 +1,52 @@
+{
+ "id": "L03",
+ "quem": "NARRADORA",
+ "texto": "A tia Cleide perguntou das namoradinhas pela quadragésima vez.",
+ "palavras": [
+  {
+   "p": "A",
+   "t0": 0.044,
+   "t1": 0.15
+  },
+  {
+   "p": "tia",
+   "t0": 0.15,
+   "t1": 0.373
+  },
+  {
+   "p": "Cleide",
+   "t0": 0.373,
+   "t1": 0.743
+  },
+  {
+   "p": "perguntou",
+   "t0": 0.743,
+   "t1": 1.209
+  },
+  {
+   "p": "das",
+   "t0": 1.21,
+   "t1": 1.337
+  },
+  {
+   "p": "namoradinhas",
+   "t0": 1.337,
+   "t1": 1.951
+  },
+  {
+   "p": "pela",
+   "t0": 1.951,
+   "t1": 2.163
+  },
+  {
+   "p": "quadragésima",
+   "t0": 2.163,
+   "t1": 3.042
+  },
+  {
+   "p": "vez",
+   "t0": 3.042,
+   "t1": 3.402
+  }
+ ]
+}
