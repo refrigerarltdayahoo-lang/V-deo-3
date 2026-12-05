@@ -13,7 +13,7 @@ serviço pago.
 | arquivo | o que é |
 |---|---|
 | `../video_pronto/BRASILEIRAO_2026_DOCUMENTARIO.mp4` | vídeo final, fora do git (como pede o CLAUDE.md) |
-| `../video_pronto/BRASILEIRAO_2026_DOCUMENTARIO_LEVE.mp4` | o mesmo vídeo em 1080p com menos de 500 MB, para envio (`exportar.py --leve`) |
+| `../video_pronto/BRASILEIRAO_2026_DOCUMENTARIO_LEVE.mp4` | o mesmo vídeo em 1080p com menos de 400 MB, para envio (`exportar.py --leve`) |
 | `MINIATURA_YOUTUBE.png` | miniatura 1280 × 720 escolhida (= `MINIATURA_V3.png`) |
 | `MINIATURA_V1.png`, `_V2.png`, `_V3.png` | as três versões da miniatura (BRASILEIRÃO 2026 / O ANO DA LOUCURA) |
 | `MINIATURAS.md` | avaliação das três, créditos e licenças de cada foto, retoques, limitações |
@@ -68,7 +68,7 @@ node render.js --quadros "12.5,300"               # quadros soltos para conferir
 node render.js --workers 3                        # segmentos (retoma de onde parou)
 python3 tools/mixar.py                            # áudio
 python3 tools/exportar.py                         # MP4 final em ../video_pronto/
-python3 tools/exportar.py --leve [--mb 490]       # mesmo vídeo em 1080p cabendo em 490 MB (duas passadas)
+python3 tools/exportar.py --leve [--mb 390]       # mesmo vídeo em 1080p cabendo em 390 MB (duas passadas)
 python3 tools/conferir.py                         # conferência (0 erro)
 python3 tools/entregaveis.py                      # textos de entrega
 python3 tools/miniaturas_preparar.py              # recortes das miniaturas (build/miniatura/)

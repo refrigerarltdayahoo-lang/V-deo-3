@@ -8,7 +8,7 @@ Uso: python3 tools/exportar.py [--sem-decodificar]
 
 Versão leve (um arquivo só, 1920 × 1080, cabendo num limite de envio): recodifica o MP4 final em duas
 passadas (x264 slow, bitrate calculado para o tamanho pedido) com o áudio refeito do mix.wav em AAC 128 kbps.
-  python3 tools/exportar.py --leve [--mb 490]   -> ../video_pronto/BRASILEIRAO_2026_DOCUMENTARIO_LEVE.mp4"""
+  python3 tools/exportar.py --leve [--mb 390]   -> ../video_pronto/BRASILEIRAO_2026_DOCUMENTARIO_LEVE.mp4"""
 import json
 import os
 import subprocess
@@ -99,6 +99,6 @@ def leve(mb):
 
 if __name__ == "__main__":
     if "--leve" in sys.argv:
-        leve(float(sys.argv[sys.argv.index("--mb") + 1]) if "--mb" in sys.argv else 490)
+        leve(float(sys.argv[sys.argv.index("--mb") + 1]) if "--mb" in sys.argv else 390)
     else:
         main()
