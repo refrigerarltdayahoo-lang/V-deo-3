@@ -4,7 +4,11 @@ Antes de juntar, cada segmento é verificado: impressão digital igual à da lin
 quadros esperado, resolução, fps e decodificação sem erro. Só então a junção é feita sem recodificar
 (concat -c copy) e o áudio entra como AAC 192 kbps.
 Saída: ../video_pronto/BRASILEIRAO_2026_DOCUMENTARIO.mp4 (fora do git, como pede o CLAUDE.md).
-Uso: python3 tools/exportar.py [--sem-decodificar]"""
+Uso: python3 tools/exportar.py [--sem-decodificar]
+
+Versão leve (um arquivo só, 1920 × 1080, cabendo num limite de envio): recodifica o MP4 final em duas
+passadas (x264 slow, bitrate calculado para o tamanho pedido) com o áudio refeito do mix.wav em AAC 128 kbps.
+  python3 tools/exportar.py --leve [--mb 490]   -> ../video_pronto/BRASILEIRAO_2026_DOCUMENTARIO_LEVE.mp4"""
 import json
 import os
 import subprocess
@@ -19,6 +23,7 @@ if PLANO.get("previa"):
     raise SystemExit("a linha do tempo usa tempos estimados: rode tools/montar.py com as vozes transcritas")
 SAIDA = os.path.join(os.path.dirname(RAIZ), "video_pronto", "BRASILEIRAO_2026_DOCUMENTARIO.mp4")
 FPS = TL["fps"]
+SAIDA_LEVE = SAIDA.replace(".mp4", "_LEVE.mp4")
 
 
 def impressao_atual():
@@ -68,5 +73,32 @@ def main():
     print("gravado", SAIDA, f"{os.path.getsize(SAIDA) / 1e6:.0f} MB")
 
 
+def leve(mb):
+    """Mesmo vídeo em 1080p, recodificado para caber em `mb` megabytes (1 MB = 10^6 bytes)."""
+    if not os.path.exists(SAIDA):
+        raise SystemExit("exporte a versão completa primeiro (python3 tools/exportar.py)")
+    dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", SAIDA],
+                               capture_output=True, text=True, check=True).stdout)
+    audio = 128_000
+    video = int(mb * 1e6 * 8 * 0.985 / dur - audio)        # 1,5% de folga para o contêiner
+    if video < 600_000:
+        raise SystemExit(f"{mb} MB é pouco para {dur / 60:.0f} min em 1080p ({video // 1000} kbps de vídeo)")
+    log = os.path.join(RAIZ, "build", "leve_2passadas")
+    x264 = ["-c:v", "libx264", "-preset", "slow", "-b:v", str(video), "-maxrate", str(video * 3), "-bufsize", str(video * 6),
+            "-pix_fmt", "yuv420p", "-profile:v", "high", "-level", "4.1", "-passlogfile", log]
+    print(f"versão leve: {dur:.1f} s, vídeo {video // 1000} kbps + áudio {audio // 1000} kbps", flush=True)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-stats", "-i", SAIDA, "-an", *x264, "-pass", "1", "-f", "null", "-"], check=True)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-stats", "-i", SAIDA, "-i", os.path.join(RAIZ, "build", "audio", "mix.wav"),
+                    "-map", "0:v", "-map", "1:a", *x264, "-pass", "2", "-c:a", "aac", "-b:a", str(audio), "-ar", "48000",
+                    "-t", f"{dur:.3f}", "-movflags", "+faststart", "-map_metadata", "0", SAIDA_LEVE], check=True)
+    for f in os.listdir(os.path.dirname(log)):
+        if f.startswith(os.path.basename(log)):
+            os.remove(os.path.join(os.path.dirname(log), f))
+    print("gravado", SAIDA_LEVE, f"{os.path.getsize(SAIDA_LEVE) / 1e6:.0f} MB")
+
+
 if __name__ == "__main__":
-    main()
+    if "--leve" in sys.argv:
+        leve(float(sys.argv[sys.argv.index("--mb") + 1]) if "--mb" in sys.argv else 490)
+    else:
+        main()
