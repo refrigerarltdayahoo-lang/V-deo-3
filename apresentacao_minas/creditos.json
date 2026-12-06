@@ -1,0 +1,134 @@
+{
+ "hero": {
+  "file": "Mar de morros da Serra da Mantiqueira.jpg",
+  "autor": "Frederico Tomas de Souza e Miranda",
+  "licenca": "CC BY-SA 4.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Mar_de_morros_da_Serra_da_Mantiqueira.jpg"
+ },
+ "curral": {
+  "file": "Serra do Curral, BH - MG - panoramio (1).jpg",
+  "autor": "Paulo JC Nogueira",
+  "licenca": "CC BY-SA 3.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Serra_do_Curral,_BH_-_MG_-_panoramio_(1).jpg"
+ },
+ "pampulha": {
+  "file": "Vista da Igrejinha da Pampulha (Igreja de São Francisco de Assis).JPG",
+  "autor": "Allan Vigiano",
+  "licenca": "CC BY-SA 4.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Vista_da_Igrejinha_da_Pampulha_(Igreja_de_S%C3%A3o_Francisco_de_Assis).JPG"
+ },
+ "mercado": {
+  "file": "Mercado Central, Belo Horizonte, Minas Gerais - 2023-11-05 - DSC01893 (cropped).jpg",
+  "autor": "Paulo SP/ Wikimedia",
+  "licenca": "CC BY-SA 4.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Mercado_Central,_Belo_Horizonte,_Minas_Gerais_-_2023-11-05_-_DSC01893_(cropped).jpg"
+ },
+ "liberdade": {
+  "file": "Praça da Liberdade, Belo Horizonte, Minas Gerais, Brasil, Brazil 2022.jpg",
+  "autor": "Tet",
+  "licenca": "CC0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Pra%C3%A7a_da_Liberdade,_Belo_Horizonte,_Minas_Gerais,_Brasil,_Brazil_2022.jpg"
+ },
+ "estrada": {
+  "file": "Estrada que liga a LMG-760 a Conceição de Minas, Dionísio MG.JPG",
+  "autor": "HVL",
+  "licenca": "CC BY 4.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Estrada_que_liga_a_LMG-760_a_Concei%C3%A7%C3%A3o_de_Minas,_Dion%C3%ADsio_MG.JPG"
+ },
+ "rural": {
+  "file": "Estrada rural em Montes Claros MG.jpg",
+  "autor": "Uirá Porã",
+  "licenca": "CC BY-SA 2.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Estrada_rural_em_Montes_Claros_MG.jpg"
+ },
+ "tabuleiro": {
+  "file": "Cachoeira do tabuleiro 01.jpg",
+  "autor": "Dlgoncalves",
+  "licenca": "CC BY-SA 4.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Cachoeira_do_tabuleiro_01.jpg"
+ },
+ "tropeiro": {
+  "file": "Feijão Tropeiro.jpg",
+  "autor": "Márcia Cristina Machado",
+  "licenca": "CC BY-SA 4.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Feij%C3%A3o_Tropeiro.jpg"
+ },
+ "paoqueijo": {
+  "file": "Pão de Queijo mineiro.JPG",
+  "autor": "Thácio",
+  "licenca": "CC BY-SA 4.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:P%C3%A3o_de_Queijo_mineiro.JPG"
+ },
+ "queijo": {
+  "file": "Queijo Maria Nunes 12.jpg",
+  "autor": "Joalpe",
+  "licenca": "CC BY-SA 4.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Queijo_Maria_Nunes_12.jpg"
+ },
+ "fogao": {
+  "file": "Fogão de lenha em MG 01.jpg",
+  "autor": "Túllio F",
+  "licenca": "CC BY-SA 4.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Fog%C3%A3o_de_lenha_em_MG_01.jpg"
+ },
+ "doce": {
+  "file": "Doce-de-leite-na-palha.jpg",
+  "autor": "DiversionForARainyDay",
+  "licenca": "CC BY-SA 4.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Doce-de-leite-na-palha.jpg"
+ },
+ "ouropreto": {
+  "file": "Vista panorâmica parcial de Ouro Preto.jpg",
+  "autor": "Luiz Roberto Krauss",
+  "licenca": "CC BY-SA 4.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Vista_panor%C3%A2mica_parcial_de_Ouro_Preto.jpg"
+ },
+ "tiradentes_mon": {
+  "file": "Monumento de Tiradentes ao entardecer, Praça Tiradentes, Ouro Preto, Minas Gerais.jpg",
+  "autor": "EricaAzzellini",
+  "licenca": "CC BY-SA 4.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Monumento_de_Tiradentes_ao_entardecer,_Pra%C3%A7a_Tiradentes,_Ouro_Preto,_Minas_Gerais.jpg"
+ },
+ "diamantina": {
+  "file": "Centro Histórico de Diamantina (Amanhecer).jpg",
+  "autor": "Demetrio Jereissati",
+  "licenca": "CC BY-SA 4.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Centro_Hist%C3%B3rico_de_Diamantina_(Amanhecer).jpg"
+ },
+ "profetas": {
+  "file": "Doze profetas de Aleijadinho - Congonhas - 20260112173127.jpg",
+  "autor": "Rkieferbaum",
+  "licenca": "CC BY-SA 4.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Doze_profetas_de_Aleijadinho_-_Congonhas_-_20260112173127.jpg"
+ },
+ "canastra": {
+  "file": "PARNA da Serra da Canastra - Guiximenes(001).jpg",
+  "autor": "Guilherme Ximenes C Dias",
+  "licenca": "CC BY-SA 4.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:PARNA_da_Serra_da_Canastra_-_Guiximenes(001).jpg"
+ },
+ "cascadanta": {
+  "file": "Serra da Canastra, Casca D'anta.jpg",
+  "autor": "Gustavo Couto",
+  "licenca": "CC BY-SA 4.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Serra_da_Canastra,_Casca_D%27anta.jpg"
+ },
+ "cipo": {
+  "file": "Parque Nacional da Serra do Cipó - Bruno Leandro Wagner - 3K6A6872 03.jpg",
+  "autor": "Bruno L Wagner",
+  "licenca": "CC BY-SA 4.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Parque_Nacional_da_Serra_do_Cip%C3%B3_-_Bruno_Leandro_Wagner_-_3K6A6872_03.jpg"
+ },
+ "capitolio": {
+  "file": "Represa de Furnas - Capitólio-MG.jpg",
+  "autor": "Leonardo Augusto de Moura Martins",
+  "licenca": "CC BY-SA 4.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:Represa_de_Furnas_-_Capit%C3%B3lio-MG.jpg"
+ },
+ "entardecer": {
+  "file": "Pôr do sol sob os vales mineiros.JPG",
+  "autor": "Hugo Castelani Pyramo Gomes Cordeiro",
+  "licenca": "CC BY-SA 4.0",
+  "pagina": "https://commons.wikimedia.org/wiki/File:P%C3%B4r_do_sol_sob_os_vales_mineiros.JPG"
+ }
+}
