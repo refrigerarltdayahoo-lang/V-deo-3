@@ -263,7 +263,7 @@ plano(Wd('L10', 0) - 0.05, Wd('L11', 0) - 0.05, (t) => {
   let s = R(-300, -300, 1680, 2520, 0, '#cfd8e6', 0) + R(-300, 1500, 1680, 800, 0, '#8a8fa3', 0) + P('M-300,1500 L1380,1500', 'none', 10);
   s += porta(180, 1500, 1.15, '301') + porta(900, 1500, 1.15, '302');
   const td = Wd('L10', 3), t2 = Wd('L10', 7);
-  s += aviso(440, 830, 0.82, -4, 'CONDOMÍNIO · RECLAMAÇÃO', ['Contra: ap. 301 (Adrian)', 'barulho de espada', 'Horário: 03:00', 'eu não aguento mais', 'Quem reclamou: ap. 302'], pop(t, td - 0.1, 0.25));
+  s += aviso(440, 830, 0.82, -4, 'CONDOMÍNIO · RECLAMAÇÃO', ['Contra: ap. 301 (Adrian)', 'barulho de espada', 'Horário: 03:00', 'eu não aguento mais', 'Quem reclamou: ap. 302'], 0.92 + 0.08 * pop(t, td - 0.1, 0.25));
   if (t >= t2) {
     s += aviso(650, 900, 0.82, 5, 'CONDOMÍNIO · RECLAMAÇÃO', ['Contra: ap. 301 (Adrian)', 'barulho de espada', 'Horário: 03:00', 'DE NOVO', 'Quem reclamou: ap. 302'], pop(t, t2, 0.22));
     s += G(carimbo(0, 0, '2 VEZES', COR.verm, 90, -12), 640, 1140, 1.5 - 0.5 * E.out(prog(t, Wd('L10', 8), Wd('L10', 8) + 0.15)));
