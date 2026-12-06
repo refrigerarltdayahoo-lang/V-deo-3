@@ -1,0 +1,12 @@
+{
+  "titulo": "Buracos Negros: o fim da física como a gente conhece",
+  "tom": "ousado, didático, visual, espaço sideral com roxo e laranja neon",
+  "formato": "Presentation",
+  "slides": [
+    {"titulo": "Buracos Negros", "descricao": "Capa impactante: o objeto mais extremo do universo", "pontos": ["Onde nem a luz escapa"]},
+    {"titulo": "O que é?", "descricao": "Uma região onde a gravidade é tão forte que nada escapa", "pontos": ["Nasce da morte de estrelas gigantes", "Horizonte de eventos = ponto sem volta"]},
+    {"titulo": "Números absurdos", "descricao": "Slide de destaque com números grandes", "pontos": ["Sgr A*: 4 milhões de Sóis", "TON 618: 66 bilhões de Sóis", "Tempo desacelera perto do horizonte"]},
+    {"titulo": "Mito x Verdade", "descricao": "Comparação em duas colunas", "pontos": ["Mito: aspiram tudo ao redor", "Verdade: só atraem como qualquer massa", "Mito: são buracos", "Verdade: são objetos densíssimos"]},
+    {"titulo": "Conclusão", "descricao": "Fechamento com chamada para ação", "pontos": ["A primeira foto real foi em 2019", "Segue o canal para o próximo!"]}
+  ]
+}
