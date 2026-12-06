@@ -17,7 +17,7 @@ def carregar(path):
 def para_canva(d):
     return {
         "format": d.get("formato", "Presentation"),
-        "brief": f"{d['titulo']}. Tom: {d.get('tom', 'limpo e moderno')}. Identidade visual consistente, títulos grandes, pouco texto por slide.",
+        "brief": f"{d['titulo']}. Tom: {d.get('tom', 'limpo e moderno')}. Identidade visual consistente, títulos grandes, pouco texto por slide. {d.get('regras_visuais', '')}",
         "outline": {"sections": [
             {"title": s["titulo"], "description": s.get("descricao", ""), "points": s.get("pontos", [])}
             for s in d["slides"]]},
