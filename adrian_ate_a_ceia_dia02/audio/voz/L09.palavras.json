@@ -1,0 +1,27 @@
+{
+ "id": "L09",
+ "quem": "VIZINHA",
+ "texto": "Rebeca Diamante. Nome artístico.",
+ "palavras": [
+  {
+   "p": "Rebeca",
+   "t0": 0.065,
+   "t1": 0.603
+  },
+  {
+   "p": "Diamante",
+   "t0": 0.614,
+   "t1": 1.315
+  },
+  {
+   "p": "Nome",
+   "t0": 1.638,
+   "t1": 2.004
+  },
+  {
+   "p": "artístico",
+   "t0": 2.069,
+   "t1": 2.726
+  }
+ ]
+}

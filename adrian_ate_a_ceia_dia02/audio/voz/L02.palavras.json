@@ -1,0 +1,17 @@
+{
+ "id": "L02",
+ "quem": "ADRIAN",
+ "texto": "Em moedinha!",
+ "palavras": [
+  {
+   "p": "Em",
+   "t0": 0.095,
+   "t1": 0.198
+  },
+  {
+   "p": "moedinha",
+   "t0": 0.209,
+   "t1": 0.891
+  }
+ ]
+}

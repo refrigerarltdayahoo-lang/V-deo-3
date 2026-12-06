@@ -18,3 +18,8 @@ para salvar o Rafa ou **B · CONTINUAR** com a Luna até a porta 100.
 `video_final/adrian_ate_a_ceia_dia01.mp4` (66 s, com vozes grátis) e capa `video_final/adrian_ate_a_ceia_dia01_capa.png`.
 O Adrian mente pro grupo da família que está namorando; faltam 19 dias pra ceia e a "namorada" é um esfregão de peruca.
 Voto: **VIZINHA** ou **ATRIZ**. Projeto, análise do reel de referência e roteiro em `adrian_ate_a_ceia/`.
+
+## Dia 2: o Adrian alugou uma namorada de R$ 47
+`video_final/adrian_ate_a_ceia_dia02.mp4` (68,6 s, com vozes grátis) e capa `video_final/adrian_ate_a_ceia_dia02_capa.png`.
+O público escolheu ATRIZ: com R$ 47 em moedinha ele faz um teste de elenco e quem aparece é a vizinha do 302, "Rebeca Diamante".
+Voto: **ESPADA** ou **EMPREGO**. Projeto e roteiro em `adrian_ate_a_ceia_dia02/`.

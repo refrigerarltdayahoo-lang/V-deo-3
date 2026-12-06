@@ -1,0 +1,42 @@
+{
+ "id": "L19",
+ "quem": "NARRADORA",
+ "texto": "Faltam dezoito dias. Namorada: cinquenta por cento.",
+ "palavras": [
+  {
+   "p": "Faltam",
+   "t0": 0.042,
+   "t1": 0.487
+  },
+  {
+   "p": "dezoito",
+   "t0": 0.487,
+   "t1": 0.964
+  },
+  {
+   "p": "dias",
+   "t0": 0.964,
+   "t1": 1.409
+  },
+  {
+   "p": "Namorada",
+   "t0": 1.697,
+   "t1": 2.322
+  },
+  {
+   "p": "cinquenta",
+   "t0": 2.502,
+   "t1": 3.074
+  },
+  {
+   "p": "por",
+   "t0": 3.074,
+   "t1": 3.19
+  },
+  {
+   "p": "cento",
+   "t0": 3.19,
+   "t1": 3.593
+  }
+ ]
+}

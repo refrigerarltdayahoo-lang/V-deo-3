@@ -1,0 +1,22 @@
+{
+ "id": "L15",
+ "quem": "VIZINHA",
+ "texto": "Amor! Meu dinossaurinho!",
+ "palavras": [
+  {
+   "p": "Amor",
+   "t0": 0.065,
+   "t1": 0.528
+  },
+  {
+   "p": "Meu",
+   "t0": 0.821,
+   "t1": 1.09
+  },
+  {
+   "p": "dinossaurinho",
+   "t0": 1.09,
+   "t1": 1.823
+  }
+ ]
+}

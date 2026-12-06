@@ -1,0 +1,22 @@
+{
+ "id": "L03",
+ "quem": "NARRADORA",
+ "texto": "Vocês escolheram atriz.",
+ "palavras": [
+  {
+   "p": "Vocês",
+   "t0": 0.042,
+   "t1": 0.508
+  },
+  {
+   "p": "escolheram",
+   "t0": 0.508,
+   "t1": 1.08
+  },
+  {
+   "p": "atriz",
+   "t0": 1.081,
+   "t1": 1.536
+  }
+ ]
+}

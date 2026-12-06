@@ -1,0 +1,169 @@
+{
+  "titulo": "Dia 2: o Adrian alugou uma namorada de R$ 47",
+  "dia": 2,
+  "dias_para_ceia": 18,
+  "vozes": {
+    "NARRADORA": {
+      "voz": "pt-BR-ThalitaMultilingualNeural",
+      "rate": "+18%",
+      "pitch": "+0Hz"
+    },
+    "ADRIAN": {
+      "voz": "pt-BR-AntonioNeural",
+      "rate": "+10%",
+      "pitch": "+14Hz"
+    },
+    "MAE": {
+      "voz": "pt-BR-FranciscaNeural",
+      "rate": "+12%",
+      "pitch": "-4Hz"
+    },
+    "TIA": {
+      "voz": "pt-BR-FranciscaNeural",
+      "rate": "+20%",
+      "pitch": "+26Hz"
+    },
+    "VIZINHA": {
+      "voz": "pt-BR-ThalitaMultilingualNeural",
+      "rate": "+16%",
+      "pitch": "-18Hz"
+    }
+  },
+  "falas": [
+    {
+      "id": "L01",
+      "quem": "NARRADORA",
+      "texto": "O Adrian vai alugar uma namorada com quarenta e sete reais."
+    },
+    {
+      "id": "L02",
+      "quem": "ADRIAN",
+      "texto": "Em moedinha!"
+    },
+    {
+      "id": "L03",
+      "quem": "NARRADORA",
+      "texto": "Vocês escolheram atriz."
+    },
+    {
+      "id": "L04",
+      "quem": "NARRADORA",
+      "texto": "A primeira cobrava quatro mil. Leu o anúncio e bloqueou ele."
+    },
+    {
+      "id": "L05",
+      "quem": "NARRADORA",
+      "texto": "A segunda cobrava quatrocentos. E só sabe fazer árvore."
+    },
+    {
+      "id": "L06",
+      "quem": "NARRADORA",
+      "texto": "A terceira cobrava quarenta e sete. Certinho."
+    },
+    {
+      "id": "L07",
+      "quem": "NARRADORA",
+      "texto": "Aí ela tocou a campainha. E, gente..."
+    },
+    {
+      "id": "L08",
+      "quem": "ADRIAN",
+      "texto": "A vizinha do três zero dois?!"
+    },
+    {
+      "id": "L09",
+      "quem": "VIZINHA",
+      "texto": "Rebeca Diamante. Nome artístico."
+    },
+    {
+      "id": "L10",
+      "quem": "NARRADORA",
+      "texto": "A mesma que denunciou ele pro síndico. Duas vezes."
+    },
+    {
+      "id": "L11",
+      "quem": "VIZINHA",
+      "texto": "Eu topo. Mas tem regras."
+    },
+    {
+      "id": "L12",
+      "quem": "NARRADORA",
+      "texto": "Não pode encostar. A espada vai pro armário."
+    },
+    {
+      "id": "L13",
+      "quem": "NARRADORA",
+      "texto": "E se perguntarem do esfregão: era ela de cabelo molhado."
+    },
+    {
+      "id": "L14",
+      "quem": "NARRADORA",
+      "texto": "Aí a mãe ligou. De vídeo. Agora."
+    },
+    {
+      "id": "L15",
+      "quem": "VIZINHA",
+      "texto": "Amor! Meu dinossaurinho!"
+    },
+    {
+      "id": "L16",
+      "quem": "TIA",
+      "texto": "Ué... você não era de pano?"
+    },
+    {
+      "id": "L17",
+      "quem": "VIZINHA",
+      "texto": "Tava de cabelo molhado, tia."
+    },
+    {
+      "id": "L18",
+      "quem": "MAE",
+      "texto": "Que moça linda! Já é da família!"
+    },
+    {
+      "id": "L19",
+      "quem": "NARRADORA",
+      "texto": "Faltam dezoito dias. Namorada: cinquenta por cento."
+    },
+    {
+      "id": "L20",
+      "quem": "VIZINHA",
+      "texto": "Ah, os quarenta e sete são por hora, tá?"
+    },
+    {
+      "id": "L21",
+      "quem": "NARRADORA",
+      "texto": "A ceia dura seis horas. Faltam duzentos e trinta e cinco reais."
+    },
+    {
+      "id": "L22",
+      "quem": "NARRADORA",
+      "texto": "Como ele arruma esse dinheiro? Comenta uma palavra: espada ou emprego?"
+    },
+    {
+      "id": "L23",
+      "quem": "NARRADORA",
+      "texto": "Espada: vender o único amor verdadeiro dele."
+    },
+    {
+      "id": "L24",
+      "quem": "NARRADORA",
+      "texto": "Ou emprego: palavra que ele nunca falou em voz alta."
+    },
+    {
+      "id": "L25",
+      "quem": "NARRADORA",
+      "texto": "A mais comentada decide o dia três."
+    },
+    {
+      "id": "L26",
+      "quem": "VIZINHA",
+      "texto": "Ah, e o meu ex vai na ceia. É seu primo."
+    },
+    {
+      "id": "L27",
+      "quem": "ADRIAN",
+      "texto": "O Kléber?!"
+    }
+  ]
+}

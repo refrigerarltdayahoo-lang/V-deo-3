@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Capa — Adrian até a ceia, Dia 1</title>
+<style>
+@font-face{font-family:'Inter';src:url(../assets/fonts/inter-latin-600-normal.woff2) format('woff2');font-weight:600}
+@font-face{font-family:'Inter';src:url(../assets/fonts/inter-latin-700-normal.woff2) format('woff2');font-weight:700}
+@font-face{font-family:'Inter';src:url(../assets/fonts/inter-latin-800-normal.woff2) format('woff2');font-weight:800}
+@font-face{font-family:'Barlow Condensed';src:url(../assets/fonts/barlow-condensed-latin-800-normal.woff2) format('woff2');font-weight:800}
+@font-face{font-family:'Barlow Condensed';src:url(../assets/fonts/barlow-condensed-latin-900-normal.woff2) format('woff2');font-weight:900}
+html,body{margin:0;padding:0;background:#000}
+#frame{position:relative;width:1080px;height:1920px;overflow:hidden}
+</style>
+</head>
+<body>
+<div id="frame"><svg id="root" xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920"></svg></div>
+<!-- carrega as fontes antes do primeiro quadro -->
+<div style="position:absolute;left:-9999px;font-family:Inter;font-weight:800">.<span style="font-weight:600">.</span><span style="font-weight:700">.</span><span style="font-family:'Barlow Condensed';font-weight:900">.</span><span style="font-family:'Barlow Condensed';font-weight:800">.</span></div>
+<script src="timeline.js"></script>
+<script src="lib.js"></script>
+<script src="art.js"></script>
+<script src="art2.js"></script>
+<script src="scenes.js"></script>
+<script>
+// Capa do Reels: título e imagem dentro do recorte 3:4 (y 240–1680) da grade do perfil.
+const svgC = document.getElementById('root');
+let c = '<defs>' + defs() + '</defs>' + raios(540, 1050, 20, '#8e2fa8', '#a447be', 0.2);
+for (let i = 0; i < 12; i++) c += brilho(120 + ((i * 173) % 860), 760 + ((i * 97) % 700), 16 + (i % 3) * 8, '#fff6c8');
+c += G(T(0, 0, 'DIA 2', { size: 110, fam: 'Barlow Condensed', wt: 900, fill: '#ffd84d', sw: 20 }), 540, 330, 1, -3);
+c += G(T(0, 0, 'ELE ALUGOU', { size: 108, sw: 20 }) + T(0, 118, 'UMA NAMORADA', { size: 108, sw: 20, fill: '#9be15d' }), 540, 470, 1, -2);
+c += rebeca({ x: 660, y: 1590, s: 0.9, glam: true, oculos: 'estrela', boca: 'batom', bracos: [[[-165, -385], [-270, -300], [-190, -190]], [[165, -385], [262, -520], [282, -660]]] });
+c += G(adrianCabeca({ pijama: true, olhos: 'arregalado', boca: 'grito', suor: 2 }), 250, 1330, 0.66, -8);
+c += G(R(-200, -70, 400, 140, 26, '#fffdf6', W) + T(0, 34, 'DE R$ 47', { size: 100, fam: 'Barlow Condensed', wt: 900, fill: COR.verm, stroke: null }), 540, 1590, 1, -3);
+svgC.innerHTML = c;
+window.READY = document.fonts.ready.then(() => true);
+</script>
+</body>
+</html>

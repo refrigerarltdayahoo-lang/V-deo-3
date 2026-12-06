@@ -1,0 +1,42 @@
+{
+ "id": "L06",
+ "quem": "NARRADORA",
+ "texto": "A terceira cobrava quarenta e sete. Certinho.",
+ "palavras": [
+  {
+   "p": "A",
+   "t0": 0.044,
+   "t1": 0.129
+  },
+  {
+   "p": "terceira",
+   "t0": 0.129,
+   "t1": 0.68
+  },
+  {
+   "p": "cobrava",
+   "t0": 0.68,
+   "t1": 1.104
+  },
+  {
+   "p": "quarenta",
+   "t0": 1.104,
+   "t1": 1.496
+  },
+  {
+   "p": "e",
+   "t0": 1.496,
+   "t1": 1.538
+  },
+  {
+   "p": "sete",
+   "t0": 1.538,
+   "t1": 1.993
+  },
+  {
+   "p": "Certinho",
+   "t0": 2.288,
+   "t1": 2.903
+  }
+ ]
+}
