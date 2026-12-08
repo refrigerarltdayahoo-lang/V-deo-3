@@ -1,0 +1,16 @@
+{
+  "_sobre": "Estilo do Reels https://www.instagram.com/reel/DfC0FXtJPtv/ (referencias/reel_DfC0FXtJPtv.mp4): fala sem pausas, planos de ~5 s, salto de zoom em ~1 a cada 5 cortes, legenda branca em frase normal com palavra-chave em serifa itálica verde-limão, cartões de vidro fosco, pílula de passo no topo, telas cheias com fundo pastel e texto gigante atrás da pessoa. Camada gráfica desenhada no Remotion (pasta remotion/).",
+  "_medido": "analisar-referencia: 10,5 cortes/min, plano mediano 4,9 s, 20% dos cortes com zoom 1,16x, zoom lento 0,3%/s, 200 palavras/min, voz em 98% do vídeo, maior pausa 0,5 s, sem música, -14 LUFS",
+  "saida": {"formato": "vertical", "qualidade": "alta", "tratar_voz": true, "lufs": -14},
+  "clipe": {"marca_dagua": "auto", "cor": {"contraste": 1.05, "saturacao": 1.06}},
+  "cortes": {
+    "cortar_pausas": true,
+    "pausa_minima": 0.25,
+    "folga": 0.07,
+    "zoom_alternado": [1.0, 1.0, 1.16, 1.0, 1.0],
+    "zoom_lento": 0.012,
+    "trocar_zoom_a_cada": 5.0,
+    "ancora_zoom": [0.5, 0.32]
+  },
+  "graficos": {"tema": "vidro", "sons": true, "posicao_legenda": 0.74}
+}

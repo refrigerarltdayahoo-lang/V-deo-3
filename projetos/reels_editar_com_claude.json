@@ -1,0 +1,30 @@
+{
+  "_sobre": "Vídeo falado do usuário editado no estilo reels_falado (jump cut, zoom alternado, legenda com destaque, cartões com pop). Começa em 'Fala galera' (o começo eram instruções para o editor). Sem a marca d'água do clideo.com. Material bruto em materiais/ (fora do git).",
+  "estilo": "reels_falado",
+  "saida": {"arquivo": "saida/reels_editar_com_claude.mp4"},
+  "clipes": [
+    {"rotulo": "fala", "arquivo": "../video_bruto/vid-20261201-141742003.mp4", "inicio": 10.35, "fim": 48.45,
+     "remover_falas": ["ensinar, a", "todas as pastas,"],
+     "remover": [[26.93, 28.6]],
+     "_nota": "remover_falas tira a gaguejada ('vocês a... ensinar, a editar') e a repetição 'todas as pastas, todas as pastas'; remover tira a fala fora do roteiro depois de 'aqui na tela'"}
+  ],
+  "textos": [
+    {"texto": "EDITE SEUS VÍDEOS\nCOM O CLAUDE", "em": 0.1, "ate": {"fala": "editar seus vídeos", "ponto": "fim", "mais": 0.3},
+     "posicao": [0.5, 0.14], "tamanho": 64, "cor": "branco", "caixa": "#111116E0"}
+  ],
+  "sobreposicoes": [
+    {"cartao": {"tipo": "selo", "texto": "Claude", "subtitulo": "inteligência artificial"},
+     "em": {"fala": "essa IA"}, "ate": {"fala": "ensinar você", "mais": -0.1},
+     "posicao": [0.5, 0.17], "largura": 0.62},
+    {"cartao": {"tipo": "lista", "titulo": "Pastas do motor", "itens": ["motor_edicao", "projetos", "estilos", "materiais", "saida", "video_final"]},
+     "em": {"fala": "todas as pastas"}, "ate": {"fala": "próprias pastas", "ponto": "fim", "mais": 0.2},
+     "posicao": [0.5, 0.235], "largura": 0.56},
+    {"cartao": {"tipo": "comentario", "usuario": "você", "texto": "EDITA"},
+     "em": {"fala": "edita", "mais": -0.05},
+     "posicao": [0.5, 0.2], "largura": 0.6}
+  ],
+  "legendas": {
+    "correcoes": {"Cláudio": "Claude", "Cloud": "Claude", "cloud": "Claude", "de uma rápida": "de forma rápida",
+                  "editáveis": "editados", "comenta,": "comenta"}
+  }
+}

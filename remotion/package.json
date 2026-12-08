@@ -1,0 +1,22 @@
+{
+  "name": "motor-edicao-remotion",
+  "private": true,
+  "description": "Camada gráfica animada (legendas, cartões de vidro, cenas) do motor de edição, renderizada com Remotion.",
+  "scripts": {
+    "estudio": "remotion studio src/index.ts",
+    "renderizar": "remotion render src/index.ts Reels"
+  },
+  "dependencies": {
+    "@fontsource/instrument-serif": "5.3.0",
+    "@fontsource/inter": "5.3.0",
+    "@fontsource/jetbrains-mono": "5.2.8",
+    "@remotion/cli": "4.0.548",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.548"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "typescript": "5.6.3"
+  }
+}
