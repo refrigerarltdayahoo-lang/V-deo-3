@@ -34,3 +34,5 @@
   `gerar-historia --familia cidade_regra --semente N`). Ordem: `storyboard` → `quadros` (olhe a folha e os
   quadro_*.json) → `renderizar` → `conferir`. Prenda tudo a palavras do texto; troca de aparência só com
   `transformar` (PUF). Saída em `video_pronto/<nome>.mp4`; render de 80 s leva ~20 min com 3 workers.
+- `/roblox` (ou `/Roblox`) + roteiro: siga a skill `.claude/skills/roblox/SKILL.md` (roteiro → vídeo → conferência
+  → **uma melhoria no motor por vídeo**, registrada em `roblox_cinematic_stories/MELHORIAS.md` → YouTube pelo Composio).

@@ -31,6 +31,9 @@ python3 -m roblox_cinematic_stories catalogo   # confere: lista cenários, marca
 Precisa de Node.js 18+, ffmpeg e Python 3.10+. O render usa WebGL por software (SwiftShader),
 então funciona em servidor sem placa de vídeo.
 
+Atalho: `/roblox` + roteiro numa sessão do Claude Code faz tudo abaixo, publica no YouTube e melhora o
+motor a cada vídeo (`MELHORIAS.md` guarda o que foi feito e o que vem a seguir).
+
 ## Fazer um vídeo novo (5 passos)
 
 1. **Roteiro.** Escreva `roblox_cinematic_stories/historias/<nome>.json` (formato abaixo) ou gere um
