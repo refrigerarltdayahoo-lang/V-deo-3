@@ -103,7 +103,10 @@ O usuário pediu para postar. Se ele disser para não postar, ou pedir privado/n
    do jogo, e o YouTube trata isso como metadado enganoso.
 4. Link para o usuário: `https://youtube.com/shorts/<id>`.
 
-Se o envio falhar (endpoint mudou, conta desconectada), entregue o arquivo e diga o que bloqueou.
+Se o envio falhar (endpoint mudou, conta desconectada), entregue o arquivo e diga o que bloqueou. Erro
+`quotaExceeded` é a cota diária da API do YouTube (um upload gasta boa parte dela; renova à meia-noite do
+horário do Pacífico): não insista, avise e publique no dia seguinte. Pelo mesmo motivo, não gaste cota com
+consultas depois do upload; a resposta do upload (`status.uploadStatus: uploaded`) já confirma o envio.
 
 ## 6. Entregar
 
