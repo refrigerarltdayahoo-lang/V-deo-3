@@ -202,8 +202,12 @@ que você tem direito de usar. A trilha abaixa sozinha quando a voz fala.
 - Câmera nunca parada (push, pull, órbita, travelling, grua, zoom rápido, câmera na mão); nunca
   dentro de parede, móvel ou personagem: testa 12 ângulos por plano e, se preciso, aproxima pela linha
   de visão e abre a lente.
-- Rosto visível: penaliza ângulos de costas e qualquer um (outro personagem, móvel) entre a câmera e o rosto.
-- Legenda sobe/desce para não cobrir rosto nem placa.
+- Rosto visível: penaliza ângulos de costas e qualquer um (outro personagem, móvel) entre a câmera e o rosto;
+  sobre o ombro vira plano de dois quando quem está de frente gesticula (braços não tampam o quadro).
+- Legenda sobe/desce para não cobrir rosto nem placa; sem altura livre (close extremo), fica onde cobre
+  menos o miolo do rosto (olhos e boca). Nuca não conta como rosto.
+- Depurar uma legenda: com o renderer aberto, `window.depurarLegenda(t)` mostra o grupo, a altura escolhida
+  e as caixas de rosto naquele instante.
 - Render: relatório quadro a quadro com `pe_deslizando`, `perna_esticada`, `teletransporte`,
   `aparencia_mudou_sem_efeito`, `atravessando_objeto`, `personagens_se_atravessando`,
   `camera_dentro_de_objeto`, `camera_fora_do_comodo`, `camera_dentro_de_personagem`,
