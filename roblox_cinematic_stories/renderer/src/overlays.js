@@ -131,9 +131,10 @@ export class Indicadores {
       // ainda encostando (sem espaço do lado): sobe/desce
       for (const o of postas) if (Math.abs(o.cx - it.cx) < (o.larg + it.larg) / 2 && Math.abs(o.cy - it.cy) < (o.alt + it.alt) / 2) it.cy = o.cy + (it.cy < o.cy ? -1 : 1) * ((o.alt + it.alt) / 2 + 6);
       it.cy = clamp(it.cy, it.alt / 2 + H * 0.04, H * 0.62);
-      // ainda em cima do rosto de outro personagem (abraço, um atrás do outro) ou de outra placa:
-      // testa ao lado e acima do que atrapalha e fica com a posição que menos cobre, perto da cabeça
-      const outros = rostos.filter((r) => r.quem !== it.ind.quem);
+      // em cima de um rosto (de outro personagem no abraço, ou do próprio dono num close em que o topo
+      // da cabeça sai do quadro) ou de outra placa: testa ao lado e acima do que atrapalha e fica com a
+      // posição que menos cobre, perto da cabeça
+      const outros = rostos;
       const ret = (x, y) => ({ x0: x - it.larg / 2, x1: x + it.larg / 2, y0: y - it.alt / 2, y1: y + it.alt / 2 });
       const area = (a, b) => Math.max(0, Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0)) * Math.max(0, Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0));
       const caixaDe = (o) => ({ x0: o.cx - o.larg / 2, x1: o.cx + o.larg / 2, y0: o.cy - o.alt / 2, y1: o.cy + o.alt / 2 });

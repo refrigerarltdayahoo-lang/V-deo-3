@@ -206,8 +206,8 @@ que você tem direito de usar. A trilha abaixa sozinha quando a voz fala.
   sobre o ombro vira plano de dois quando quem está de frente gesticula (braços não tampam o quadro).
 - Legenda sobe/desce para não cobrir rosto nem placa; sem altura livre (close extremo), fica onde cobre
   menos o miolo do rosto (olhos e boca). Nuca não conta como rosto.
-- Placa de número nunca fica em cima do rosto de outro personagem: testa ao lado e acima e fica onde
-  cobre menos, perto da cabeça do dono.
+- Placa de número não fica em cima de rosto (de outro personagem no abraço, ou do próprio dono num close
+  em que o topo da cabeça sai do quadro): testa ao lado e acima e fica onde cobre menos, perto da cabeça.
 - Abraço: quem é mais alto agacha (pés plantados), as cabeças ficam na mesma altura e os dois viram o
   rosto para o mesmo lado, então de lado a câmera mostra os dois rostos colados.
 - Cômodo apertado: em plano de uma pessoa a câmera fecha o quadro em vez de abrir demais a lente (rosto
