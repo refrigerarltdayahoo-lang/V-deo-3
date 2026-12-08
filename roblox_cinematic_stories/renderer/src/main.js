@@ -279,7 +279,15 @@ async function iniciar() {
       const visivel = c.z < 1 && rosto.x > -W * 0.1 && rosto.x < W * 1.1 && rosto.y > -H * 0.2 && rosto.y < H * 1.05;
       return { x: c.x, y: c.y, pxPorMetro: pxPorMetro(cam, topo), visivel };
     };
-    seq.ind.desenhar(g2, t, W, H, proj, caixas);
+    // rostos virados para a câmera neste quadro (as placas não ficam em cima de rosto de outro)
+    const rostosQ = [];
+    for (const [quem, a] of Object.entries(seq.atores)) {
+      if (!a.visivelEm(t)) continue; const cr = a.p.centroRosto(); const c = projetar(cam, cr); if (c.z > 1 || c.z < -1) continue;
+      const yr = a.pontoRosto(t).yaw; const paraCam = Math.atan2(cam.position.x - cr.x, cam.position.z - cr.z);
+      if (Math.abs(((yr - paraCam) % (2 * Math.PI) + 3 * Math.PI) % (2 * Math.PI) - Math.PI) > 1.9) continue;
+      const k = pxPorMetro(cam, cr) * a.d.s * 0.55; rostosQ.push({ quem, x0: c.x - k, x1: c.x + k, y0: c.y - k, y1: c.y + k });
+    }
+    seq.ind.desenhar(g2, t, W, H, proj, caixas, rostosQ);
     seq.efeitos.forEach((e, k) => {
       if (e.tipo === 'onomatopeia') desenharOnomatopeia(g2, e, t, W, H, e.quem ? proj(e.quem, t) : null, k, caixas);
       else if (ICONES.includes(e.tipo)) desenharIcone(g2, e, t, W, H, e.quem ? proj(e.quem, t) : null, k);
@@ -300,6 +308,15 @@ async function iniciar() {
     const i = legendas.indice(t); if (i < 0) return null; const gr = legendas.grupos[i];
     const ts = [gr.t0 + 0.02, (gr.t0 + gr.t1) / 2, gr.t1 - 0.02];
     return { grupo: gr.palavras.map((p) => p.texto).join(' '), ts, rostos: ts.map((x) => rostosEm(x)), lugar: legendas._altura(i, W, H, (x) => rostosEm(x)) };
+  };
+
+  // depuração: onde está a câmera e para onde aponta cada rosto num instante
+  window.depurarCena = (t) => {
+    const camInfo = diretor.aplicar(t, camTmp); const P = camInfo.plano; const s = SEQ[P.seq];
+    const atores = {}; for (const [n, a] of Object.entries(s.atores)) { const r = a.pontoRosto(t); atores[n] = { p: [r.p.x, r.p.y, r.p.z].map((v) => +v.toFixed(2)), yawRosto: +r.yaw.toFixed(2), yawCorpo: +r.yawCorpo.toFixed(2) }; }
+    { posicionar(s, t); for (const [n, a] of Object.entries(s.atores)) { a.p.g?.updateMatrixWorld?.(true); const c = a.p.cabeca; c.updateMatrixWorld(true); const o = new THREE.Vector3().setFromMatrixPosition(c.matrixWorld); const f = c.localToWorld(new THREE.Vector3(0, 0, 1)).sub(o);
+      const r3 = (v) => [v.x, v.y, v.z].map((x) => +x.toFixed(2)); atores[n].cabecaMundo = r3(o); atores[n].yawCabecaReal = +Math.atan2(f.x, f.z).toFixed(2); atores[n].maoE = r3(a.p.posMao('E')); atores[n].maoD = r3(a.p.posMao('D')); } }
+    return { plano: { t0: P.t0, tipo: P.tipo, mov: P.mov, sujeitos: P.sujeitos }, notas: diretor._decidir(diretor.indice(t)).notas, cam: [camTmp.position.x, camTmp.position.y, camTmp.position.z].map((v) => +v.toFixed(2)), atores };
   };
 
   window.quadro = (f) => {

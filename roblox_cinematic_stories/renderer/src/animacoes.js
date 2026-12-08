@@ -303,6 +303,10 @@ export class Ator {
     let yawRosto = yaw;
     let ol = null; for (const o of this.olhares) if (t >= o.t0 && t <= (o.t1 ?? 1e9)) ol = o;
     if (ol && ol.alvo !== 'camera') { try { const q = this.mundo._alvoXZ(ol.alvo, t); if (q.ator !== this) yawRosto = yaw + clamp(angDif(yaw, Math.atan2(q.x - x, q.z - z)), -1.5, 1.5); } catch (e) { /* alvo sem posição */ } }
+    for (const g of this.gestos) {
+      if (g.tipo !== 'abracar') continue; const t1 = g.t1 ?? g.t0 + 1.5; const w = janela(t, g.t0, t1, Math.min(0.25, (t1 - g.t0) / 3)); if (w <= 0) continue;
+      try { const q = this.mundo._alvoXZ(g.com, t); if (q.ator && q.ator !== this) { yawRosto += this._giroAbraco(g.com) * w; y -= this._agachaAbraco(q.ator.d) * w * 0.92; } } catch (e) { /* sem par */ }
+    }
     return { p: new THREE.Vector3(x, y, z), yaw: yawRosto, yawCorpo: yaw };
   }
 
@@ -471,22 +475,35 @@ export class Ator {
     const po = outro.posicaoEm(t); const eu = this.posicaoEm(t); const od = outro.d;
     const dx = po.x - eu.x, dz = po.z - eu.z, dist = Math.hypot(dx, dz);
     const dir = { x: dx / Math.max(dist, 1e-4), z: dz / Math.max(dist, 1e-4) };
-    const lateral = { x: dir.z, z: -dir.x };
-    // altura do abraço: ombros de quem é mais baixo
-    const alturaOmbroOutro = od.perna + od.th * 0.72, minha = this.d.perna + this.d.th * 0.72;
-    const yAlvo = Math.min(alturaOmbroOutro, minha) - 0.04;
+    const lateral = { x: dir.z, z: -dir.x };          // minha esquerda
+    // quem é mais alto agacha (quadril desce e vai para trás, pés plantados): as cabeças ficam na mesma
+    // altura, cada uma sobre o ombro do outro, e os dois rostos aparecem (um de cada lado do abraço)
+    const c = this._agachaAbraco(od);
+    pose.pelveY -= c * w; pose.pelveZ = (pose.pelveZ || 0) - c * 0.55 * w;
+    pose.tronco.x += (0.06 + c * 0.6) * w;
+    // braços pelas costas do outro, na altura dos ombros de quem fica mais baixo (já agachado)
+    const ombroOutro = od.perna + od.th * 0.72 - outro._agachaAbraco(this.d), meu = this.d.perna + this.d.th * 0.72 - c;
+    const yAlvo = Math.min(ombroOutro, meu) - 0.04;
     const atras = od.td / 2 + 0.05;
     for (const [L, k] of [['E', 1], ['D', -1]]) {
       const lat = (od.tw / 2 - 0.02) * k * 0.9;
-      pose.ikMao[L] = V(po.x + dir.x * atras + lateral.x * lat * -1, yAlvo, po.z + dir.z * atras + lateral.z * lat * -1);
-      // cotovelo por fora do corpo do outro
-      pose.poloMao = pose.poloMao || {};
-      pose.poloMao[L] = V(eu.x - lateral.x * k * 1.5 + dir.x * 0.3, yAlvo - 0.2, eu.z - lateral.z * k * 1.5 + dir.z * 0.3);
+      // cada mão do seu lado (E = minha esquerda = +lateral), sem cruzar os braços
+      pose.ikMao[L] = V(po.x + dir.x * atras + lateral.x * lat, yAlvo, po.z + dir.z * atras + lateral.z * lat);
+      pose.poloMao = pose.poloMao || {};      // cotovelo por fora do corpo do outro
+      pose.poloMao[L] = V(eu.x + lateral.x * k * 1.5 + dir.x * 0.3, yAlvo - 0.2, eu.z + lateral.z * k * 1.5 + dir.z * 0.3);
     }
     pose.pesoIK = w;
-    // quem é mais alto se inclina
-    if (minha > alturaOmbroOutro + 0.1) pose.tronco.x += 0.35 * w; else pose.tronco.x += 0.06 * w;
-    pose.cabeca.y += 0.35 * w; pose.cabeca.x += 0.1 * w;
+    pose.cabeca.y += this._giroAbraco(g.com) * w; pose.cabeca.x += 0.06 * w;
+  }
+
+  // rosto colado no do outro, os dois virados para o mesmo lado do abraço (um gira para a esquerda,
+  // o outro para a direita): de lado, a câmera vê os dois rostos ao mesmo tempo
+  _giroAbraco(com) { return String(this.id) < String(com) ? 0.85 : -0.85; }
+
+  // quanto o mais alto agacha para abraçar (0 para quem é mais baixo ou da mesma altura)
+  _agachaAbraco(od) {
+    const minha = this.d.perna + this.d.th * 0.72, dele = od.perna + od.th * 0.72;
+    return clamp(minha - dele - 0.06, 0, Math.min(0.5, (this.d.coxa + this.d.canela) * 0.55));
   }
 
   _direcaoPara(alvo, t, ctx) {

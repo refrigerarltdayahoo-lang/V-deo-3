@@ -76,4 +76,6 @@ cena com corte seco ou giro rápido. A `GRAMATICA` de `parametros.py` organiza i
 | corte antes da palavra | ~50 ms | 50 ms (regra do diretor) |
 | gancho | número mudando nos 2 primeiros s | contador começa em ~1,3 s, PUF em ~2,7 s |
 | legendas | 1–2 palavras, amarelo nas chaves | 1–2 palavras, amarelo nas chaves e números |
-| loudness | −14,3 LUFS | alvo −14 LUFS (medido pelo `conferir`) |
+| loudness | −14,3 LUFS | −14,5 LUFS (medido pelo `conferir` no arquivo final) |
+| conferência | — | 0 erros; transcrição do arquivo final = roteiro (só erros de audição do Whisper) |
+| avisos do render | — | legenda tocando rosto em 59 de 2446 quadros (close extremo aos 24 s, personagem levantando aos 49 s), 3 quadros sem ângulo livre (56,6 s) |

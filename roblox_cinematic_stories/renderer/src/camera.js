@@ -82,27 +82,36 @@ export class Diretor {
     const desejado = base + (P.angulo !== undefined ? P.angulo * RAD : (['geral', 'aereo'].includes(P.tipo) ? 18 : ids.length >= 2 ? 0 : 24) * lado * RAD);
     // candidatos
     const cand = [0, 15, -15, 30, -30, 50, -50, 75, -75, 110, -110, 180].map((d) => desejado + d * RAD);
-    let melhor = null;
+    let melhor = null; const notas = [];
     for (const phi of cand) {
-      let nota = Math.abs(angDif(desejado, phi)) * 0.8;
+      let nota = Math.abs(angDif(desejado, phi)) * 0.8; const det = { phi: +phi.toFixed(2), penal: 0, rosto: 0 };
       for (let k = 0; k < amostras.length; k++) {
         const tk = amostras[k]; const ss = S[k]; if (!ss.length) continue;
         const r = this._montar(P, T, c, ss, media(k), phi, (tk - P.t0) / Math.max(0.01, P.t1 - P.t0), tk, segue, i);
-        nota += r.penal;
+        nota += r.penal; det.penal += r.penal;
         // rostos visíveis (close/médio): quem está no quadro precisa estar de frente para a câmera
-        // abraço (dois colados): conta só o rosto de quem é mais baixo (o outro está de costas, inclinado sobre ele)
-        let rostos = ss;
-        if (P.tipo === 'dois' && ss.length === 2 && Math.hypot(ss[0].p.x - ss[1].p.x, ss[0].p.z - ss[1].p.z) < 0.8) rostos = [ss[0].p.y <= ss[1].p.y ? ss[0] : ss[1]];
+        // abraço: o mais alto agacha e os dois viram o rosto para o mesmo lado (animacoes._giroAbraco),
+        // então os dois rostos contam como em qualquer plano de dois
+        const rostos = ss;
         if (!['geral', 'aereo', 'detalhe'].includes(P.tipo)) for (const s of rostos) if (s.ator) {
           const dirCam = Math.atan2(r.pos.x - s.p.x, r.pos.z - s.p.z); const off = Math.abs(angDif(s.yaw, dirCam));
-          if (P.tipo !== 'sobre_ombro' || s !== ss[0]) nota += off > 80 * RAD ? 3 + off : off * 0.4;
+          if (P.tipo !== 'sobre_ombro' || s !== ss[0]) { const q = off > 80 * RAD ? 3 + off : off * 0.4; nota += q; det.rosto += q; }
         }
       }
+      det.nota = +nota.toFixed(2); det.penal = +det.penal.toFixed(2); det.rosto = +det.rosto.toFixed(2); notas.push(det);
       if (!melhor || nota < melhor.nota) melhor = { phi, nota };
     }
-    const dec = { phi: melhor.phi, T, ids, segue, mediaFixa: (() => { const v = new THREE.Vector3(); let n = 0; for (const k of [0, 1, 2, 3]) { v.add(media(k)); n++; } return v.multiplyScalar(1 / n); })(), nota: melhor.nota };
+    const dec = { phi: melhor.phi, T, ids, segue, notas, mediaFixa: (() => { const v = new THREE.Vector3(); let n = 0; for (const k of [0, 1, 2, 3]) { v.add(media(k)); n++; } return v.multiplyScalar(1 / n); })(), nota: melhor.nota };
     this.cache.set(i, dec);
     return dec;
+  }
+
+  // câmera empurrada para perto (parede, móvel): lente que mantém o enquadramento. Plano de uma pessoa:
+  // abre só até um limite e daí o quadro fecha (rosto de frente vale mais que o corpo inteiro). Plano de
+  // dois ou mais: abre o que precisar (senão alguém sai do quadro), mas lente muito aberta é penalizada.
+  _lente(P, T, fov2, d2) {
+    if (['dois', 'grupo', 'geral', 'aereo'].includes(P.tipo)) return { fov: Math.min(64, fov2), penal: fov2 > 62 ? 8 : 0 };
+    return { fov: Math.min(fov2, Math.max(T.fov * 1.35, 46)), penal: d2 < 0.75 ? 8 : 0 };
   }
 
   // monta a câmera para um ângulo phi no instante u do plano; devolve posição, alvo, fov e penalidade
@@ -154,8 +163,8 @@ export class Diretor {
         for (let k = 0; k < 18; k++) { const m = (lo + hi) / 2; if (fora(de.clone().addScaledVector(v, m))) hi = m; else lo = m; }
         const novo = de.clone().addScaledVector(v, lo * 0.98); const d2 = novo.distanceTo(olhar), d1 = pos.distanceTo(olhar);
         const Hv = 2 * Math.tan(fov * RAD / 2) * d1; const fov2 = 2 * Math.atan(Hv / (2 * Math.max(0.3, d2))) / RAD;
-        penal += (1 - d2 / d1) * 4 + (fov2 > 62 ? 8 : 0);
-        fov = Math.min(64, fov2); pos = novo;
+        penal += (1 - d2 / d1) * 4 + this._lente(P, T, fov2, d2).penal;
+        fov = this._lente(P, T, fov2, d2).fov; pos = novo;
       }
     }
     // câmera dentro de móvel alto/casa: aproxima pela linha de visão até o último ponto livre (e abre a lente)
@@ -166,7 +175,7 @@ export class Diretor {
       if (livre > 0.2) {
         const novo = de.clone().addScaledVector(v, livre * 0.97); const d1 = pos.distanceTo(olhar), d2 = novo.distanceTo(olhar);
         const Hv = 2 * Math.tan(fov * RAD / 2) * d1; const fov2 = 2 * Math.atan(Hv / (2 * Math.max(0.3, d2))) / RAD;
-        penal += (1 - d2 / d1) * 4 + (fov2 > 62 ? 8 : 0); fov = Math.min(64, fov2); pos = novo;
+        const ln = this._lente(P, T, fov2, d2); penal += (1 - d2 / d1) * 4 + ln.penal; fov = ln.fov; pos = novo;
       }
     }
     // colisores (casas, móveis altos) e personagens

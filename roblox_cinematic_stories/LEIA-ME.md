@@ -206,8 +206,15 @@ que você tem direito de usar. A trilha abaixa sozinha quando a voz fala.
   sobre o ombro vira plano de dois quando quem está de frente gesticula (braços não tampam o quadro).
 - Legenda sobe/desce para não cobrir rosto nem placa; sem altura livre (close extremo), fica onde cobre
   menos o miolo do rosto (olhos e boca). Nuca não conta como rosto.
-- Depurar uma legenda: com o renderer aberto, `window.depurarLegenda(t)` mostra o grupo, a altura escolhida
-  e as caixas de rosto naquele instante.
+- Placa de número nunca fica em cima do rosto de outro personagem: testa ao lado e acima e fica onde
+  cobre menos, perto da cabeça do dono.
+- Abraço: quem é mais alto agacha (pés plantados), as cabeças ficam na mesma altura e os dois viram o
+  rosto para o mesmo lado, então de lado a câmera mostra os dois rostos colados.
+- Cômodo apertado: em plano de uma pessoa a câmera fecha o quadro em vez de abrir demais a lente (rosto
+  de frente vale mais que corpo inteiro); em plano de dois ou mais abre a lente para ninguém sair do quadro.
+- Depurar: com o renderer aberto, `window.depurarLegenda(t)` mostra o grupo de legenda, a altura escolhida
+  e as caixas de rosto; `window.depurarCena(t)` mostra o plano, a câmera, a nota de cada um dos 12 ângulos
+  testados, para onde aponta cada rosto e onde estão as mãos.
 - Render: relatório quadro a quadro com `pe_deslizando`, `perna_esticada`, `teletransporte`,
   `aparencia_mudou_sem_efeito`, `atravessando_objeto`, `personagens_se_atravessando`,
   `camera_dentro_de_objeto`, `camera_fora_do_comodo`, `camera_dentro_de_personagem`,

@@ -102,7 +102,7 @@ export class Indicadores {
     return ev;
   }
   // projetar(quem) → { x, y, pxPorMetro, visivel }
-  desenhar(g, t, W, H, projetar, caixas) {
+  desenhar(g, t, W, H, projetar, caixas, rostos = []) {
     // 1) posição de cada placa; 2) placas que se encostam (dois personagens juntos) se afastam
     const itens = [];
     for (const ind of this.lista) {
@@ -131,6 +131,24 @@ export class Indicadores {
       // ainda encostando (sem espaço do lado): sobe/desce
       for (const o of postas) if (Math.abs(o.cx - it.cx) < (o.larg + it.larg) / 2 && Math.abs(o.cy - it.cy) < (o.alt + it.alt) / 2) it.cy = o.cy + (it.cy < o.cy ? -1 : 1) * ((o.alt + it.alt) / 2 + 6);
       it.cy = clamp(it.cy, it.alt / 2 + H * 0.04, H * 0.62);
+      // ainda em cima do rosto de outro personagem (abraço, um atrás do outro) ou de outra placa:
+      // testa ao lado e acima do que atrapalha e fica com a posição que menos cobre, perto da cabeça
+      const outros = rostos.filter((r) => r.quem !== it.ind.quem);
+      const ret = (x, y) => ({ x0: x - it.larg / 2, x1: x + it.larg / 2, y0: y - it.alt / 2, y1: y + it.alt / 2 });
+      const area = (a, b) => Math.max(0, Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0)) * Math.max(0, Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0));
+      const caixaDe = (o) => ({ x0: o.cx - o.larg / 2, x1: o.cx + o.larg / 2, y0: o.cy - o.alt / 2, y1: o.cy + o.alt / 2 });
+      const cobre = (x, y) => { const r = ret(x, y); return outros.reduce((s2, f) => s2 + 3 * area(r, f), 0) + postas.reduce((s2, o) => s2 + 2 * area(r, caixaDe(o)), 0); };
+      if (cobre(it.cx, it.cy) > 0) {
+        const y00 = it.cy; const custo = (x, y) => cobre(x, y) + (Math.abs(x - it.pj.x) + Math.abs(y - y00)) * it.larg * 0.3;
+        const cands = [[it.cx, it.cy]]; const gap = W * 0.012;
+        for (const b of [...outros, ...postas.map(caixaDe)]) cands.push([b.x0 - it.larg / 2 - gap, it.cy], [b.x1 + it.larg / 2 + gap, it.cy], [it.cx, b.y0 - it.alt / 2 - gap], [b.x0 - it.larg / 2 - gap, b.y0 - it.alt / 2 - gap], [b.x1 + it.larg / 2 + gap, b.y0 - it.alt / 2 - gap]);
+        let melhor = null;
+        for (const [x0, y0] of cands) {
+          const x = clamp(x0, it.larg / 2 + W * 0.03, W - it.larg / 2 - W * 0.03), y = clamp(y0, it.alt / 2 + H * 0.04, H * 0.62);
+          const c = custo(x, y); if (!melhor || c < melhor[0]) melhor = [c, x, y];
+        }
+        it.cx = melhor[1]; it.cy = melhor[2];
+      }
       postas.push(it);
     }
     for (const it of postas) {
