@@ -157,7 +157,10 @@ async function iniciar() {
     const i = diretor.indice(t); const P = SB.planos[i]; const s = SEQ[P.seq]; diretor.aplicar(t, camTmp); camTmp.updateMatrixWorld(true);
     const out = [];
     for (const a of Object.values(s.atores)) {
-      if (!a.visivelEm(t)) continue; const pr = a.pontoRosto(t).p; const c = projetar(camTmp, pr); if (c.z > 1 || c.z < -1) continue;
+      if (!a.visivelEm(t)) continue; const pr0 = a.pontoRosto(t); const pr = pr0.p; const c = projetar(camTmp, pr); if (c.z > 1 || c.z < -1) continue;
+      // de costas para a câmera: é nuca, a legenda pode passar por cima
+      const paraCam = Math.atan2(camTmp.position.x - pr.x, camTmp.position.z - pr.z); let dif = Math.abs(((pr0.yaw - paraCam) % (2 * Math.PI) + 3 * Math.PI) % (2 * Math.PI) - Math.PI);
+      if (dif > 1.9) continue;
       const k = pxPorMetro(camTmp, pr) * a.d.s * 0.62; out.push({ x0: c.x - k, x1: c.x + k, y0: c.y - k * 1.05, y1: c.y + k * 1.1 });
     }
     return out;
@@ -243,7 +246,8 @@ async function iniciar() {
     // ninguém no quadro num plano que deveria mostrar alguém
     if (!['geral', 'aereo', 'detalhe'].includes(P.tipo)) {
       const vis = lista.filter((a) => { const c = projetar(cam, a.pontoRosto(t).p); return c.z < 1 && c.x > -W * 0.05 && c.x < W * 1.05 && c.y > -H * 0.05 && c.y < H * 1.05; });
-      if (!vis.length) val.push({ t, tipo: 'quadro_sem_personagem' });
+      const transicao = (camInfo.chicote?.[0] || 0) > 0.001 || (camInfo.escuro || 0) > 0.5;   // giro de chicote / fade: esperado
+      if (!vis.length && !transicao) val.push({ t, tipo: 'quadro_sem_personagem' });
     }
     // efeitos, gavetas, transições, contadores
     for (const e of seq.efeitos) if (em(e.t)) ev.push({ t: e.t, tipo: e.tipo === 'onomatopeia' ? 'onomatopeia' : ICONES.includes(e.tipo) ? 'icone' : e.tipo, icone: ICONES.includes(e.tipo) ? e.tipo : undefined, texto: e.texto, som: e.som, quem: e.quem });
@@ -290,6 +294,13 @@ async function iniciar() {
     }
     return { ev, val, camInfo };
   }
+
+  // depuração: onde a legenda do instante t foi parar e quais rostos ela evita
+  window.depurarLegenda = (t) => {
+    const i = legendas.indice(t); if (i < 0) return null; const gr = legendas.grupos[i];
+    const ts = [gr.t0 + 0.02, (gr.t0 + gr.t1) / 2, gr.t1 - 0.02];
+    return { grupo: gr.palavras.map((p) => p.texto).join(' '), ts, rostos: ts.map((x) => rostosEm(x)), lugar: legendas._altura(i, W, H, (x) => rostosEm(x)) };
+  };
 
   window.quadro = (f) => {
     const t = f / FPS; const { ev, val } = desenhar(t, 1 / FPS, true);

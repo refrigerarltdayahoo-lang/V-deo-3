@@ -25,10 +25,14 @@ export class Legendas {
     if (this.lugar.has(i)) return this.lugar.get(i);
     const gr = this.grupos[i]; const E = this.E; const ts = [gr.t0 + 0.02, (gr.t0 + gr.t1) / 2, gr.t1 - 0.02];
     const caixas = ts.flatMap((t) => evitarEm(t) || []);
-    const h = E.tam * W * 1.25; let escolha = E.alturas[0], conflito = true;
+    const h = E.tam * W * 1.25; let escolha = E.alturas[0], conflito = true, menor = Infinity;
     for (const a of E.alturas) {
       const r = { x0: W * 0.08, x1: W * 0.92, y0: a * H - h / 2, y1: a * H + h / 2 };
       if (!caixas.some((c) => sobrepoe(r, c, H * 0.01))) { escolha = a; conflito = false; break; }
+      // sem lugar livre (close muito fechado): a altura que menos cobre; olhos e boca (miolo do rosto) pesam 4x
+      const cobre = (c) => (sobrepoe(r, c) ? Math.max(0, Math.min(r.y1, c.y1) - Math.max(r.y0, c.y0)) : 0);
+      const sob = caixas.reduce((s, c) => { const hc = c.y1 - c.y0; return s + cobre(c) + 4 * cobre({ ...c, y0: c.y0 + hc * 0.22, y1: c.y1 - hc * 0.1 }); }, 0);
+      if (sob < menor - 1) { menor = sob; escolha = a; }
     }
     const res = { y: escolha, conflito }; this.lugar.set(i, res); return res;
   }

@@ -146,6 +146,17 @@ def _andando(seq: dict, quem: str, a: float, b: float) -> bool:
     return False
 
 
+BRACOS = {"surpreso", "assustado", "rir", "comemorar", "dancar", "careta", "bater_palmas", "acenar", "apontar", "mostrar",
+          "falar_gestos", "conversar", "abracar", "cocar_cabeca", "facepalm", "pensar", "chorar"}
+
+
+def _gesticula(seq: dict, quem: str, a: float, b: float) -> bool:
+    for ac in seq["acoes"]:
+        if ac.get("quem") == quem and ac["tipo"] in BRACOS and ac["t0"] < b and ac.get("t1", ac["t0"] + 1.5) > a:
+            return True
+    return False
+
+
 def planejar(h: dict, blocos: list[dict], seqs: list[dict], duracao: float) -> list[dict]:
     planos: list[dict] = []
     variacao = 0
@@ -227,6 +238,8 @@ def planejar(h: dict, blocos: list[dict], seqs: list[dict], duracao: float) -> l
                     suj = suj + outros[:1]
                     if len(suj) < 2:
                         tipo = "medio"
+                if tipo == "sobre_ombro" and _gesticula(seq, suj[0], x, y):
+                    tipo, mov = "dois", "orbita"          # braços do personagem da frente tapariam o quadro
                 if mov == "fixo" and y - x > PAR.PLANO_MAX_FIXO:
                     mov = "push"
                 p = {"t0": round(x, 3), "t1": round(y, 3), "seq": seq["id"], "tipo": tipo, "mov": mov, "sujeitos": suj, "emocao": emo,
