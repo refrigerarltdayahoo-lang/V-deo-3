@@ -1,0 +1,2293 @@
+{
+ "nome": "nessa_cidade_mentiras",
+ "titulo": "Nessa cidade, todos recebiam um número acima da cabeça...",
+ "_sobre": "Diálogo com 7 vozes (narrador só na regra). Roteiro do usuário palavra por palavra; direção presa às palavras.",
+ "duracao_alvo": [
+  85,
+  125
+ ],
+ "fps": 60,
+ "narracao": {
+  "fonte": "edge",
+  "voz": "pt-BR-AntonioNeural",
+  "velocidade": "+12%"
+ },
+ "vozes": {
+  "narrador": {
+   "voz": "pt-BR-AntonioNeural",
+   "velocidade": "+12%",
+   "tom": "+6Hz"
+  },
+  "lucas": {
+   "voz": "en-US-BrianMultilingualNeural",
+   "velocidade": "+12%",
+   "tom": "+30Hz"
+  },
+  "mae": {
+   "voz": "pt-BR-FranciscaNeural",
+   "velocidade": "+6%",
+   "tom": "-8Hz"
+  },
+  "amigo": {
+   "voz": "it-IT-GiuseppeMultilingualNeural",
+   "velocidade": "+14%",
+   "tom": "+28Hz"
+  },
+  "diretor": {
+   "voz": "en-US-AndrewMultilingualNeural",
+   "velocidade": "-4%",
+   "tom": "-12Hz"
+  },
+  "garota": {
+   "voz": "pt-BR-ThalitaMultilingualNeural",
+   "velocidade": "-2%"
+  },
+  "sistema": {
+   "voz": "en-US-AvaMultilingualNeural",
+   "velocidade": "+2%",
+   "efeito": "digital"
+  }
+ },
+ "dialogo": {
+  "pausa": 0.14,
+  "pausa_mesma_voz": 0.08,
+  "pausa_cena": 0.3
+ },
+ "final": {
+  "texto": "CONTINUA...",
+  "pausa": 0.22,
+  "dur": 2.8
+ },
+ "musica": {
+  "semente": 7
+ },
+ "palavras_chave": [
+  "infinito",
+  "milionario",
+  "lamborghini",
+  "dono",
+  "semana",
+  "mentir",
+  "mentira",
+  "realidade",
+  "mil",
+  "habilidade"
+ ],
+ "elenco": {
+  "lucas": {
+   "nome": "Lucas",
+   "idade": "adolescente",
+   "pele": "#f1c27d",
+   "cabelo": {
+    "estilo": "topete",
+    "cor": "#5a3418"
+   },
+   "roupa": {
+    "camisa": "#ff6d1f",
+    "tipo": "moletom",
+    "estampa": "raio",
+    "detalhe": "#ffe14d",
+    "calca": "#2e4a7a",
+    "tipo_calca": "calca",
+    "sapato": "#ffffff"
+   },
+   "acessorios": []
+  },
+  "mae": {
+   "nome": "Mãe",
+   "idade": "adulto",
+   "pele": "#f1c27d",
+   "cabelo": {
+    "estilo": "coque",
+    "cor": "#3b2416"
+   },
+   "roupa": {
+    "camisa": "#e84a7f",
+    "tipo": "camisa",
+    "detalhe": "#ffffff",
+    "calca": "#37474f",
+    "tipo_calca": "calca",
+    "sapato": "#5d4037"
+   },
+   "acessorios": [
+    "avental:#fff3e0"
+   ]
+  },
+  "amigo": {
+   "nome": "Amigo",
+   "idade": "adolescente",
+   "pele": "#8d5524",
+   "cabelo": {
+    "estilo": "cacheado",
+    "cor": "#1a1a1a"
+   },
+   "roupa": {
+    "camisa": "#2ecc71",
+    "tipo": "camiseta",
+    "estampa": "numero:15",
+    "detalhe": "#ffffff",
+    "calca": "#1a237e",
+    "tipo_calca": "bermuda",
+    "sapato": "#e53935"
+   },
+   "acessorios": [
+    "mochila:#ffca28"
+   ]
+  },
+  "diretor": {
+   "nome": "Diretor",
+   "idade": "adulto",
+   "pele": "#e0ac69",
+   "cabelo": {
+    "estilo": "calvo",
+    "cor": "#4e342e"
+   },
+   "roupa": {
+    "camisa": "#263238",
+    "tipo": "terno",
+    "gravata": "#c62828",
+    "calca": "#263238",
+    "tipo_calca": "tecido",
+    "sapato": "#1a1a1a"
+   },
+   "acessorios": [
+    "oculos",
+    "bigode:#4e342e",
+    "cracha"
+   ]
+  },
+  "garota": {
+   "nome": "Garota",
+   "idade": "adolescente",
+   "pele": "#ffdbac",
+   "cabelo": {
+    "estilo": "longo",
+    "cor": "#1c1a2a"
+   },
+   "roupa": {
+    "camisa": "#4a2a7a",
+    "tipo": "jaqueta",
+    "detalhe": "#b388ff",
+    "calca": "#1a1a1a",
+    "tipo_calca": "calca",
+    "sapato": "#ffffff"
+   },
+   "acessorios": []
+  },
+  "vizinha": {
+   "nome": "Vizinha",
+   "idade": "adulto",
+   "pele": "#c68642",
+   "cabelo": {
+    "estilo": "bob",
+    "cor": "#2b1a10"
+   },
+   "roupa": {
+    "camisa": "#ff8f00",
+    "tipo": "vestido",
+    "estampa": "coracao",
+    "detalhe": "#ffffff",
+    "calca": "#ff8f00",
+    "sapato": "#e53935"
+   },
+   "acessorios": [
+    "oculos:#e91e63"
+   ]
+  },
+  "menino": {
+   "nome": "Menino",
+   "idade": "adolescente",
+   "pele": "#e0ac69",
+   "cabelo": {
+    "estilo": "espetado",
+    "cor": "#c58b3c"
+   },
+   "roupa": {
+    "camisa": "#1e88e5",
+    "tipo": "camiseta",
+    "estampa": "numero:13",
+    "detalhe": "#ffd54f",
+    "calca": "#424242",
+    "tipo_calca": "bermuda",
+    "sapato": "#ffffff"
+   },
+   "acessorios": [
+    "chapeu_festa:#ff4081"
+   ]
+  },
+  "vovo": {
+   "nome": "Vovô",
+   "idade": "idoso",
+   "pele": "#f1c27d",
+   "cabelo": {
+    "estilo": "calvo",
+    "cor": "#e0e0e0"
+   },
+   "roupa": {
+    "camisa": "#8d6e63",
+    "tipo": "trico",
+    "calca": "#5d4037",
+    "tipo_calca": "tecido",
+    "sapato": "#3e2723"
+   },
+   "acessorios": [
+    "oculos",
+    "bengala",
+    "bigode:#e0e0e0"
+   ]
+  }
+ },
+ "indicadores": {
+  "lucas": {
+   "tipo": "contador",
+   "inicial": "?",
+   "rotulo": "mentiras"
+  },
+  "mae": {
+   "tipo": "contador",
+   "inicial": 26,
+   "rotulo": "mentiras"
+  },
+  "amigo": {
+   "tipo": "contador",
+   "inicial": 15,
+   "rotulo": "mentiras"
+  },
+  "diretor": {
+   "tipo": "contador",
+   "inicial": 112,
+   "rotulo": "mentiras"
+  },
+  "garota": {
+   "tipo": "contador",
+   "inicial": "∞",
+   "rotulo": "mentiras"
+  },
+  "vizinha": {
+   "tipo": "contador",
+   "inicial": 4,
+   "rotulo": "mentiras"
+  },
+  "menino": {
+   "tipo": "contador",
+   "inicial": "?",
+   "rotulo": "mentiras"
+  },
+  "vovo": {
+   "tipo": "contador",
+   "inicial": 0,
+   "rotulo": "mentiras"
+  }
+ },
+ "cenas": {
+  "cidade": {
+   "cenario": "rua",
+   "hora": "dia",
+   "opcoes": {
+    "comercio": true
+   },
+   "atores": {
+    "vizinha": {
+     "inicio": {
+      "pos": [
+       -6.0,
+       -3.9
+      ],
+      "yaw": 20
+     }
+    },
+    "vovo": {
+     "inicio": {
+      "pos": [
+       -2.2,
+       -3.9
+      ],
+      "yaw": -8
+     }
+    },
+    "menino": {
+     "inicio": {
+      "pos": [
+       2.3,
+       -3.9
+      ],
+      "yaw": -12
+     }
+    }
+   },
+   "objetos": [
+    {
+     "id": "cel_viz",
+     "tipo": "celular",
+     "pos": [
+      -6.0,
+      -3.6
+     ]
+    }
+   ],
+   "figurantes": {
+    "n": 9,
+    "semente": 3,
+    "idades": [
+     "adolescente",
+     "adulto",
+     "adulto",
+     "idoso",
+     "adolescente"
+    ],
+    "parados": [
+     [
+      9.3,
+      -4.0,
+      90
+     ],
+     [
+      10.3,
+      -4.0,
+      -90
+     ]
+    ],
+    "faixas": [
+     [
+      [
+       -24,
+       -5.4
+      ],
+      [
+       24,
+       -5.4
+      ]
+     ],
+     [
+      [
+       24,
+       4.3
+      ],
+      [
+       -24,
+       4.3
+      ]
+     ],
+     [
+      [
+       -24,
+       5.2
+      ],
+      [
+       24,
+       5.2
+      ]
+     ]
+    ],
+    "indicador": {
+     "tipo": "contador",
+     "valores": [
+      12,
+      87,
+      3,
+      250,
+      41,
+      7,
+      1000,
+      66,
+      19
+     ]
+    },
+    "expressao": "feliz",
+    "vel": 1.05
+   }
+  },
+  "quarto": {
+   "cenario": "quarto",
+   "hora": "dia",
+   "atores": {
+    "lucas": {
+     "inicio": {
+      "deitado": "cama"
+     }
+    },
+    "mae": {
+     "inicio": {
+      "pos": [
+       -3.3,
+       2.2
+      ],
+      "yaw": 90
+     },
+     "visivel": [
+      [
+       -1,
+       0
+      ]
+     ]
+    }
+   }
+  },
+  "escola": {
+   "cenario": "escola_fora",
+   "hora": "dia",
+   "atores": {
+    "amigo": {
+     "inicio": {
+      "pos": [
+       8.5,
+       -2.7
+      ],
+      "yaw": 25
+     }
+    },
+    "lucas": {
+     "inicio": {
+      "pos": [
+       6.4,
+       0.8
+      ],
+      "yaw": 130
+     }
+    },
+    "diretor": {
+     "inicio": {
+      "pos": [
+       10.7,
+       -2.6
+      ],
+      "yaw": -40
+     },
+     "visivel": [
+      [
+       -1,
+       0
+      ]
+     ]
+    }
+   },
+   "objetos": [
+    {
+     "id": "cel_lucas",
+     "tipo": "celular",
+     "pos": [
+      6.4,
+      1.1
+     ]
+    },
+    {
+     "id": "lambo",
+     "tipo": "carro_esportivo",
+     "pos": [
+      14.1,
+      -4.9
+     ],
+     "ry": 0,
+     "opc": {
+      "cor": "#ffc400"
+     },
+     "visivel": [
+      [
+       -1,
+       0
+      ]
+     ]
+    }
+   ],
+   "figurantes": {
+    "n": 13,
+    "semente": 8,
+    "idades": [
+     "adolescente",
+     "adolescente",
+     "crianca"
+    ],
+    "parados": [
+     [
+      -1.6,
+      -2.3,
+      150
+     ],
+     [
+      -0.6,
+      -3.0,
+      215
+     ],
+     [
+      -4.6,
+      -0.4,
+      110
+     ],
+     [
+      -3.7,
+      0.3,
+      245
+     ],
+     [
+      2.8,
+      0.6,
+      200
+     ],
+     [
+      3.5,
+      1.5,
+      235
+     ],
+     [
+      -6.6,
+      -3.0,
+      70
+     ],
+     [
+      -6.2,
+      1.0,
+      125
+     ],
+     [
+      5.0,
+      -3.5,
+      165
+     ]
+    ],
+    "faixas": [
+     [
+      [
+       3.6,
+       4.7
+      ],
+      [
+       30,
+       4.7
+      ]
+     ],
+     [
+      [
+       -3.6,
+       4.1
+      ],
+      [
+       -30,
+       4.1
+      ]
+     ]
+    ],
+    "indicador": {
+     "tipo": "contador",
+     "de": 4,
+     "ate": 60
+    },
+    "expressao": "feliz",
+    "vel": 1.0
+   }
+  },
+  "escola_tarde": {
+   "cenario": "escola_fora",
+   "hora": "tarde",
+   "atores": {
+    "lucas": {
+     "inicio": {
+      "pos": [
+       9.6,
+       -1.3
+      ],
+      "yaw": 130
+     }
+    },
+    "amigo": {
+     "inicio": {
+      "pos": [
+       10.7,
+       -2.2
+      ],
+      "yaw": 200
+     }
+    },
+    "garota": {
+     "inicio": {
+      "pos": [
+       4.4,
+       2.6
+      ],
+      "yaw": 120
+     }
+    }
+   },
+   "objetos": [
+    {
+     "id": "lambo",
+     "tipo": "carro_esportivo",
+     "pos": [
+      14.1,
+      -4.9
+     ],
+     "ry": 0,
+     "opc": {
+      "cor": "#ffc400"
+     }
+    },
+    {
+     "id": "cel_garota",
+     "tipo": "celular",
+     "pos": [
+      4.4,
+      2.9
+     ]
+    }
+   ]
+  },
+  "cidade_vazia": {
+   "cenario": "rua",
+   "hora": "dia",
+   "opcoes": {
+    "comercio": true,
+    "vazia": true
+   },
+   "sem_personagem": true,
+   "grade": {
+    "saturacao": 0.38,
+    "contraste": 1.12,
+    "calor": -0.22,
+    "vinheta": 0.5,
+    "bloom": 0.12
+   },
+   "atores": {}
+  },
+  "escola_final": {
+   "cenario": "escola_fora",
+   "hora": "tarde",
+   "grade": {
+    "saturacao": 0.85,
+    "contraste": 1.12,
+    "vinheta": 0.45
+   },
+   "atores": {
+    "lucas": {
+     "inicio": {
+      "pos": [
+       9.6,
+       -1.3
+      ],
+      "yaw": -42
+     }
+    },
+    "amigo": {
+     "inicio": {
+      "pos": [
+       10.7,
+       -2.2
+      ],
+      "yaw": -55
+     }
+    },
+    "garota": {
+     "inicio": {
+      "pos": [
+       8.6,
+       -0.2
+      ],
+      "yaw": 138
+     }
+    }
+   },
+   "objetos": [
+    {
+     "id": "lambo",
+     "tipo": "carro_esportivo",
+     "pos": [
+      14.1,
+      -4.9
+     ],
+     "ry": 0,
+     "opc": {
+      "cor": "#ffc400"
+     }
+    }
+   ]
+  }
+ },
+ "trechos": [
+  {
+   "cena": "cidade",
+   "emocao": "gancho",
+   "transicao": "corte",
+   "foco": [
+    "vizinha"
+   ],
+   "texto": "Nessa *cidade*, quando você completava 13 anos, recebia um número acima da cabeça que representava quantas vezes você poderia *mentir* durante toda a sua vida.",
+   "acoes": [
+    {
+     "quem": "vizinha",
+     "tipo": "segurar",
+     "objeto": "cel_viz",
+     "em": -1
+    },
+    {
+     "quem": "vizinha",
+     "tipo": "ler",
+     "em": -1,
+     "ate": "quando"
+    },
+    {
+     "quem": "menino",
+     "tipo": "olhar_cima",
+     "em": "recebia",
+     "ate": "cabeca"
+    },
+    {
+     "quem": "menino",
+     "tipo": "comemorar",
+     "em": "cabeca",
+     "dur": 1.4
+    },
+    {
+     "quem": "vovo",
+     "tipo": "cansado",
+     "em": "durante",
+     "ate": "fim"
+    }
+   ],
+   "expressoes": {
+    "vizinha": "esperto",
+    "menino": "alegre",
+    "vovo": "triste"
+   },
+   "indicadores": [
+    {
+     "quem": "vizinha",
+     "valor": 3,
+     "em": "cidade",
+     "dur": 0.4
+    },
+    {
+     "quem": "menino",
+     "valor": 47,
+     "em": "recebia",
+     "sorteio": true,
+     "dur": 1.2,
+     "de": 1,
+     "ate_n": 99
+    }
+   ],
+   "planos": [
+    {
+     "tipo": "medio",
+     "mov": "push",
+     "sujeitos": [
+      "vizinha"
+     ]
+    },
+    {
+     "em": "quando",
+     "tipo": "aereo",
+     "mov": "grua",
+     "sujeitos": [
+      "vizinha",
+      "vovo",
+      "menino"
+     ]
+    },
+    {
+     "em": "recebia",
+     "tipo": "close",
+     "mov": "zoom_rapido",
+     "sujeitos": [
+      "menino"
+     ]
+    },
+    {
+     "em": "quantas",
+     "tipo": "geral",
+     "mov": "push",
+     "sujeitos": [
+      "vovo",
+      "menino"
+     ]
+    },
+    {
+     "em": "durante",
+     "tipo": "close",
+     "mov": "push",
+     "sujeitos": [
+      "vovo"
+     ]
+    }
+   ]
+  },
+  {
+   "cena": "quarto",
+   "fala": "lucas",
+   "emocao": "alegria",
+   "foco": [
+    "lucas"
+   ],
+   "transicao": "chicote",
+   "texto": "Finalmente chegou meu *aniversário*! Tomara que eu receba pelo menos *mil*!",
+   "acoes": [
+    {
+     "quem": "lucas",
+     "tipo": "levantar",
+     "em": "inicio"
+    },
+    {
+     "quem": "lucas",
+     "tipo": "comemorar",
+     "em": "aniversario",
+     "dur": 1.1
+    },
+    {
+     "quem": "lucas",
+     "tipo": "olhar_cima",
+     "em": "tomara",
+     "ate": {
+      "palavra": "mil",
+      "ponto": "fim",
+      "mais": 2.6
+     }
+    },
+    {
+     "quem": "lucas",
+     "tipo": "expressao",
+     "valor": "surpreso",
+     "em": {
+      "palavra": "mil",
+      "ponto": "fim"
+     },
+     "ate": {
+      "palavra": "mil",
+      "ponto": "fim",
+      "mais": 2.45
+     }
+    },
+    {
+     "quem": "lucas",
+     "tipo": "expressao",
+     "valor": "chocado",
+     "em": {
+      "palavra": "mil",
+      "ponto": "fim",
+      "mais": 2.45
+     },
+     "ate": {
+      "palavra": "mil",
+      "ponto": "fim",
+      "mais": 3.4
+     }
+    }
+   ],
+   "expressoes": {
+    "lucas": "alegre"
+   },
+   "indicadores": [
+    {
+     "quem": "lucas",
+     "valor": "∞",
+     "em": {
+      "palavra": "mil",
+      "ponto": "fim",
+      "mais": 0.15
+     },
+     "sorteio": true,
+     "dur": 2.3,
+     "de": 1,
+     "ate_n": 9999
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "brilhos",
+     "quem": "lucas",
+     "em": {
+      "palavra": "mil",
+      "ponto": "fim",
+      "mais": 2.45
+     }
+    }
+   ],
+   "planos": [
+    {
+     "tipo": "medio",
+     "mov": "push",
+     "sujeitos": [
+      "lucas"
+     ]
+    },
+    {
+     "em": "tomara",
+     "tipo": "contra_plongee",
+     "mov": "push",
+     "sujeitos": [
+      "lucas"
+     ]
+    },
+    {
+     "em": {
+      "palavra": "mil",
+      "ponto": "fim",
+      "mais": 0.1
+     },
+     "tipo": "medio",
+     "mov": "push",
+     "sujeitos": [
+      "lucas"
+     ]
+    },
+    {
+     "em": {
+      "palavra": "mil",
+      "ponto": "fim",
+      "mais": 2.35
+     },
+     "tipo": "close",
+     "mov": "zoom_rapido",
+     "sujeitos": [
+      "lucas"
+     ]
+    }
+   ],
+   "trilha": "alegre"
+  },
+  {
+   "fala": "lucas",
+   "emocao": "humor",
+   "foco": [
+    "lucas"
+   ],
+   "pausa_antes": 2.9,
+   "texto": "MÃÃÃE! VEM AQUI RÁPIDO!",
+   "pronuncia": "Mãe! Vem aqui rápido!",
+   "alongar": [
+    {
+     "palavra": "Mãe",
+     "fator": 2.6
+    }
+   ],
+   "acoes": [
+    {
+     "quem": "lucas",
+     "tipo": "olhar",
+     "alvo": "porta",
+     "em": "inicio",
+     "ate": "fim"
+    },
+    {
+     "quem": "lucas",
+     "tipo": "pular",
+     "em": "rapido",
+     "dur": 0.6
+    }
+   ],
+   "expressoes": {
+    "lucas": "chocado"
+   },
+   "aparecer": [
+    {
+     "id": "mae",
+     "em": "vem",
+     "puf": false
+    }
+   ],
+   "planos": [
+    {
+     "tipo": "close",
+     "mov": "zoom_rapido",
+     "sujeitos": [
+      "lucas"
+     ]
+    },
+    {
+     "em": "aqui",
+     "tipo": "corpo",
+     "mov": "push",
+     "sujeitos": [
+      "lucas"
+     ]
+    }
+   ],
+   "trilha": "comico"
+  },
+  {
+   "fala": "mae",
+   "emocao": "surpresa",
+   "foco": [
+    "mae"
+   ],
+   "pausa_antes": 0.5,
+   "texto": "Que foi, menino?!",
+   "acoes": [
+    {
+     "quem": "mae",
+     "tipo": "correr",
+     "para": "lucas",
+     "distancia": 1.25,
+     "em": -0.75
+    },
+    {
+     "quem": "mae",
+     "tipo": "maos_cintura",
+     "em": "menino",
+     "dur": 0.9
+    }
+   ],
+   "expressoes": {
+    "mae": "preocupado"
+   },
+   "planos": [
+    {
+     "tipo": "corpo",
+     "mov": "seguir",
+     "sujeitos": [
+      "mae"
+     ]
+    }
+   ],
+   "trilha": "comico"
+  },
+  {
+   "fala": "lucas",
+   "emocao": "surpresa",
+   "foco": [
+    "lucas"
+   ],
+   "texto": "EU RECEBI *INFINITO*!",
+   "acoes": [
+    {
+     "quem": "lucas",
+     "tipo": "comemorar",
+     "em": "inicio",
+     "dur": 1.3
+    },
+    {
+     "quem": "lucas",
+     "tipo": "pular",
+     "em": "infinito",
+     "dur": 0.6
+    }
+   ],
+   "expressoes": {
+    "lucas": "alegre"
+   },
+   "planos": [
+    {
+     "tipo": "dois",
+     "mov": "orbita",
+     "sujeitos": [
+      "lucas",
+      "mae"
+     ]
+    },
+    {
+     "em": "infinito",
+     "tipo": "contra_plongee",
+     "mov": "push",
+     "sujeitos": [
+      "lucas"
+     ]
+    }
+   ],
+   "trilha": "alegre"
+  },
+  {
+   "fala": "mae",
+   "emocao": "reviravolta",
+   "foco": [
+    "mae"
+   ],
+   "texto": "O QUÊ?! Isso nunca aconteceu antes!",
+   "acoes": [
+    {
+     "quem": "mae",
+     "tipo": "surpreso",
+     "em": "inicio",
+     "dur": 1.0
+    },
+    {
+     "quem": "mae",
+     "tipo": "olhar",
+     "alvo": "lucas",
+     "em": "isso",
+     "ate": "fim"
+    }
+   ],
+   "expressoes": {
+    "mae": "chocado",
+    "lucas": "orgulhoso"
+   },
+   "efeitos": [
+    {
+     "tipo": "som",
+     "som": "revelacao",
+     "em": "que",
+     "volume": 0.6
+    },
+    {
+     "tipo": "tremor",
+     "em": "que",
+     "forca": 0.05
+    }
+   ],
+   "planos": [
+    {
+     "tipo": "close",
+     "mov": "zoom_rapido",
+     "sujeitos": [
+      "mae"
+     ]
+    },
+    {
+     "em": "nunca",
+     "tipo": "close",
+     "mov": "push",
+     "sujeitos": [
+      "lucas"
+     ]
+    }
+   ],
+   "trilha": "tensao"
+  },
+  {
+   "cena": "escola",
+   "fala": "amigo",
+   "emocao": "humor",
+   "foco": [
+    "amigo"
+   ],
+   "transicao": "chicote",
+   "texto": "Mano, eu recebi só 15 mentiras. E você?",
+   "acoes": [
+    {
+     "quem": "lucas",
+     "tipo": "segurar",
+     "objeto": "cel_lucas",
+     "em": -1.5
+    },
+    {
+     "quem": "lucas",
+     "tipo": "andar",
+     "para": [
+      9.3,
+      -1.4
+     ],
+     "em": -1.4
+    },
+    {
+     "quem": "amigo",
+     "tipo": "acenar",
+     "em": "inicio",
+     "dur": 1.0
+    },
+    {
+     "quem": "amigo",
+     "tipo": "encolher",
+     "em": "mentiras",
+     "dur": 0.9
+    }
+   ],
+   "expressoes": {
+    "amigo": "alegre"
+   },
+   "planos": [
+    {
+     "tipo": "geral",
+     "mov": "grua",
+     "sujeitos": [
+      "amigo",
+      "lucas"
+     ]
+    },
+    {
+     "em": "recebi",
+     "tipo": "medio",
+     "mov": "push",
+     "sujeitos": [
+      "amigo"
+     ]
+    }
+   ],
+   "trilha": "comico"
+  },
+  {
+   "fala": "lucas",
+   "emocao": "humor",
+   "foco": [
+    "lucas"
+   ],
+   "texto": "Eu recebi *infinito*!",
+   "acoes": [
+    {
+     "quem": "lucas",
+     "tipo": "apontar",
+     "alvo": [
+      9.3,
+      3.4,
+      -1.4
+     ],
+     "em": "inicio",
+     "dur": 1.1
+    }
+   ],
+   "expressoes": {
+    "lucas": "orgulhoso"
+   },
+   "planos": [
+    {
+     "tipo": "contra_plongee",
+     "mov": "push",
+     "sujeitos": [
+      "lucas"
+     ]
+    }
+   ],
+   "trilha": "comico"
+  },
+  {
+   "fala": "amigo",
+   "emocao": "humor",
+   "foco": [
+    "amigo"
+   ],
+   "texto": "Para de mentir!",
+   "acoes": [
+    {
+     "quem": "amigo",
+     "tipo": "rir",
+     "em": "inicio",
+     "dur": 1.0
+    }
+   ],
+   "expressoes": {
+    "amigo": "rindo"
+   },
+   "trilha": "comico"
+  },
+  {
+   "fala": "lucas",
+   "emocao": "humor",
+   "foco": [
+    "lucas"
+   ],
+   "texto": "Uai, eu posso!",
+   "acoes": [
+    {
+     "quem": "lucas",
+     "tipo": "encolher",
+     "em": "inicio",
+     "dur": 0.9
+    }
+   ],
+   "expressoes": {
+    "lucas": "esperto"
+   },
+   "trilha": "comico"
+  },
+  {
+   "fala": "amigo",
+   "emocao": "humor",
+   "foco": [
+    "amigo"
+   ],
+   "texto": "Então prova!",
+   "acoes": [
+    {
+     "quem": "amigo",
+     "tipo": "bracos_cruzados",
+     "em": "inicio",
+     "dur": 1.4
+    }
+   ],
+   "expressoes": {
+    "amigo": "confiante"
+   },
+   "trilha": "comico"
+  },
+  {
+   "fala": "lucas",
+   "emocao": "humor",
+   "foco": [
+    "lucas"
+   ],
+   "texto": "Tá bom... eu sou *milionário*!",
+   "acoes": [
+    {
+     "quem": "lucas",
+     "tipo": "maos_cintura",
+     "em": "eu",
+     "dur": 1.2
+    }
+   ],
+   "expressoes": {
+    "lucas": "confiante"
+   },
+   "efeitos": [
+    {
+     "tipo": "brilhos",
+     "quem": "lucas",
+     "em": "milionario"
+    }
+   ],
+   "planos": [
+    {
+     "tipo": "dois",
+     "mov": "orbita",
+     "sujeitos": [
+      "lucas",
+      "amigo"
+     ]
+    },
+    {
+     "em": "milionario",
+     "tipo": "close",
+     "mov": "push",
+     "sujeitos": [
+      "lucas"
+     ]
+    }
+   ],
+   "trilha": "comico"
+  },
+  {
+   "fala": "sistema",
+   "emocao": "surpresa",
+   "foco": [
+    "lucas"
+   ],
+   "legenda": false,
+   "pausa_antes": 0.45,
+   "texto": "Você recebeu 1 milhão de reais.",
+   "interfaces": [
+    {
+     "tipo": "notificacao",
+     "em": -0.35,
+     "ate": {
+      "palavra": "reais",
+      "ponto": "fim",
+      "mais": 1.2
+     },
+     "app": "BANCO",
+     "quando": "agora",
+     "titulo": "Transferência recebida",
+     "texto": "Você recebeu R$ 1.000.000,00",
+     "icone": "dinheiro",
+     "cor": "#16a34a"
+    }
+   ],
+   "acoes": [
+    {
+     "quem": "lucas",
+     "tipo": "ler",
+     "em": -0.3,
+     "ate": "fim"
+    },
+    {
+     "quem": "amigo",
+     "tipo": "olhar",
+     "alvo": "cel_lucas",
+     "em": "inicio",
+     "ate": "fim"
+    }
+   ],
+   "expressoes": {
+    "lucas": "surpreso",
+    "amigo": "surpreso"
+   },
+   "efeitos": [
+    {
+     "tipo": "dinheiro",
+     "quem": "lucas",
+     "em": "milhao"
+    }
+   ],
+   "planos": [
+    {
+     "tipo": "medio",
+     "mov": "push",
+     "sujeitos": [
+      "lucas"
+     ]
+    }
+   ],
+   "trilha": "alegre"
+  },
+  {
+   "fala": "lucas",
+   "emocao": "surpresa",
+   "foco": [
+    "lucas"
+   ],
+   "texto": "QUEEEEE?!",
+   "pronuncia": "Quê?!",
+   "alongar": [
+    {
+     "palavra": "Quê",
+     "fator": 3.0,
+     "inicio": 0.3
+    }
+   ],
+   "acoes": [
+    {
+     "quem": "lucas",
+     "tipo": "surpreso",
+     "em": "inicio",
+     "dur": 1.2
+    }
+   ],
+   "expressoes": {
+    "lucas": "chocado"
+   },
+   "efeitos": [
+    {
+     "tipo": "exclamacao",
+     "quem": "lucas",
+     "em": "inicio"
+    }
+   ],
+   "planos": [
+    {
+     "tipo": "close",
+     "mov": "zoom_rapido",
+     "sujeitos": [
+      "lucas"
+     ]
+    }
+   ],
+   "trilha": "alegre"
+  },
+  {
+   "fala": "amigo",
+   "emocao": "surpresa",
+   "foco": [
+    "amigo"
+   ],
+   "texto": "MANO, COMO ASSIM?!",
+   "acoes": [
+    {
+     "quem": "amigo",
+     "tipo": "surpreso",
+     "em": "inicio",
+     "dur": 1.1
+    }
+   ],
+   "expressoes": {
+    "amigo": "chocado"
+   },
+   "planos": [
+    {
+     "tipo": "close",
+     "mov": "zoom_rapido",
+     "sujeitos": [
+      "amigo"
+     ]
+    }
+   ],
+   "trilha": "alegre"
+  },
+  {
+   "fala": "sistema",
+   "emocao": "misterio",
+   "foco": [
+    "lucas"
+   ],
+   "legenda": false,
+   "pausa_antes": 0.4,
+   "texto": "Parabéns! Você desbloqueou uma habilidade secreta. Todas as suas mentiras se tornam realidade.",
+   "interfaces": [
+    {
+     "tipo": "painel",
+     "estilo": "misterio",
+     "em": -0.3,
+     "ate": {
+      "palavra": "realidade",
+      "ponto": "fim",
+      "mais": 0.6
+     },
+     "titulo": "HABILIDADE SECRETA",
+     "icone": "estrela",
+     "sincronizar": true,
+     "destaques": [
+      "realidade.",
+      "secreta."
+     ]
+    }
+   ],
+   "acoes": [
+    {
+     "quem": "lucas",
+     "tipo": "olhar",
+     "alvo": "camera",
+     "em": -0.2,
+     "ate": "fim"
+    },
+    {
+     "quem": "amigo",
+     "tipo": "olhar",
+     "alvo": "lucas",
+     "em": "inicio",
+     "ate": "fim"
+    }
+   ],
+   "expressoes": {
+    "lucas": "surpreso",
+    "amigo": "surpreso"
+   },
+   "efeitos": [
+    {
+     "tipo": "brilhos",
+     "quem": "lucas",
+     "em": "desbloqueou"
+    }
+   ],
+   "planos": [
+    {
+     "tipo": "contra_plongee",
+     "mov": "push",
+     "sujeitos": [
+      "lucas"
+     ]
+    },
+    {
+     "em": "todas",
+     "tipo": "close",
+     "mov": "push",
+     "sujeitos": [
+      "lucas"
+     ]
+    }
+   ],
+   "trilha": "misterio"
+  },
+  {
+   "fala": "lucas",
+   "emocao": "humor",
+   "foco": [
+    "lucas"
+   ],
+   "pausa_antes": 0.35,
+   "texto": "Pera aí... então eu posso ter qualquer coisa?",
+   "acoes": [
+    {
+     "quem": "lucas",
+     "tipo": "pensar",
+     "em": "inicio",
+     "dur": 1.2
+    }
+   ],
+   "expressoes": {
+    "lucas": "esperto"
+   },
+   "trilha": "comico"
+  },
+  {
+   "fala": "amigo",
+   "emocao": "humor",
+   "foco": [
+    "amigo"
+   ],
+   "texto": "Fala que eu tenho um *Lamborghini*!",
+   "acoes": [
+    {
+     "quem": "amigo",
+     "tipo": "pular",
+     "em": "inicio",
+     "dur": 0.6
+    }
+   ],
+   "expressoes": {
+    "amigo": "alegre"
+   },
+   "planos": [
+    {
+     "tipo": "medio",
+     "mov": "push",
+     "sujeitos": [
+      "amigo"
+     ]
+    }
+   ],
+   "trilha": "comico"
+  },
+  {
+   "fala": "lucas",
+   "emocao": "surpresa",
+   "foco": [
+    "lucas"
+   ],
+   "texto": "Meu amigo tem um *Lamborghini*!",
+   "acoes": [
+    {
+     "quem": "lucas",
+     "tipo": "apontar",
+     "alvo": "lambo",
+     "em": "meu",
+     "dur": 1.6
+    },
+    {
+     "quem": "amigo",
+     "tipo": "olhar",
+     "alvo": "lambo",
+     "em": "lamborghini",
+     "ate": {
+      "palavra": "lamborghini",
+      "ponto": "fim",
+      "mais": 1.2
+     }
+    },
+    {
+     "quem": "lucas",
+     "tipo": "olhar",
+     "alvo": "lambo",
+     "em": "lamborghini",
+     "ate": {
+      "palavra": "lamborghini",
+      "ponto": "fim",
+      "mais": 1.2
+     }
+    }
+   ],
+   "expressoes": {
+    "lucas": "confiante",
+    "amigo": "chocado"
+   },
+   "aparecer": [
+    {
+     "id": "lambo",
+     "em": "lamborghini",
+     "puf": true,
+     "altura": 3.2
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "som",
+     "som": "buzina",
+     "em": {
+      "palavra": "lamborghini",
+      "ponto": "fim",
+      "mais": 0.35
+     },
+     "volume": 0.5
+    }
+   ],
+   "planos": [
+    {
+     "tipo": "medio",
+     "mov": "push",
+     "sujeitos": [
+      "lucas"
+     ]
+    },
+    {
+     "em": "lamborghini",
+     "tipo": "grupo",
+     "mov": "push",
+     "sujeitos": [
+      "lambo",
+      "lucas",
+      "amigo"
+     ]
+    }
+   ],
+   "trilha": "alegre"
+  },
+  {
+   "fala": "amigo",
+   "emocao": "alegria",
+   "foco": [
+    "amigo"
+   ],
+   "pausa_antes": 0.3,
+   "texto": "EU TE AMO, MANO!",
+   "acoes": [
+    {
+     "quem": "amigo",
+     "tipo": "abracar",
+     "com": "lucas",
+     "em": "inicio",
+     "dur": 1.8
+    }
+   ],
+   "expressoes": {
+    "amigo": "apaixonado",
+    "lucas": "rindo"
+   },
+   "efeitos": [
+    {
+     "tipo": "coracoes",
+     "quem": "amigo",
+     "em": "amo"
+    },
+    {
+     "tipo": "som",
+     "som": "boing",
+     "em": "mano",
+     "volume": 0.4
+    }
+   ],
+   "trilha": "alegre"
+  },
+  {
+   "fala": "lucas",
+   "emocao": "humor",
+   "foco": [
+    "lucas"
+   ],
+   "pausa_antes": 0.25,
+   "texto": "Quer saber? Eu sou o *dono* dessa escola!",
+   "acoes": [
+    {
+     "quem": "lucas",
+     "tipo": "olhar",
+     "alvo": "porta_escola",
+     "em": "inicio",
+     "ate": "eu"
+    },
+    {
+     "quem": "lucas",
+     "tipo": "apontar",
+     "alvo": "escola",
+     "em": "dono",
+     "dur": 1.2
+    }
+   ],
+   "expressoes": {
+    "lucas": "confiante"
+   },
+   "aparecer": [
+    {
+     "id": "diretor",
+     "em": {
+      "palavra": "escola",
+      "ponto": "fim",
+      "mais": 0.15
+     }
+    }
+   ],
+   "planos": [
+    {
+     "tipo": "medio",
+     "mov": "push",
+     "sujeitos": [
+      "lucas"
+     ]
+    },
+    {
+     "em": "dono",
+     "tipo": "contra_plongee",
+     "mov": "push",
+     "sujeitos": [
+      "lucas"
+     ]
+    }
+   ],
+   "trilha": "comico"
+  },
+  {
+   "fala": "diretor",
+   "emocao": "humor",
+   "foco": [
+    "diretor"
+   ],
+   "pausa_antes": 0.3,
+   "para": "lucas",
+   "texto": "Bom dia, senhor Lucas. Deseja cancelar as aulas de hoje?",
+   "acoes": [
+    {
+     "quem": "diretor",
+     "tipo": "acenar_sim",
+     "em": "bom",
+     "dur": 0.8
+    }
+   ],
+   "expressoes": {
+    "diretor": "feliz",
+    "lucas": "surpreso"
+   },
+   "planos": [
+    {
+     "tipo": "corpo",
+     "mov": "push",
+     "sujeitos": [
+      "diretor"
+     ]
+    },
+    {
+     "em": "deseja",
+     "tipo": "sobre_ombro",
+     "mov": "fixo",
+     "sujeitos": [
+      "lucas",
+      "diretor"
+     ]
+    }
+   ],
+   "trilha": "comico"
+  },
+  {
+   "fala": "lucas",
+   "emocao": "alegria",
+   "foco": [
+    "lucas"
+   ],
+   "texto": "De hoje? CANCELA A *SEMANA* INTEIRA!",
+   "acoes": [
+    {
+     "quem": "lucas",
+     "tipo": "comemorar",
+     "em": "cancela",
+     "dur": 1.6
+    }
+   ],
+   "expressoes": {
+    "lucas": "rindo"
+   },
+   "figurantes": [
+    {
+     "tipo": "comemorar",
+     "em": "semana",
+     "dur": 2.6,
+     "expressao": "rindo"
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "confete",
+     "quem": "lucas",
+     "em": "semana"
+    },
+    {
+     "tipo": "som",
+     "som": "torcida",
+     "em": "semana",
+     "volume": 0.55
+    }
+   ],
+   "planos": [
+    {
+     "tipo": "close",
+     "mov": "push",
+     "sujeitos": [
+      "lucas"
+     ]
+    },
+    {
+     "em": "cancela",
+     "tipo": "corpo",
+     "mov": "orbita",
+     "sujeitos": [
+      "lucas"
+     ]
+    }
+   ],
+   "trilha": "alegre"
+  },
+  {
+   "fala": "amigo",
+   "emocao": "alegria",
+   "foco": [
+    "amigo"
+   ],
+   "texto": "MELHOR DIRETOR DO MUNDO!",
+   "acoes": [
+    {
+     "quem": "amigo",
+     "tipo": "pular",
+     "em": "inicio",
+     "dur": 1.2
+    },
+    {
+     "quem": "diretor",
+     "tipo": "acenar",
+     "em": "diretor",
+     "dur": 1.0
+    }
+   ],
+   "expressoes": {
+    "amigo": "rindo",
+    "diretor": "orgulhoso"
+   },
+   "planos": [
+    {
+     "tipo": "grupo",
+     "mov": "orbita",
+     "sujeitos": [
+      "amigo",
+      "lucas",
+      "diretor"
+     ]
+    }
+   ],
+   "trilha": "alegre"
+  },
+  {
+   "cena": "escola_tarde",
+   "fala": "garota",
+   "emocao": "misterio",
+   "foco": [
+    "garota"
+   ],
+   "pausa_antes": 0.9,
+   "transicao": "fade",
+   "para": "lucas",
+   "texto": "Lucas, você precisa parar de mentir. Agora.",
+   "acoes": [
+    {
+     "quem": "garota",
+     "tipo": "segurar",
+     "objeto": "cel_garota",
+     "em": -2.5
+    },
+    {
+     "quem": "garota",
+     "tipo": "andar",
+     "para": [
+      8.6,
+      -0.2
+     ],
+     "em": -0.95,
+     "vel": 1.0
+    },
+    {
+     "quem": "lucas",
+     "tipo": "virar",
+     "para": "garota",
+     "em": "voce"
+    }
+   ],
+   "expressoes": {
+    "garota": "preocupado",
+    "lucas": "pensativo"
+   },
+   "planos": [
+    {
+     "tipo": "corpo",
+     "mov": "seguir",
+     "sujeitos": [
+      "garota"
+     ]
+    },
+    {
+     "em": "agora",
+     "tipo": "close",
+     "mov": "push",
+     "sujeitos": [
+      "garota"
+     ]
+    }
+   ],
+   "trilha": "misterio"
+  },
+  {
+   "fala": "lucas",
+   "emocao": "misterio",
+   "foco": [
+    "lucas"
+   ],
+   "texto": "Ué, por quê?",
+   "acoes": [
+    {
+     "quem": "lucas",
+     "tipo": "encolher",
+     "em": "inicio",
+     "dur": 0.8
+    }
+   ],
+   "expressoes": {
+    "lucas": "pensativo"
+   },
+   "trilha": "misterio"
+  },
+  {
+   "fala": "garota",
+   "emocao": "reviravolta",
+   "foco": [
+    "garota"
+   ],
+   "texto": "Porque eu também recebi *infinito*.",
+   "expressoes": {
+    "garota": "determinado",
+    "lucas": "chocado"
+   },
+   "efeitos": [
+    {
+     "tipo": "som",
+     "som": "subida",
+     "em": "recebi",
+     "volume": 0.4
+    },
+    {
+     "tipo": "brilhos",
+     "quem": "garota",
+     "em": "infinito"
+    }
+   ],
+   "planos": [
+    {
+     "tipo": "medio",
+     "mov": "push",
+     "sujeitos": [
+      "garota"
+     ]
+    },
+    {
+     "em": "infinito",
+     "tipo": "contra_plongee",
+     "mov": "push",
+     "sujeitos": [
+      "garota"
+     ]
+    }
+   ],
+   "trilha": "misterio"
+  },
+  {
+   "fala": "lucas",
+   "emocao": "surpresa",
+   "foco": [
+    "lucas"
+   ],
+   "texto": "Sério? Então você também pode fazer qualquer coisa!",
+   "acoes": [
+    {
+     "quem": "lucas",
+     "tipo": "comemorar",
+     "em": "qualquer",
+     "dur": 1.0
+    }
+   ],
+   "expressoes": {
+    "lucas": "alegre"
+   },
+   "trilha": "misterio"
+  },
+  {
+   "fala": "garota",
+   "emocao": "suspense",
+   "foco": [
+    "garota"
+   ],
+   "texto": "Você ainda não entendeu. Cada *mentira* que se torna realidade muda alguma coisa no mundo.",
+   "acoes": [
+    {
+     "quem": "garota",
+     "tipo": "negar",
+     "em": "inicio",
+     "dur": 0.9
+    }
+   ],
+   "expressoes": {
+    "garota": "preocupado",
+    "lucas": "preocupado",
+    "amigo": "preocupado"
+   },
+   "planos": [
+    {
+     "tipo": "sobre_ombro",
+     "mov": "fixo",
+     "sujeitos": [
+      "lucas",
+      "garota"
+     ]
+    },
+    {
+     "em": "cada",
+     "tipo": "close",
+     "mov": "push",
+     "sujeitos": [
+      "garota"
+     ]
+    },
+    {
+     "em": "muda",
+     "tipo": "close",
+     "mov": "push",
+     "sujeitos": [
+      "lucas"
+     ]
+    }
+   ],
+   "trilha": "tensao"
+  },
+  {
+   "fala": "lucas",
+   "emocao": "suspense",
+   "foco": [
+    "lucas"
+   ],
+   "texto": "Como assim?",
+   "acoes": [
+    {
+     "quem": "lucas",
+     "tipo": "cocar_cabeca",
+     "em": "inicio",
+     "dur": 1.0
+    }
+   ],
+   "expressoes": {
+    "lucas": "preocupado"
+   },
+   "trilha": "tensao"
+  },
+  {
+   "fala": "garota",
+   "emocao": "suspense",
+   "foco": [
+    "garota"
+   ],
+   "texto": "Olha o que aconteceu com a minha cidade.",
+   "acoes": [
+    {
+     "quem": "garota",
+     "tipo": "mostrar",
+     "em": "olha",
+     "ate": "fim"
+    }
+   ],
+   "expressoes": {
+    "garota": "triste"
+   },
+   "interfaces": [
+    {
+     "tipo": "celular_foto",
+     "cena": "cidade_vazia",
+     "objeto": "cel_garota",
+     "em": "aconteceu",
+     "hora": "18:47",
+     "legenda": "Fotos",
+     "data": "há 3 dias"
+    }
+   ],
+   "planos": [
+    {
+     "tipo": "medio",
+     "mov": "push",
+     "sujeitos": [
+      "garota"
+     ]
+    }
+   ],
+   "trilha": "tensao"
+  },
+  {
+   "cena": "cidade_vazia",
+   "fala": "lucas",
+   "emocao": "suspense",
+   "foco": [],
+   "pausa_antes": 1.2,
+   "transicao": "corte",
+   "texto": "Cadê todo mundo?!",
+   "planos": [
+    {
+     "tipo": "aereo",
+     "mov": "grua",
+     "sujeitos": [
+      "calcada_esq",
+      "calcada_dir"
+     ]
+    }
+   ],
+   "trilha": "tensao"
+  },
+  {
+   "fala": "garota",
+   "emocao": "suspense",
+   "foco": [],
+   "texto": "Foi por causa de uma única *mentira*.",
+   "planos": [
+    {
+     "tipo": "geral",
+     "mov": "push",
+     "sujeitos": [
+      "frente_casa"
+     ]
+    }
+   ],
+   "trilha": "tensao"
+  },
+  {
+   "cena": "escola_final",
+   "fala": "sistema",
+   "emocao": "medo",
+   "foco": [
+    "lucas"
+   ],
+   "legenda": false,
+   "transicao": "corte",
+   "pausa_antes": 0.35,
+   "texto": "Alteração irreversível detectada.",
+   "interfaces": [
+    {
+     "tipo": "alerta",
+     "em": -0.25,
+     "ate": {
+      "palavra": "detectada",
+      "ponto": "fim",
+      "mais": 0.5
+     },
+     "titulo": "ALERTA DO SISTEMA",
+     "texto": "Alteração irreversível detectada.",
+     "sincronizar": true
+    }
+   ],
+   "acoes": [
+    {
+     "quem": "lucas",
+     "tipo": "assustado",
+     "em": "inicio",
+     "dur": 1.6
+    },
+    {
+     "quem": "amigo",
+     "tipo": "assustado",
+     "em": "irreversivel",
+     "dur": 1.2
+    }
+   ],
+   "expressoes": {
+    "lucas": "assustado",
+    "amigo": "assustado",
+    "garota": "triste"
+   },
+   "efeitos": [
+    {
+     "tipo": "tremor",
+     "em": "inicio",
+     "forca": 0.07,
+     "dur": 0.6
+    }
+   ],
+   "planos": [
+    {
+     "tipo": "close",
+     "mov": "zoom_rapido",
+     "sujeitos": [
+      "lucas"
+     ]
+    }
+   ],
+   "trilha": "tensao"
+  },
+  {
+   "fala": "lucas",
+   "emocao": "medo",
+   "foco": [
+    "lucas"
+   ],
+   "texto": "O que eu fiz?!",
+   "acoes": [
+    {
+     "quem": "lucas",
+     "tipo": "olhar",
+     "alvo": "camera",
+     "em": "inicio",
+     "ate": "fim"
+    }
+   ],
+   "expressoes": {
+    "lucas": "chocado"
+   },
+   "planos": [
+    {
+     "tipo": "close_extremo",
+     "mov": "push",
+     "sujeitos": [
+      "lucas"
+     ]
+    }
+   ],
+   "trilha": "tensao"
+  }
+ ]
+}

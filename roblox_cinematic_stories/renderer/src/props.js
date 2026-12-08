@@ -177,6 +177,120 @@ def('carro', ({ cor = '#e53935' } = {}) => {
   for (const x of [-0.6, 0.6]) g.add(caixa(0.35, 0.18, 0.06, '#fff8d0', { tipo: 'luz', x, y: 0.7, z: 2.02 }));
   return { obj: g, caixa: { w: 2.0, d: 4.1, h: 1.5 } };
 });
+// ------------------------------------------------------------------ escola por fora, carro esportivo, ônibus, mastro
+// prédio de escola de 2 andares: bloco de entrada colorido com placa, marquise, portas de vidro, escadinha, janelas em fileira
+def('escola_predio', ({ nome = 'ESCOLA ESTRELA', parede = '#f3dcb0', faixa = '#2f6fd1', destaque = '#e8613f', w = 22, d = 8 } = {}) => {
+  const g = new THREE.Group(); const h = 7.0;
+  g.add(caixa(w, h, d, parede, { tipo: 'parede', r: 0.05, extra: { padrao: 'liso' } }));
+  g.add(caixa(w + 0.3, 0.35, d + 0.3, clarear(parede, -0.18), { y: h, r: 0.04 }));             // platibanda
+  g.add(caixa(w + 0.06, 0.32, d + 0.06, faixa, { y: 3.35 }));                                   // faixa entre andares
+  g.add(caixa(w + 0.06, 0.5, d + 0.06, clarear(faixa, -0.12), { y: 0 }));                      // rodapé
+  for (const x of [-6, 5.5]) g.add(caixa(1.4, 0.8, 1.0, '#cfd8dc', { tipo: 'metal', x, y: h + 0.35, z: -1 }));  // ar-condicionado no telhado
+  // bloco da entrada (mais alto e colorido) com placa e relógio
+  const we = 6.4, he = 8.4, de = d + 1.0;
+  g.add(caixa(we, he, de, destaque, { tipo: 'parede', r: 0.06, z: 0.5, extra: { padrao: 'liso' } }));
+  g.add(caixa(we + 0.3, 0.3, de + 0.3, clarear(destaque, -0.2), { y: he, z: 0.5 }));
+  const pl = txt(we * 0.92, 1.05, nome, { fundo: '#ffffff', corTexto: faixa, borda: clarear(faixa, -0.15).getStyle(), fonte: 'Lilita One', peso: 400, px: 160 });
+  pl.position.set(0, 6.35, d / 2 + 1.02); g.add(pl);
+  const rel = new THREE.Group(); const disco = new THREE.Mesh(gCil(0.62, 0.62, 0.1, 28), mat('#ffffff', 'liso')); disco.rotation.x = Math.PI / 2; rel.add(disco);
+  const aro = new THREE.Mesh(gToro(0.62, 0.07, 28), mat('#263238', 'metal')); rel.add(aro);
+  for (const [l, a] of [[0.4, 0.5], [0.52, 2.2]]) { const pt = caixa(0.06, l, 0.03, '#263238', { centro: true }); pt.geometry = pt.geometry.clone(); pt.geometry.translate(0, l / 2, 0); pt.position.z = 0.07; pt.rotation.z = -a; rel.add(pt); }
+  rel.position.set(0, 7.75, d / 2 + 1.06); g.add(rel);
+  // portas de vidro duplas, marquise com duas colunas, escadinha
+  const zf = d / 2 + 1.0;
+  g.add(caixa(3.0, 2.7, 0.1, '#37474f', { z: zf + 0.02, r: 0.02 }));
+  for (const x of [-0.72, 0.72]) {
+    g.add(caixa(1.3, 2.45, 0.12, '#9fd3f2', { tipo: 'vidro', x, y: 0.05, z: zf + 0.06, extra: { opacity: 0.75 } }));
+    g.add(caixa(0.06, 0.5, 0.08, '#cfd8dc', { tipo: 'metal', x: x * 0.18, y: 1.0, z: zf + 0.16 }));
+  }
+  g.add(caixa(4.6, 0.25, 2.0, '#eceff1', { y: 3.0, z: zf + 1.0, r: 0.04 }));
+  for (const x of [-2.0, 2.0]) g.add(cilindro(0.14, 0.14, 3.0, '#eceff1', { x, z: zf + 1.75, s: 14 }));
+  for (let k = 0; k < 2; k++) g.add(caixa(4.8 - k * 0.5, 0.12, 1.2 - k * 0.45, '#b0bec5', { tipo: 'calcada', y: k * 0.12, z: zf + 0.6 - k * 0.2, r: 0.01 }));
+  // janelas: duas fileiras dos dois lados da entrada (moldura branca, vidro azul, alguns com cortina)
+  const R = rng(5);
+  const jan = (x, y, z, ry) => {
+    const j = new THREE.Group();
+    j.add(caixa(1.7, 1.6, 0.12, '#ffffff', { r: 0.02 }));
+    const aceso = R() > 0.55;
+    j.add(caixa(1.5, 1.4, 0.14, aceso ? '#fff1c4' : '#8cc6ea', { tipo: aceso ? 'luz' : 'vidro', y: 0.1, extra: aceso ? { intensidade: 0.35 } : { opacity: 0.9 } }));
+    j.add(caixa(0.06, 1.4, 0.16, '#ffffff', { y: 0.1 }));
+    if (R() > 0.6) j.add(caixa(0.55, 1.3, 0.15, ['#ffd54f', '#ef9a9a', '#a5d6a7'][Math.floor(R() * 3)], { tipo: 'tecido', x: -0.42, y: 0.15 }));
+    j.add(caixa(1.85, 0.12, 0.3, '#eceff1', { y: 0.0, z: 0.1 }));
+    j.position.set(x, y, z); j.rotation.y = ry; g.add(j);
+  };
+  for (const y of [1.0, 4.35]) {
+    for (const x of [4.6, 7.0, 9.4]) { jan(x, y, d / 2 + 0.03, 0); jan(-x, y, d / 2 + 0.03, 0); }
+    for (const z of [-2, 1.5]) { jan(w / 2 + 0.03, y, z, Math.PI / 2); jan(-w / 2 - 0.03, y, z, -Math.PI / 2); }
+  }
+  // desenhos coloridos ao lado da porta (lápis gigantes de enfeite)
+  for (const [x, c] of [[-2.75, '#ffca28'], [2.75, '#66bb6a']]) {
+    g.add(caixa(0.36, 2.4, 0.18, c, { x, y: 0.4, z: zf + 0.08, r: 0.05 }));
+    const ponta = cone(0.2, 0.45, '#f5d6a4', { s: 4, x, y: 2.8, z: zf + 0.08 }); g.add(ponta);
+  }
+  return { obj: g, caixa: { w: w + 0.4, d: (d / 2 + 3.0) * 2, h: he } };
+});
+
+// carro esportivo original (cunha baixa, aerofólio, rodas grandes). Sem marca nem logotipo.
+def('carro_esportivo', ({ cor = '#ffc400', detalhe = '#151515', luz = '#bff4ff' } = {}) => {
+  const g = new THREE.Group();
+  const perfil = new THREE.Shape();                       // lateral no plano (z, y); extrudado na largura (x)
+  [[-2.25, 0.22], [-2.3, 0.62], [-2.1, 0.86], [-1.1, 0.92], [-0.35, 1.14], [0.35, 1.14], [1.15, 0.78], [2.1, 0.55], [2.3, 0.38], [2.25, 0.22]]
+    .forEach(([z, y], i) => (i ? perfil.lineTo(z, y) : perfil.moveTo(z, y)));
+  perfil.closePath();
+  const corpo = new THREE.ExtrudeGeometry(perfil, { depth: 1.96, bevelEnabled: true, bevelSize: 0.06, bevelThickness: 0.06, bevelSegments: 2, curveSegments: 4 });
+  corpo.translate(0, 0, -0.98); corpo.rotateY(-Math.PI / 2);   // (z do perfil → z do mundo; extrusão → x)
+  const mc = new THREE.MeshStandardMaterial({ color: cor, roughness: 0.22, metalness: 0.45 });
+  const mb = new THREE.Mesh(corpo, mc); mb.castShadow = mb.receiveShadow = true; g.add(mb);
+  // vidros escuros (cabine em cunha)
+  const cab = new THREE.Shape();
+  [[-1.0, 0.93], [-0.33, 1.13], [0.33, 1.13], [1.05, 0.8], [0.6, 0.8]].forEach(([z, y], i) => (i ? cab.lineTo(z, y) : cab.moveTo(z, y)));
+  cab.closePath();
+  const vg = new THREE.ExtrudeGeometry(cab, { depth: 1.7, bevelEnabled: false }); vg.translate(0, 0.012, -0.85); vg.rotateY(-Math.PI / 2);
+  const vidro = new THREE.Mesh(vg, new THREE.MeshStandardMaterial({ color: '#1b2633', roughness: 0.05, metalness: 0.6 })); g.add(vidro);
+  // entradas de ar laterais, saia, difusor
+  for (const x of [-1.03, 1.03]) { g.add(caixa(0.06, 0.28, 0.9, detalhe, { x, y: 0.42, z: -0.7, r: 0.02 })); g.add(caixa(0.05, 0.1, 3.6, detalhe, { x: x * 0.99, y: 0.2, z: 0.1 })); }
+  g.add(caixa(1.9, 0.2, 0.2, detalhe, { y: 0.18, z: -2.25 }));
+  // aerofólio
+  g.add(caixa(2.0, 0.07, 0.42, detalhe, { y: 1.12, z: -2.0, r: 0.02 }));
+  for (const x of [-0.7, 0.7]) g.add(caixa(0.07, 0.25, 0.14, detalhe, { x, y: 0.88, z: -1.95 }));
+  // faróis finos e lanternas
+  for (const x of [-0.65, 0.65]) g.add(caixa(0.55, 0.07, 0.1, luz, { tipo: 'luz', x, y: 0.5, z: 2.24, extra: { intensidade: 2.5 } }));
+  g.add(caixa(1.7, 0.08, 0.06, '#ff1744', { tipo: 'luz', y: 0.72, z: -2.33, extra: { intensidade: 2.2 } }));
+  // rodas grandes com aro cromado
+  for (const x of [-1.0, 1.0]) for (const z of [-1.45, 1.4]) {
+    const r = new THREE.Group();
+    const pneu = new THREE.Mesh(gCil(0.4, 0.4, 0.34, 22), mat('#161616', 'fosco')); pneu.rotation.z = Math.PI / 2; r.add(pneu);
+    const aro = new THREE.Mesh(gCil(0.27, 0.27, 0.36, 10), mat('#cfd8dc', 'cromado')); aro.rotation.z = Math.PI / 2; r.add(aro);
+    const cubo = new THREE.Mesh(gCil(0.09, 0.09, 0.38, 8), mat(cor, 'liso')); cubo.rotation.z = Math.PI / 2; r.add(cubo);
+    r.position.set(x, 0.4, z); r.traverse((o) => { if (o.isMesh) o.castShadow = true; }); g.add(r);
+  }
+  return { obj: g, caixa: { w: 2.15, d: 4.7, h: 1.2 } };
+});
+
+def('onibus_escolar', ({ cor = '#ffc107', texto = 'ESCOLAR' } = {}) => {
+  const g = new THREE.Group(); const L = 8.5;
+  g.add(caixa(2.4, 2.3, L, cor, { y: 0.45, r: 0.18 }));
+  g.add(caixa(2.3, 0.95, 1.4, cor, { y: 0.45, z: L / 2 + 0.6, r: 0.15 }));                      // capô
+  g.add(caixa(2.42, 0.12, L, '#212121', { y: 1.25 })); g.add(caixa(2.42, 0.12, L, '#212121', { y: 1.0 }));
+  for (const lado of [-1, 1]) for (let i = 0; i < 6; i++) g.add(caixa(0.06, 0.75, 1.0, '#a9d6f5', { tipo: 'vidro', x: lado * 1.21, y: 1.55, z: -L / 2 + 0.9 + i * 1.22, extra: { opacity: 0.9 } }));
+  g.add(caixa(2.0, 0.9, 0.06, '#a9d6f5', { tipo: 'vidro', y: 1.6, z: L / 2 + 0.02, extra: { opacity: 0.9 } }));
+  for (const lado of [-1, 1]) { const pl = txt(3.4, 0.5, texto, { fundo: cor, corTexto: '#212121', fonte: 'Lilita One', peso: 400, px: 96 }); pl.position.set(lado * 1.22, 2.45, 0); pl.rotation.y = lado * Math.PI / 2; g.add(pl); }
+  for (const x of [-1.15, 1.15]) for (const z of [-L / 2 + 1.4, L / 2 - 0.4]) { const r = new THREE.Mesh(gCil(0.48, 0.48, 0.32, 18), mat('#1b1b1b', 'fosco')); r.rotation.z = Math.PI / 2; r.position.set(x, 0.48, z); r.castShadow = true; g.add(r); }
+  for (const x of [-0.75, 0.75]) g.add(caixa(0.3, 0.2, 0.06, '#fff8d0', { tipo: 'luz', x, y: 0.9, z: L / 2 + 1.31 }));
+  g.add(caixa(0.5, 0.5, 0.06, '#e53935', { x: -1.3, y: 1.7, z: L / 2 - 1.2, ry: Math.PI / 2 }));  // placa PARE dobrável
+  return { obj: g, caixa: { w: 2.5, d: L + 1.4, h: 2.9 } };
+});
+
+def('mastro', ({ cor = '#1e88e5', h = 6 } = {}) => {
+  const g = new THREE.Group();
+  g.add(cilindro(0.35, 0.45, 0.3, '#b0bec5', { s: 12 }));
+  g.add(cilindro(0.05, 0.06, h, '#eceff1', { tipo: 'metal', s: 8 }));
+  g.add(esfera(0.1, '#ffd54f', { tipo: 'metal', y: h + 0.05, s: 10 }));
+  const band = placa(1.6, 1.0, (c, W, H) => { c.fillStyle = cor; c.fillRect(0, 0, W, H); c.fillStyle = '#ffffff'; c.fillRect(0, H * 0.4, W, H * 0.2); c.fillStyle = '#ffd54f'; TX.estrela(c, W * 0.5, H * 0.5, H * 0.3, H * 0.13, 5); }, { px: 128, lados: true });
+  band.position.set(0.83, h - 0.6, 0); g.add(band);
+  return { obj: g, caixa: { w: 0.6, d: 0.6, h } };
+});
+
 def('morro', ({ cor = '#4caf50', r = 14 } = {}) => ({ obj: esfera(r, mat(cor, 'grama', { escala: 3 }), { s: 32, esc: [1, 0.55, 1] }), caixa: { w: r * 2, d: r * 2, h: r * 0.55 } }));
 
 // ------------------------------------------------------------------ casa por dentro

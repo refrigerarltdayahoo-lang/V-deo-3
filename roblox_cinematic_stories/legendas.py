@@ -28,7 +28,7 @@ def agrupar(palavras: list[dict], chaves: list[str] | None = None, max_palavras:
         letras = sum(len(x["texto"].replace("*", "")) for x in atual) + len(txt)
         # palavra destacada fica sozinha quando o grupo já tem algo (ela "salta" na tela)
         if atual and (len(atual) >= max_palavras or letras > max_letras or _destaque(p["texto"], ch)
-                      or p["t0"] - atual[-1]["t1"] > 0.35):
+                      or p["t0"] - atual[-1]["t1"] > 0.35 or p.get("bloco") != atual[-1].get("bloco")):
             fechar()
         atual.append(p)
         if re.search(r"[.!?…,;:]$", txt) or _destaque(p["texto"], ch) and len(txt) > 6:
@@ -41,7 +41,7 @@ def agrupar(palavras: list[dict], chaves: list[str] | None = None, max_palavras:
         prox = grupos[i + 1][0]["t0"] if i + 1 < len(grupos) else None
         # fica na tela até a próxima começar (sem piscar vazio em pausas curtas)
         t1 = prox if prox is not None and prox - fim_fala < 0.55 else fim_fala + 0.3
-        out.append({"t0": round(t0, 3), "t1": round(max(t1, t0 + 0.2), 3),
+        out.append({"t0": round(t0, 3), "t1": round(max(t1, t0 + 0.2), 3), **({"quem": g[0]["quem"]} if g[0].get("quem") else {}),
                     "palavras": [{"texto": re.sub(r"[,;:]$", "", p["texto"].replace("*", "")), "t0": p["t0"], "t1": p["t1"],
                                   "destaque": _destaque(p["texto"], ch)} for p in g]})
     return out

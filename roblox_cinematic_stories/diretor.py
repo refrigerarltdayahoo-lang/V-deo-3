@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import copy
 
+from . import figurantes as FIG
 from . import parametros as PAR
 from .historia import ancora, distribuir
 from .legendas import agrupar
@@ -34,10 +35,42 @@ def _acao(tr: dict, a: dict) -> dict:
     return out
 
 
+def _dialogo_automatico(h: dict, tr: dict, atores: dict, seq: dict, fala: dict | None, anterior: str | None, proximo: str | None) -> None:
+    """Diálogo encenado sozinho: quem fala gesticula e olha para quem ouve; quem ouve olha para quem fala.
+    Só preenche o que a história não pediu (um 'olhar' ou gesto explícito no trecho sempre manda)."""
+    quem = tr.get("fala")
+    if not quem or quem not in atores or (h.get("dialogo") or {}).get("automatico") is False or tr.get("automatico") is False:
+        return
+    t0, t1 = tr["_t0"], tr["_t1"]
+    expl = [a for a in seq["acoes"] if a.get("t0", 0) < t1 + 0.2 and a.get("t1", a.get("t0", 0) + 1.5) > t0 - 0.2]
+    def tem(ator, tipos):
+        return any(a.get("quem") == ator and a["tipo"] in tipos for a in expl)
+    ouvinte = tr.get("para") or (anterior if anterior in atores and anterior != quem else None) or (proximo if proximo in atores and proximo != quem else None)
+    if ouvinte and not tem(quem, {"olhar", "andar", "correr", "ir", "virar"}):
+        seq["acoes"].append({"quem": quem, "tipo": "olhar", "alvo": ouvinte, "t0": round(t0 - 0.15, 3), "t1": round(t1 + 0.25, 3), "corpo": False, "auto": True})
+    for outro in atores:
+        if outro == quem or tem(outro, {"olhar"}) or (tr.get("ouvintes") is not None and outro not in tr["ouvintes"]):
+            continue
+        if atores[outro].get("figurante"):
+            continue
+        seq["acoes"].append({"quem": outro, "tipo": "olhar", "alvo": quem, "t0": round(t0 - 0.05, 3), "t1": round(t1 + 0.3, 3), "corpo": False, "auto": True})
+    gestos = set(GESTOS_FORTES) | BRACOS | {"segurar_frente", "ler", "digitar", "bracos_cruzados", "maos_cintura", "acenar_sim", "negar",
+                                            "encolher", "olhar_cima", "cansado", "bravo", "comer", "entregar", "tocar", "alcancar"}
+    if t1 - t0 >= 0.9 and not tem(quem, gestos) and not tem(quem, {"segurar", "pegar"}):
+        seq["acoes"].append({"quem": quem, "tipo": "falar_gestos", "t0": round(t0 + 0.05, 3), "t1": round(t1 + 0.1, 3), "auto": True})
+
+
 def montar(h: dict, narr: dict, fps: int = PAR.FPS, cauda: float = 1.1) -> dict:
     trechos = h["trechos"]
     distribuir(h, narr["palavras"])
-    duracao = round(max(narr["duracao"], trechos[-1]["_t1"]) + cauda, 3)
+    falas = {f["trecho"]: f for f in narr.get("falas", [])}
+    final = h.get("final")
+    if final:          # tela final (ex.: "CONTINUA..."): corta seco para o preto logo depois da última fala
+        t_final = round(trechos[-1]["_t1"] + float(final.get("pausa", 0.25)), 3)
+        duracao = round(t_final + float(final.get("dur", 2.6)), 3)
+    else:
+        t_final = None
+        duracao = round(max(narr["duracao"], trechos[-1]["_t1"]) + cauda, 3)
     # ---------------------------------------------------------------- blocos de cena
     blocos, cena = [], None
     for tr in trechos:
@@ -60,11 +93,22 @@ def montar(h: dict, narr: dict, fps: int = PAR.FPS, cauda: float = 1.1) -> dict:
         for tr in b["trechos"]:                      # quem entra mais tarde na mesma cena
             for k, v in (tr.get("atores") or {}).items():
                 atores.setdefault(k, {}).update(copy.deepcopy(v))
+        figs_elenco, figs_atores, figs_acoes, figs_inds = ({}, {}, [], [])
+        if cdef.get("figurantes"):                   # gente de fundo (andando, parada, reagindo junto)
+            figs_elenco, figs_atores, figs_acoes, figs_inds = FIG.gerar(b["cena"], cdef["figurantes"], b["t0"], b["t1"] - b["t0"])
+            for k, v in figs_elenco.items():
+                h["elenco"].setdefault(k, v)
+                variante.setdefault(k, "base")
+            atores.update(figs_atores)
         for a in atores:
             atores[a]["variante"] = variante[a]
+        for tr in b["trechos"]:                      # diálogo: a câmera prefere quem fala
+            if tr.get("fala") in atores and not tr.get("foco"):
+                tr["foco"] = [tr["fala"]]
         seq = {"id": f"s{i + 1}", "nome": b["cena"], "cenario": cdef["cenario"], "hora": cdef.get("hora", "dia"),
                "opcoes": cdef.get("opcoes", {}), "t0": b["t0"], "t1": b["t1"], "atores": atores,
-               "objetos": copy.deepcopy(cdef.get("objetos", [])), "acoes": [], "efeitos": [], "indicadores": [], "grade": cdef.get("grade", {})}
+               "objetos": copy.deepcopy(cdef.get("objetos", [])), "acoes": [], "efeitos": [], "indicadores": [], "grade": cdef.get("grade", {}),
+               "interfaces": [], **({"sem_personagem": True} if cdef.get("sem_personagem") else {})}
         inds = {}
         for a in atores:
             d = (h.get("indicadores") or {}).get(a)
@@ -78,10 +122,38 @@ def montar(h: dict, narr: dict, fps: int = PAR.FPS, cauda: float = 1.1) -> dict:
                 seq["acoes"].append(_acao(tr, a))
             for quem, ex in (tr.get("expressoes") or {}).items():
                 seq["acoes"].append({"quem": quem, "tipo": "expressao", "valor": ex, "t0": round(max(b["t0"], tr["_t0"] - 0.1), 3), "t1": round(tr["_t1"] + 0.35, 3)})
-            if tr.get("fala"):                       # personagem "fala" o trecho: boca sincronizada com a narração
-                seq["acoes"].append({"quem": tr["fala"], "tipo": "falar", "t0": tr["_t0"], "t1": tr["_t1"],
-                                     "palavras": [{"texto": p["texto"], "t0": p["t0"], "t1": p["t1"]} for p in tr["_palavras"]]})
+            if tr.get("fala") in atores:             # personagem fala o trecho: boca sincronizada com a voz
+                ti = trechos.index(tr)
+                f = falas.get(ti)
+                ac = {"quem": tr["fala"], "tipo": "falar", "t0": tr["_t0"], "t1": f["t1"] if f else tr["_t1"],
+                      "palavras": [{"texto": p["texto"], "t0": p["t0"], "t1": p["t1"]} for p in tr["_palavras"]]}
+                if f:
+                    ac["env"] = {"t0": f["t0"], "hz": 50, "v": f["env"]}
+                seq["acoes"].append(ac)
+            for it in tr.get("interfaces", []):     # interfaces de sistema (notificação, painel, alerta, foto no celular)
+                it = copy.deepcopy(it)
+                t = ancora(tr, it.pop("em", None))
+                if "ate" in it:
+                    t1 = ancora(tr, it.pop("ate"), "fim")
+                else:
+                    t1 = t + float(it.pop("dur", 2.4))
+                if it.get("sincronizar") and not it.get("texto"):
+                    it["texto"] = tr["texto"].replace("*", "")
+                if it.pop("sincronizar", False):     # o texto do painel aparece no ritmo da fala do trecho
+                    it["palavras"] = [{"texto": p["texto"].replace("*", ""), "t0": round(p["t0"], 3)} for p in tr["_palavras"]]
+                seq["interfaces"].append({**it, "t0": round(t, 3), "t1": round(t1, 3)})
             for ap in tr.get("aparecer", []) + [{**x, "_sumir": True} for x in tr.get("sumir", [])]:
+                if ap["id"] in atores:                    # personagem surge/some do nada (com PUF, como mágica)
+                    t = round(ancora(tr, ap.get("em")), 3)
+                    vis = [[t, 1e9]] if not ap.get("_sumir") else [[(atores[ap["id"]].get("visivel") or [[-1e9]])[0][0], t]]
+                    atores[ap["id"]]["visivel"] = vis
+                    if ap["id"] in inds:
+                        inds[ap["id"]]["visivel"] = vis
+                    if ap.get("puf", True):
+                        seq["efeitos"].append({"tipo": "puf", "t": round(t - 0.1, 3), "quem": ap["id"]})
+                        if ap.get("som", "PUF!"):
+                            seq["efeitos"].append({"tipo": "onomatopeia", "t": round(t - 0.05, 3), "texto": ap.get("som", "PUF!"), "quem": ap["id"]})
+                    continue
                 ob = next((o for o in seq["objetos"] if o["id"] == ap["id"]), None)
                 if not ob:
                     raise ValueError(f"objeto '{ap['id']}' não existe na cena '{b['cena']}'")
@@ -90,13 +162,22 @@ def montar(h: dict, narr: dict, fps: int = PAR.FPS, cauda: float = 1.1) -> dict:
                     ob["visivel"] = [[ob.get("visivel", [[-1, 1e9]])[0][0], t]]
                 else:
                     ob["visivel"] = [[t, 1e9]]
+                    if ap.get("puf"):                      # objeto que surge do nada: nuvem PUF no lugar dele
+                        seq["efeitos"].append({"tipo": "puf", "t": round(t - 0.1, 3), "pos": ap["id"], **({"altura": ap["altura"]} if "altura" in ap else {})})
+                        if ap.get("som", "PUF!"):
+                            seq["efeitos"].append({"tipo": "onomatopeia", "t": round(t - 0.05, 3), "texto": ap.get("som", "PUF!")})
             for m in tr.get("indicadores", []):
                 t = ancora(tr, m.get("em"))
                 if "ate" in m:
                     m = {**m, "dur": round(max(0.2, ancora(tr, m["ate"]) - t), 3)}
+                fi = next((x for x in figs_inds if x["quem"] == m["quem"]), None)
+                if m["quem"] not in inds and fi:
+                    inds[m["quem"]] = fi
                 if m["quem"] not in inds:
                     raise ValueError(f"indicador de '{m['quem']}' mudou numa cena em que ele não tem indicador ({b['cena']})")
-                k = [round(t, 3), m["valor"]] + ([m["dur"]] if "dur" in m else [])
+                k = [round(t, 3), m["valor"]] + ([m["dur"]] if "dur" in m else ([None] if m.get("sorteio") else []))
+                if m.get("sorteio"):
+                    k.append({"sorteio": True, "de": m.get("de", 1), "ate_n": m.get("ate_n", 999)})
                 inds[m["quem"]]["valores"].append(k)
                 valor[m["quem"]] = m["valor"]
             for tf in tr.get("transformar", []):
@@ -110,13 +191,51 @@ def montar(h: dict, narr: dict, fps: int = PAR.FPS, cauda: float = 1.1) -> dict:
                 e = copy.deepcopy(e)
                 t = ancora(tr, e.pop("em", None))
                 seq["efeitos"].append({**e, "t": round(t, 3)})
-        seq["indicadores"] = list(inds.values())
+            if figs_atores and tr.get("figurantes"):
+                seq["acoes"].extend(FIG.reacoes(tr, list(figs_atores), ancora, semente=int(tr["_t0"] * 1000)))
+        seq["acoes"].extend(figs_acoes)
+        seq["indicadores"] = list(inds.values()) + [x for x in figs_inds if x["quem"] not in inds]
+        if narr.get("falas"):
+            nomes = [t.get("fala") for t in trechos]
+            for tr in b["trechos"]:
+                ti = trechos.index(tr)
+                ant = next((nomes[j] for j in range(ti - 1, -1, -1) if nomes[j] and nomes[j] != tr.get("fala")), None)
+                prox = next((nomes[j] for j in range(ti + 1, len(nomes)) if nomes[j] and nomes[j] != tr.get("fala")), None)
+                _dialogo_automatico(h, tr, atores, seq, falas.get(ti), ant, prox)
         sequencias.append(seq)
     planos = planejar(h, blocos, sequencias, duracao)
-    sb = {"meta": {"fps": fps, "largura": PAR.LARGURA, "altura": PAR.ALTURA, "duracao": duracao, "titulo": h.get("titulo", "")},
+    if t_final is not None:                       # o último plano acaba no corte para a tela final
+        for p in planos:
+            p["t1"] = min(p["t1"], t_final) if p["t0"] < t_final else p["t1"]
+        planos = [p for p in planos if p["t0"] < t_final]
+        planos[-1]["t1"] = t_final
+    # celular com foto: a foto é o primeiro quadro de outra cena (o renderer fotografa essa sequência)
+    for s in sequencias:
+        for it in s["interfaces"]:
+            if it.get("tipo") == "celular_foto" and it.get("cena"):
+                alvo = next((x for x in sequencias if x["nome"] == it["cena"] and x["t0"] >= s["t0"]), None)
+                if not alvo:
+                    raise ValueError(f"celular_foto: a cena '{it['cena']}' não aparece depois da sequência {s['id']}")
+                it["seq_foto"] = alvo["id"]
+                if it.get("ate_cena", True):           # o zoom na tela termina exatamente no corte para a cena da foto
+                    it["t1"] = alvo["t0"]
+    sb = {"meta": {"fps": fps, "largura": PAR.LARGURA, "altura": PAR.ALTURA, "duracao": duracao, "titulo": h.get("titulo", ""),
+                   **({"final": {"t0": t_final, **{k: v for k, v in final.items() if k not in ("pausa",)}}} if t_final is not None else {})},
           "elenco": h["elenco"], "sequencias": sequencias, "planos": planos,
-          "legendas": agrupar(narr["palavras"], h.get("palavras_chave")), "estilo_legenda": h.get("estilo_legenda", {})}
+          "legendas": agrupar(_palavras_legenda(trechos), h.get("palavras_chave")), "estilo_legenda": h.get("estilo_legenda", {})}
     return sb
+
+
+def _palavras_legenda(trechos: list[dict]) -> list[dict]:
+    """Palavras que viram legenda: cada trecho é um bloco (a legenda não junta falas de personagens diferentes);
+    trechos com "legenda": false ficam de fora (ex.: o sistema, cujo texto já está na interface)."""
+    out = []
+    for i, tr in enumerate(trechos):
+        if tr.get("legenda", True) is False:
+            continue
+        for p in tr["_palavras"]:
+            out.append({**p, "bloco": i, **({"quem": tr["fala"]} if tr.get("fala") else {})})
+    return out
 
 
 # ------------------------------------------------------------------ planos
@@ -161,7 +280,7 @@ def planejar(h: dict, blocos: list[dict], seqs: list[dict], duracao: float) -> l
     planos: list[dict] = []
     variacao = 0
     for bi, (b, seq) in enumerate(zip(blocos, seqs)):
-        atores = list(seq["atores"])
+        atores = [a for a, d in seq["atores"].items() if not d.get("figurante")] or list(seq["atores"])
         for ti, tr in enumerate(b["trechos"]):
             emo = tr.get("emocao", "neutro")
             if emo not in PAR.GRAMATICA:

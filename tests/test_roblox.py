@@ -188,5 +188,110 @@ class Audio(unittest.TestCase):
             self.assertEqual(cont["passo"], 1)
 
 
+class Dialogo(unittest.TestCase):
+    """Diálogo multivoz: legendas por fala, figurantes, interfaces, aparecer com PUF, tela final."""
+
+    def historia(self):
+        return {
+            "nome": "teste_dialogo", "titulo": "t", "narracao": {"voz": "pt-BR-AntonioNeural"},
+            "vozes": {"lucas": {"voz": "en-US-BrianMultilingualNeural"}, "sistema": {"voz": "en-US-AvaMultilingualNeural", "efeito": "digital"},
+                      "mae": {"voz": "pt-BR-FranciscaNeural"}},
+            "final": {"texto": "CONTINUA...", "pausa": 0.2, "dur": 2.0},
+            "elenco": {"lucas": {"idade": "adolescente"}, "mae": {"idade": "adulto"}},
+            "indicadores": {"lucas": {"tipo": "contador", "inicial": "?"}, "mae": {"tipo": "contador", "inicial": 9}},
+            "cenas": {"rua": {"cenario": "rua", "atores": {"lucas": {"inicio": {"pos": [0, -4]}}, "mae": {"inicio": {"pos": [1, -4]}, "visivel": [[-1, 0]]}},
+                              "figurantes": {"n": 4, "semente": 2, "parados": [[5, -4, 90]], "faixas": [[[-10, 4], [10, 4]]],
+                                             "indicador": {"tipo": "contador", "valores": [3, 7, 9, 11]}}}},
+            "trechos": [
+                {"cena": "rua", "texto": "Nessa cidade todo mundo tinha um número.", "emocao": "gancho"},
+                {"fala": "lucas", "texto": "Eu recebi infinito!", "emocao": "humor",
+                 "indicadores": [{"quem": "lucas", "valor": "∞", "em": "recebi", "sorteio": True, "dur": 1.0}],
+                 "figurantes": [{"tipo": "comemorar", "em": "infinito", "dur": 1.0}]},
+                {"fala": "sistema", "texto": "Você desbloqueou uma habilidade.", "legenda": False,
+                 "interfaces": [{"tipo": "painel", "em": "inicio", "ate": "fim", "titulo": "X", "sincronizar": True}],
+                 "aparecer": [{"id": "mae", "em": "habilidade"}]},
+                {"fala": "mae", "texto": "Que foi, menino?"},
+            ]}
+
+    def montar(self):
+        h = self.historia()
+        narr = narracao_falsa(h)
+        k, falas = 0, []
+        for i, tr in enumerate(h["trechos"]):
+            n = len(narracao.tokens(tr["texto"]))
+            ps = narr["palavras"][k:k + n]
+            k += n
+            if tr.get("fala"):
+                falas.append({"quem": tr["fala"], "trecho": i, "t0": ps[0]["t0"], "t1": ps[-1]["t1"], "env": [0.5] * 20})
+        narr["falas"] = falas
+        return h, diretor.montar(h, narr)
+
+    def test_legenda_por_fala_e_sem_sistema(self):
+        h, sb = self.montar()
+        textos = [" ".join(p["texto"] for p in g["palavras"]) for g in sb["legendas"]]
+        self.assertFalse(any("habilidade" in t.lower() for t in textos))        # fala do sistema: só na interface
+        sist = h["trechos"][2]["_palavras"]
+        for g in sb["legendas"]:                                                 # nenhum grupo junta duas falas
+            self.assertLessEqual(len({p.get("bloco") for p in g["palavras"]} - {None}), 1) if "bloco" in g["palavras"][0] else None
+        self.assertTrue(all(g["t0"] < sist[0]["t0"] or g["t0"] >= sist[-1]["t1"] for g in sb["legendas"]))
+
+    def test_grupos_nao_misturam_blocos(self):
+        pal = [{"texto": "Oi", "t0": 0.0, "t1": 0.2, "bloco": 0}, {"texto": "mãe", "t0": 0.25, "t1": 0.4, "bloco": 1}]
+        self.assertEqual(len(legendas.agrupar(pal)), 2)
+
+    def test_figurantes_e_reacoes(self):
+        h, sb = self.montar()
+        s = sb["sequencias"][0]
+        figs = [a for a, d in s["atores"].items() if d.get("figurante")]
+        self.assertEqual(len(figs), 4)
+        self.assertTrue(all(f in h["elenco"] for f in figs))
+        self.assertEqual(sum(1 for a in s["acoes"] if a["tipo"] == "comemorar" and a["quem"] in figs), 4)
+        self.assertEqual({i["quem"] for i in s["indicadores"]} >= set(figs), True)
+        # a câmera não escolhe figurante como protagonista
+        self.assertFalse(any(set(p["sujeitos"]) & set(figs) for p in sb["planos"]))
+        # quem anda tem faixa para a cena inteira (não chega ao fim e não tromba no da frente)
+        for a in s["acoes"]:
+            if a["tipo"] == "andar" and a["quem"] in figs:
+                x0, z0 = s["atores"][a["quem"]]["inicio"]["pos"]
+                self.assertGreater(math.hypot(a["para"][0] - x0, a["para"][1] - z0), a["vel"] * (s["t1"] - s["t0"]))
+
+    def test_interface_aparecer_sorteio_final(self):
+        h, sb = self.montar()
+        s = sb["sequencias"][0]
+        painel = s["interfaces"][0]
+        self.assertEqual(len(painel["palavras"]), len(painel["texto"].split()))
+        self.assertEqual(s["atores"]["mae"]["visivel"][0][0], round(historia.ancora(h["trechos"][2], "habilidade"), 3))
+        self.assertTrue(any(e["tipo"] == "puf" and e.get("quem") == "mae" for e in s["efeitos"]))
+        luc = next(i for i in s["indicadores"] if i["quem"] == "lucas")
+        self.assertTrue(luc["valores"][-1][3]["sorteio"])
+        fin = sb["meta"]["final"]
+        self.assertAlmostEqual(sb["planos"][-1]["t1"], fin["t0"], places=3)
+        self.assertAlmostEqual(sb["meta"]["duracao"], fin["t0"] + 2.0, places=3)
+        self.assertEqual(validacao.storyboard(sb)["erros"], [])
+
+    def test_prefixo_das_vozes_multilingues(self):
+        from roblox_cinematic_stories import dialogo
+        h = self.historia()
+        self.assertEqual(dialogo.voz_da_fala(h, h["trechos"][1])["prefixo"], dialogo.PREFIXO_MULTI)
+        self.assertIsNone(dialogo.voz_da_fala(h, h["trechos"][3])["prefixo"])          # voz pt-BR não precisa
+        self.assertIsNone(dialogo.voz_da_fala(h, {**h["trechos"][1], "prefixo": None})["prefixo"])
+        v = dialogo.voz_da_fala(h, {"fala": "lucas", "texto": "MÃE! VEM AQUI!"})
+        self.assertTrue(v["ganho"] > 0 and v["tom"] != "+0Hz")                          # grito ganha ênfase
+
+    def test_trilha_corte_seco_e_efeitos_novos(self):
+        import numpy as np
+        from roblox_cinematic_stories import sfx, trilha
+        mix = trilha.compor([(0, 4, "comico"), (4, 8, "tensao")], 8.0, 94, 2, [], corte_seco=True)
+        self.assertEqual(len(mix), int(8.0 * trilha.TAXA))
+        self.assertLess(float(np.abs(mix[-5:]).max()), 0.01)
+        with tempfile.TemporaryDirectory() as d:
+            ev = [{"tipo": "sorteio", "t": 0.2}, {"tipo": "revelacao", "t": 1.0}, {"tipo": "interface", "t": 1.5, "estilo": "notificacao", "icone": "dinheiro"},
+                  {"tipo": "interface", "t": 2.0, "estilo": "painel"}, {"tipo": "interface", "t": 2.5, "estilo": "alerta"},
+                  {"tipo": "final", "t": 3.0}, {"tipo": "som", "t": 0.5, "som": "buzina"}]
+            arq, cont = sfx.cama(ev, 6.5, os.path.join(d, "fx.wav"))
+            self.assertEqual(cont["interface"], 3)
+            self.assertTrue(os.path.getsize(arq) > 1000)
+
+
 if __name__ == "__main__":
     unittest.main()

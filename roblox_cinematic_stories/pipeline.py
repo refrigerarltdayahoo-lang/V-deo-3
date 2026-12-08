@@ -10,7 +10,7 @@ import time
 
 from . import RENDERER
 from . import parametros as PAR
-from . import validacao, diretor, historia as H, narracao, trilha, sfx
+from . import validacao, diretor, historia as H, narracao, trilha, sfx, dialogo
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -64,13 +64,18 @@ def preparar(caminho: str, opcoes: dict | None = None) -> tuple[dict, dict, dict
         narr_opc["arquivo"] = perto if os.path.isfile(perto) else os.path.join(RAIZ, narr_opc["arquivo"])
     texto = H.texto_completo(h)
     t0 = time.time()
-    narr = narracao.narrar(texto, narr_opc)
+    if h.get("vozes"):            # diálogo: uma voz por personagem
+        narr = dialogo.narrar(h, pasta)
+        quem = sorted({f["quem"] for f in narr["falas"]})
+        print(f"diálogo: {len(narr['falas'])} falas, {len(quem)} vozes ({', '.join(quem)})")
+    else:
+        narr = narracao.narrar(texto, narr_opc)
     print(f"narração: {narr['duracao']:.1f}s, {len(narr['palavras'])} palavras ({narr['fonte']}, {time.time() - t0:.0f}s)")
     json.dump(narr, open(os.path.join(pasta, "narracao.json"), "w"), ensure_ascii=False, indent=1)
     sb = diretor.montar(h, narr, fps=int(o.get("fps", h.get("fps", PAR.FPS))))
     arq_sb = os.path.join(pasta, "storyboard.json")
     json.dump(sb, open(arq_sb, "w"), ensure_ascii=False, indent=1)
-    v = validacao.storyboard(sb, catalogo())
+    v = validacao.storyboard(sb, catalogo(), h.get("duracao_alvo"))
     print(f"storyboard: {len(sb['sequencias'])} sequências, {v['planos']} planos (médio {v['plano_medio']:.2f}s, "
           f"{v['plano_min']:.2f}–{v['plano_max']:.2f}s), {len(sb['legendas'])} legendas, duração {sb['meta']['duracao']:.1f}s")
     for a in v["avisos"]:
@@ -135,7 +140,11 @@ def montar_audio_e_video(h: dict, narr: dict, sb: dict, pasta: str, video_mudo: 
             raise SystemExit(f"música não encontrada: {mus['arquivo']}")
     else:
         segs, impactos = humores(h)
-        arq_mus = trilha.arquivo(segs, dur, mus.get("bpm", PAR.BPM), mus.get("semente", 1), impactos)
+        fin = sb["meta"].get("final")
+        if fin:      # tela final: a música corta seco junto com a imagem; o efeito de suspense fecha o vídeo
+            arq_mus = trilha.arquivo(segs, fin["t0"], mus.get("bpm", PAR.BPM), mus.get("semente", 1), [i for i in impactos if i < fin["t0"]], corte_seco=True)
+        else:
+            arq_mus = trilha.arquivo(segs, dur, mus.get("bpm", PAR.BPM), mus.get("semente", 1), impactos)
     eventos = json.load(open(video_mudo.replace(".mp4", "_eventos.json")))
     arq_sfx, contagem = sfx.cama(eventos, dur, os.path.join(pasta, "efeitos.wav"))
     print(f"efeitos: {sum(contagem.values())} eventos {dict(sorted(contagem.items()))}")
@@ -146,7 +155,7 @@ def montar_audio_e_video(h: dict, narr: dict, sb: dict, pasta: str, video_mudo: 
         "audios": [
             {"arquivo": narr["arquivo"], "tipo": "voz", "volume": 1.0},
             {"arquivo": arq_mus, "tipo": "musica", "volume": mus.get("volume", PAR.TRILHA_VOLUME), "abaixar_com_voz": True, "repetir": False,
-             "fade_saida": 0.3},
+             "fade_saida": 0.0 if sb["meta"].get("final") else 0.3},
             {"arquivo": arq_sfx, "tipo": "efeito", "volume": PAR.SFX_VOLUME},
         ],
     }

@@ -111,7 +111,9 @@ def _passa_baixa(x, corte):
 
 
 def compor(segmentos: list[tuple[float, float, str]], duracao: float, bpm: float = 94, semente: int = 1,
-           impactos: list[float] | None = None) -> np.ndarray:
+           impactos: list[float] | None = None, corte_seco: bool = False) -> np.ndarray:
+    """corte_seco: a música para de uma vez em `duracao` (corte para a tela preta do "CONTINUA..."), sem acorde
+    de resolução — resolver a harmonia tiraria o suspense do final."""
     batida = 60.0 / bpm
     compasso = 4 * batida
     n = int((duracao + 2.5) * TAXA)
@@ -134,7 +136,7 @@ def compor(segmentos: list[tuple[float, float, str]], duracao: float, bpm: float
 
     bumbo, caixa, palma = _bumbo(), _caixa(), _palma()
     chimbais = [_chimbal(False, s) for s in range(4)]
-    fim_musica = duracao - 0.75
+    fim_musica = duracao + (0.6 if corte_seco else -0.75)
     n_comp = int(math.ceil(fim_musica / compasso))
     contagem = {h: 0 for h in HUMORES}
     for k in range(n_comp):
@@ -234,6 +236,14 @@ def compor(segmentos: list[tuple[float, float, str]], duracao: float, bpm: float
         if 0.8 < ti < fim_musica:
             por(_subida(0.9), ti - 0.9, 0.8)
             por(_impacto(), ti, 0.55)
+    if corte_seco:
+        mix = _passa_baixa(mix, 9000)
+        mix = mix + 0.2 * _reverb(mix, 1.6)
+        mix = mix[: int(duracao * TAXA)]
+        k = int(0.03 * TAXA)
+        mix[-k:] *= np.linspace(1, 0, k)[:, None]
+        pico = float(np.max(np.abs(mix))) or 1.0
+        return mix / pico * 0.89
     # acorde final (resolve no Dó maior ou no Lá menor, conforme o último humor)
     ultimo = humor_em(fim_musica - 0.5)
     final = [60, 64, 67, 72] if ultimo in ("leve", "alegre", "comico", "emocao") else [57, 60, 64, 69]
@@ -265,10 +275,10 @@ def salvar(mix: np.ndarray, caminho: str) -> str:
     return caminho
 
 
-def arquivo(segmentos, duracao, bpm=94, semente=1, impactos=None) -> str:
+def arquivo(segmentos, duracao, bpm=94, semente=1, impactos=None, corte_seco=False) -> str:
     os.makedirs(CACHE, exist_ok=True)
-    chave = hashlib.sha1(json.dumps([segmentos, round(duracao, 2), bpm, semente, impactos, 3]).encode()).hexdigest()[:16]
+    chave = hashlib.sha1(json.dumps([segmentos, round(duracao, 2), bpm, semente, impactos, 3] + ([True] if corte_seco else [])).encode()).hexdigest()[:16]
     caminho = os.path.join(CACHE, f"trilha_{chave}.wav")
     if not os.path.isfile(caminho):
-        salvar(compor(segmentos, duracao, bpm, semente, impactos), caminho)
+        salvar(compor(segmentos, duracao, bpm, semente, impactos, corte_seco), caminho)
     return caminho

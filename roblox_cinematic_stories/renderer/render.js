@@ -20,7 +20,7 @@ function args() {
 }
 const A = args();
 const RAIZ = __dirname;
-const TIPOS = { '.js': 'text/javascript', '.html': 'text/html', '.json': 'application/json', '.woff2': 'font/woff2', '.png': 'image/png', '.jpg': 'image/jpeg' };
+const TIPOS = { '.js': 'text/javascript', '.html': 'text/html', '.css': 'text/css', '.json': 'application/json', '.woff2': 'font/woff2', '.png': 'image/png', '.jpg': 'image/jpeg' };
 
 function servidor(extra) {
   return new Promise((ok) => {

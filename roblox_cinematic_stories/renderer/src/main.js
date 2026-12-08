@@ -11,6 +11,7 @@ import { Diretor, TIPOS as TIPOS_PLANO } from './camera.js';
 import { Pos } from './pos.js';
 import { Legendas, Indicadores, desenharOnomatopeia, desenharIcone, ICONES, TEMAS } from './overlays.js';
 import { Efeitos3D } from './efeitos.js';
+import { desenharInterfaces, desenharFinal, caixasInterfaces, alturaInterface, TIPOS_INTERFACE } from './interfaces.js';
 import { EXPRESSOES } from './rostos.js';
 import { clamp, fase, smooth } from './nucleo.js';
 
@@ -25,10 +26,14 @@ function mesclar(a, b) {
 
 async function iniciar() {
   const sbUrl = new URLSearchParams(location.search).get('sb');
-  await Promise.all(['900 60px Montserrat', '800 60px Montserrat', '700 60px Fredoka', '600 60px Fredoka', '400 60px "Lilita One"'].map((f) => document.fonts.load(f)));
+  const FONTES = ['900 60px Montserrat', '800 60px Montserrat', '700 60px Fredoka', '600 60px Fredoka', '400 60px "Lilita One"'];
+  await Promise.all(FONTES.map((f) => document.fonts.load(f)));
+  // sem as fontes o canvas cai na fonte reserva sem avisar (legenda, números e interfaces ficam com outra cara)
+  const faltam = FONTES.filter((f) => !document.fonts.check(f) || ![...document.fonts].some((ff) => ff.status === 'loaded' && f.includes(ff.family.replace(/"/g, ''))));
+  if (faltam.length) throw new Error(`fontes não carregaram: ${faltam.join(', ')} (o servidor precisa mandar fontes/fontes.css como text/css)`);
   window.catalogo = () => ({
     cenarios: Object.fromEntries(NOMES_CENARIOS.map((n) => [n, descrever(n)])), objetos: NOMES_PROPS, expressoes: Object.keys(EXPRESSOES),
-    idades: Object.keys(IDADES), planos: Object.keys(TIPOS_PLANO), icones: ICONES, indicadores: Object.keys(TEMAS),
+    idades: Object.keys(IDADES), planos: Object.keys(TIPOS_PLANO), icones: ICONES, indicadores: Object.keys(TEMAS), interfaces: TIPOS_INTERFACE,
   });
   if (!sbUrl) { window.pronto = true; return; }
   const SB = await (await fetch(sbUrl)).json();
@@ -150,6 +155,38 @@ async function iniciar() {
   const legendas = new Legendas(SB.legendas || [], SB.estilo_legenda || {});
   const pos = new Pos(r, new THREE.Scene(), cam, W, H);
 
+  // ---------------------------------------------------------------- fotos de outras cenas (celular_foto): o primeiro quadro
+  // da sequência fotografada, com a mesma câmera, para o corte de "entrar na foto" emendar sem pulo
+  const fotos = new Map();
+  for (const s0 of Object.values(SEQ)) for (const it of s0.sq.interfaces || []) {
+    if (it.tipo !== 'celular_foto' || !it.seq_foto || fotos.has(it.seq_foto)) continue;
+    const alvo = SEQ[it.seq_foto]; if (!alvo) continue;
+    const tf = alvo.sq.t0 + 0.001; const ci = diretor.aplicar(tf, camTmp); camTmp.updateMatrixWorld(true);
+    for (const rr of alvo.amb.seqs) rr.visible = rr === alvo.raiz;
+    posicionar(alvo, tf); for (const a of Object.values(alvo.atores)) a.p.definirRosto(a.rostoEm(tf, ci.plano.emocao));
+    const grade = { ...alvo.amb.grade, ...(alvo.sq.grade || {}), ...(ci.plano.grade || {}) };
+    pos.usar(alvo.amb.cena, camTmp); pos.ajustar({ ...grade, foco: ci.foco, abertura: ci.abertura }); pos.renderizar();
+    const c = document.createElement('canvas'); c.width = W; c.height = H; c.getContext('2d').drawImage(r.domElement, 0, 0);
+    fotos.set(it.seq_foto, c);
+    // a tela do celular 3D (na mão de quem mostra) também mostra a foto
+    const ob = it.objeto && s0.objetos[it.objeto];
+    if (ob) {
+      const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+      const tela = ob.obj.children[1];
+      if (tela) tela.material = new THREE.MeshStandardMaterial({ map: tex, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.85, roughness: 0.3 });
+    }
+  }
+  pos.usar(new THREE.Scene(), cam);
+  const ctxUI = (seq) => ({
+    foto: (id) => fotos.get(id),
+    ...ctxLugar,
+    origemCelular: (it) => {
+      const ob = it.objeto && seq.objetos[it.objeto]; if (!ob) return null;
+      const v = new THREE.Vector3(); ob.obj.getWorldPosition(v); const c = projetar(cam, v); if (c.z > 1) return null;
+      return { x: c.x, y: c.y, h: pxPorMetro(cam, v) * 0.15 };
+    },
+  });
+
   // ---------------------------------------------------------------- projeções
   const projetar = (c, v) => { const p = v.clone().project(c); return { x: (p.x * 0.5 + 0.5) * W, y: (0.5 - p.y * 0.5) * H, z: p.z }; };
   const pxPorMetro = (c, v) => { const dir = new THREE.Vector3().setFromMatrixColumn(c.matrixWorld, 0); const a = projetar(c, v), b = projetar(c, v.clone().add(dir)); return Math.hypot(b.x - a.x, b.y - a.y); };
@@ -164,6 +201,14 @@ async function iniciar() {
       const k = pxPorMetro(camTmp, pr) * a.d.s * 0.62; out.push({ x0: c.x - k, x1: c.x + k, y0: c.y - k * 1.05, y1: c.y + k * 1.1 });
     }
     return out;
+  }
+  // caixas das interfaces (painel, alerta, notificação) no instante t: placas e legendas desviam delas
+  // rosto + o lugar da placa logo acima da cabeça (a interface não esconde o número)
+  const rostosEPlacasEm = (tt) => rostosEm(tt).flatMap((f) => { const s = f.x1 - f.x0, cx = (f.x0 + f.x1) / 2; return [f, { x0: cx - 0.7 * s, x1: cx + 0.7 * s, y0: f.y0 - 0.95 * s, y1: f.y0, placa: true }]; });
+  const ctxLugar = { evitarEm: rostosEPlacasEm, planoEm: (tt) => { const i = diretor.indice(tt); const P = SB.planos[i]; return { i, t0: P.t0, t1: P.t1 }; } };
+  function interfacesEm(t) {
+    const s = SEQ[SB.planos[diretor.indice(t)].seq];
+    return caixasInterfaces(g2, s.sq.interfaces, t, W, H, ctxLugar);
   }
 
   // ---------------------------------------------------------------- quadro
@@ -194,7 +239,7 @@ async function iniciar() {
     seq.ef3.atualizar(t, (ef) => {
       const a = ef.quem ? seq.atores[ef.quem] : null;
       if (a) { const pr = a.pontoRosto(t); const c = pr.p.clone(); c.y = Math.max(0.3, c.y - a.d.altura * 0.45); return { centro: ef.tipo === 'confete' || ef.tipo === 'dinheiro' ? new THREE.Vector3(pr.p.x, 0, pr.p.z) : c, altura: a.d.altura, cabeca: a.p.cabeca, s: a.d.s }; }
-      if (ef.pos) { const q = alvoMundo(seq, ef.pos, t); return { centro: new THREE.Vector3(q.x, 0, q.z), altura: 1.6 }; }
+      if (ef.pos) { const q = alvoMundo(seq, ef.pos, t); return { centro: new THREE.Vector3(q.x, 0, q.z), altura: ef.altura || 1.6 }; }
       return { centro: new THREE.Vector3(seq.amb.B.centro.x, 0, seq.amb.B.centro.z), altura: 1.6 };
     });
   }
@@ -247,14 +292,17 @@ async function iniciar() {
     if (!['geral', 'aereo', 'detalhe'].includes(P.tipo)) {
       const vis = lista.filter((a) => { const c = projetar(cam, a.pontoRosto(t).p); return c.z < 1 && c.x > -W * 0.05 && c.x < W * 1.05 && c.y > -H * 0.05 && c.y < H * 1.05; });
       const transicao = (camInfo.chicote?.[0] || 0) > 0.001 || (camInfo.escuro || 0) > 0.5;   // giro de chicote / fade: esperado
-      if (!vis.length && !transicao) val.push({ t, tipo: 'quadro_sem_personagem' });
+      if (!vis.length && !transicao && !seq.sq.sem_personagem) val.push({ t, tipo: 'quadro_sem_personagem' });   // cena vazia de propósito: sem_personagem
     }
     // efeitos, gavetas, transições, contadores
-    for (const e of seq.efeitos) if (em(e.t)) ev.push({ t: e.t, tipo: e.tipo === 'onomatopeia' ? 'onomatopeia' : ICONES.includes(e.tipo) ? 'icone' : e.tipo, icone: ICONES.includes(e.tipo) ? e.tipo : undefined, texto: e.texto, som: e.som, quem: e.quem });
+    for (const e of seq.efeitos) if (em(e.t)) ev.push({ t: e.t, tipo: e.tipo === 'onomatopeia' ? 'onomatopeia' : ICONES.includes(e.tipo) ? 'icone' : e.tipo, icone: ICONES.includes(e.tipo) ? e.tipo : undefined, texto: e.texto, som: e.som, volume: e.volume, quem: e.quem });
     for (const gv of seq.gavetas) if (em(gv.t0)) ev.push({ t: gv.t0, tipo: gv.tipo === 'abrir' ? 'gaveta_abrir' : 'gaveta_fechar', objeto: gv.objeto });
     if (primeiroDoPlano && em(P.t0)) ev.push({ t: P.t0, tipo: 'corte', transicao: P.transicao || 'corte', plano: camInfo.indice });
+    for (const it of seq.sq.interfaces || []) if (em(it.t0)) ev.push({ t: it.t0, tipo: 'interface', estilo: it.tipo, icone: it.icone });
+    const fin = SB.meta.final; if (fin && em(fin.t0)) ev.push({ t: fin.t0, tipo: 'final' });
     ev.push(...seq.ind.eventos(t0, t));
     if (camInfo.penal > 20) val.push({ t, tipo: 'camera_sem_angulo_livre', valor: +camInfo.penal.toFixed(1), plano: camInfo.indice });
+    if (fin && t >= fin.t0 + 0.04) return { ev, val: [] };      // tela preta do final: nada do 3D aparece
     return { ev, val };
   }
 
@@ -277,7 +325,7 @@ async function iniciar() {
       const topo = a.p.topoCabeca().add(new THREE.Vector3(0, 0.12, 0)); const c = projetar(cam, topo);
       const rosto = projetar(cam, a.p.centroRosto());
       const visivel = c.z < 1 && rosto.x > -W * 0.1 && rosto.x < W * 1.1 && rosto.y > -H * 0.2 && rosto.y < H * 1.05;
-      return { x: c.x, y: c.y, pxPorMetro: pxPorMetro(cam, topo), visivel };
+      return { x: c.x, y: c.y, pxPorMetro: pxPorMetro(cam, topo), visivel, rx: rosto.x };
     };
     // rostos virados para a câmera neste quadro (as placas não ficam em cima de rosto de outro)
     const rostosQ = [];
@@ -287,13 +335,16 @@ async function iniciar() {
       if (Math.abs(((yr - paraCam) % (2 * Math.PI) + 3 * Math.PI) % (2 * Math.PI) - Math.PI) > 1.9) continue;
       const k = pxPorMetro(cam, cr) * a.d.s * 0.55; rostosQ.push({ quem, x0: c.x - k, x1: c.x + k, y0: c.y - k, y1: c.y + k });
     }
-    seq.ind.desenhar(g2, t, W, H, proj, caixas, rostosQ);
+    seq.ind.desenhar(g2, t, W, H, proj, caixas, rostosQ.concat(caixasInterfaces(g2, seq.sq.interfaces, t, W, H, ctxLugar)));
     seq.efeitos.forEach((e, k) => {
       if (e.tipo === 'onomatopeia') desenharOnomatopeia(g2, e, t, W, H, e.quem ? proj(e.quem, t) : null, k, caixas);
       else if (ICONES.includes(e.tipo)) desenharIcone(g2, e, t, W, H, e.quem ? proj(e.quem, t) : null, k);
     });
+    const caixasUI = desenharInterfaces(g2, seq.sq.interfaces || [], t, W, H, ctxUI(seq));
     const val = [];
-    legendas.desenhar(g2, t, W, H, (tt) => rostosEm(tt), registrar ? val : null);
+    legendas.desenhar(g2, t, W, H, (tt) => rostosEm(tt).concat(interfacesEm(tt)), registrar ? val : null);
+    desenharFinal(g2, SB.meta.final, t, W, H);
+    void caixasUI;
     let ev = [];
     if (registrar) {
       const primeiro = Math.abs(t - P.t0) < dt * 0.999 || estadoAnterior.get('plano') !== camInfo.indice;
@@ -308,6 +359,17 @@ async function iniciar() {
     const i = legendas.indice(t); if (i < 0) return null; const gr = legendas.grupos[i];
     const ts = [gr.t0 + 0.02, (gr.t0 + gr.t1) / 2, gr.t1 - 0.02];
     return { grupo: gr.palavras.map((p) => p.texto).join(' '), ts, rostos: ts.map((x) => rostosEm(x)), lugar: legendas._altura(i, W, H, (x) => rostosEm(x)) };
+  };
+
+  // depuração: rostos que as interfaces evitam e a altura escolhida para cada painel/alerta
+  window.depurarInterfaces = () => {
+    const out = [];
+    for (const s0 of Object.values(SEQ)) for (const it of s0.sq.interfaces || []) {
+      if (it.tipo !== 'painel' && it.tipo !== 'alerta') continue;
+      const ts = []; for (let tt = it.t0 + 0.05; tt < it.t1; tt += 0.25) ts.push(tt);
+      out.push({ tipo: it.tipo, t0: it.t0, t1: it.t1, alturas: ts.map((tt) => [+tt.toFixed(2), ctxLugar.planoEm(tt).i, alturaInterface(g2, it, tt, W, H, ctxLugar)]) });
+    }
+    return out;
   };
 
   // depuração: onde está a câmera e para onde aponta cada rosto num instante

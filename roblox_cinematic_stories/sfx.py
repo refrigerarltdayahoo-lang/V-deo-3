@@ -149,6 +149,137 @@ def gota():
     return np.sin(2 * math.pi * (900 + 1400 * t / 0.18) * t) * _env(n, 0.001, 0.04) * 0.5
 
 
+def notificacao_som():
+    """Dois toques de celular (ding-dong curto, agudo e limpo)."""
+    out = np.zeros(int(0.7 * R))
+    for k, (f, g) in enumerate(((1318.5, 0.55), (1760.0, 0.5))):
+        x = _sino(f, 0.55, g)
+        i = int(k * 0.11 * R)
+        out[i:i + len(x)] += x[: len(out) - i]
+    return out
+
+
+def caixa_registradora():
+    """'Cha-ching': batida metálica + sino duplo brilhante."""
+    n = int(0.9 * R)
+    t = np.arange(n) / R
+    cha = _banda(_ruido(n, 41), 2500, 9000) * _env(n, 0.0005, 0.03) * 0.9
+    sino = np.zeros(n)
+    for k, f in enumerate((2093.0, 2637.0, 3136.0)):
+        x = _sino(f, 0.8, 0.5)
+        i = int((0.09 + k * 0.035) * R)
+        sino[i:i + len(x)] += x[: n - i]
+    moedas = np.zeros(n)
+    rng = np.random.default_rng(3)
+    for _ in range(14):
+        i = int(rng.uniform(0.1, 0.6) * R)
+        x = _sino(rng.uniform(3500, 6000), 0.12, 0.18)
+        moedas[i:i + len(x)] += x[: n - i]
+    return cha + sino + moedas + 0.15 * np.sin(2 * math.pi * 180 * t) * _env(n, 0.001, 0.05)
+
+
+def sorteio_tique(semente=0):
+    n = int(0.05 * R)
+    t = np.arange(n) / R
+    f = 1900 + 300 * ((semente * 37) % 5)
+    return (np.sin(2 * math.pi * f * t) * _env(n, 0.0003, 0.008) + 0.4 * _banda(_ruido(n, semente + 5), 3000, 9000) * _env(n, 0.0003, 0.004)) * 0.5
+
+
+def revelacao():
+    """Revelação: subida rápida + impacto grave + brilho (o "TCHAN!")."""
+    n = int(2.0 * R)
+    t = np.arange(n) / R
+    imp = np.sin(2 * math.pi * (45 + 120 * np.exp(-t * 14)) * t) * _env(n, 0.001, 0.5)
+    ar = _banda(_ruido(n, 17), 200, 6000) * _env(n, 0.001, 0.25) * 0.5
+    acorde = np.zeros(n)
+    for m in (60, 64, 67, 72, 76):                    # acorde maior aberto, cintilante
+        f = 440 * 2 ** ((m - 69) / 12)
+        acorde += np.sin(2 * math.pi * f * t) * _env(n, 0.01, 0.9) * 0.16 + np.sin(2 * math.pi * f * 2 * t) * _env(n, 0.005, 0.35) * 0.06
+    return imp * 0.9 + ar + acorde + np.pad(brilho(11, (96, 100, 103, 108, 112)), (0, max(0, n - int(1.2 * R))))[:n] * 0.5
+
+
+def subida(dur=0.7, semente=2):
+    """Riser curto (ruído que sobe e abre) para entrar no momento forte."""
+    n = int(dur * R)
+    p = np.arange(n) / n
+    r = _ruido(n, semente)
+    out = np.zeros(n)
+    for i in range(0, n, 1200):
+        out[i:i + 1200] = _banda(r[i:i + 1200], 300 + 2000 * p[i], 1500 + 7000 * p[i])
+    tom = np.sin(2 * math.pi * np.cumsum(300 + 900 * p ** 2) / R) * 0.25
+    return (out + tom) * p ** 2 * 1.2
+
+
+def painel_magico():
+    """Interface mágica aparecendo: varredura brilhante + arpejo de cristal."""
+    out = whoosh(0.5, 21) * 0.6
+    arp = brilho(12, (79, 83, 86, 91, 95, 98))
+    total = np.zeros(max(len(out), len(arp) + int(0.12 * R)))
+    total[:len(out)] += out
+    total[int(0.12 * R):int(0.12 * R) + len(arp)] += arp
+    t = np.arange(len(total)) / R
+    total += np.sin(2 * math.pi * 110 * t) * _env(len(total), 0.08, 0.5) * 0.35
+    return total
+
+
+def alarme(dur=1.6):
+    """Alarme de sistema: dois tons graves alternando (sirene digital), com zumbido."""
+    n = int(dur * R)
+    t = np.arange(n) / R
+    f = np.where((t * 4.2) % 1 < 0.5, 440.0, 330.0)
+    onda = np.sign(np.sin(2 * math.pi * np.cumsum(f) / R)) * 0.35
+    onda = _banda(onda, 200, 3000)
+    imp = baque(1.3)[: n] if n > 0 else np.zeros(0)
+    out = onda * np.minimum(1, t / 0.02) * np.exp(-np.maximum(0, t - dur * 0.7) * 6)
+    out[: len(imp)] += imp * 0.8
+    return out
+
+
+def buzina():
+    n = int(0.55 * R)
+    t = np.arange(n) / R
+    s = sum(np.sign(np.sin(2 * math.pi * f * t)) for f in (392.0, 494.0)) * 0.25
+    s = _banda(s, 250, 3500) * np.minimum(1, t / 0.01) * np.where(t < 0.18, 1, np.where(t < 0.26, 0, 1)) * np.exp(-np.maximum(0, t - 0.45) * 30)
+    return s
+
+
+def final_suspense():
+    """Fim de episódio: pancada grave + cauda de reverberação + nota tensa que some."""
+    n = int(3.2 * R)
+    t = np.arange(n) / R
+    boom = np.sin(2 * math.pi * (38 + 70 * np.exp(-t * 9)) * t) * _env(n, 0.001, 0.9)
+    ar = _banda(_ruido(n, 66), 60, 900) * _env(n, 0.002, 0.7) * 0.6
+    tenso = (np.sin(2 * math.pi * 233.1 * t) + 0.6 * np.sin(2 * math.pi * 246.9 * t)) * _env(n, 0.3, 1.4) * 0.12
+    return boom * 1.1 + ar + tenso
+
+
+def torcida(dur=2.2, semente=9):
+    """Alunos comemorando: vozes de verdade (TTS) em várias vozes e tons, sobrepostas, + palmas + ruído de galera."""
+    n = int(dur * R)
+    out = np.zeros(n)
+    try:
+        from . import dialogo, narracao as N
+        rng = np.random.default_rng(semente)
+        frases = ["Êêêê!", "Uhuuul!", "Aêêê!", "Isso!", "Êêê!", "Uhuu!", "Aeee!", "Valeu!"]
+        vozes = ["pt-BR-AntonioNeural", "pt-BR-FranciscaNeural", "pt-BR-ThalitaMultilingualNeural", "en-US-BrianMultilingualNeural",
+                 "it-IT-GiuseppeMultilingualNeural", "en-US-EmmaMultilingualNeural"]
+        for k in range(9):
+            mp3, _ = N.edge(frases[k % len(frases)], vozes[k % len(vozes)], f"+{int(rng.integers(5, 25))}%", f"+{int(rng.integers(25, 70))}Hz")
+            x = dialogo._pcm(mp3)
+            x = x[np.argmax(np.abs(x) > 0.02):]
+            x = x / (np.max(np.abs(x)) + 1e-9) * rng.uniform(0.35, 0.6)
+            i = int(rng.uniform(0.0, 0.7) * R)
+            pan_x = x[: n - i]
+            out[i:i + len(pan_x)] += pan_x
+    except Exception as e:                       # sem rede: só a galera sintética
+        print("  aviso: torcida sem vozes:", e)
+    p = np.arange(n) / n
+    galera = _banda(_ruido(n, semente), 400, 3500) * (np.sin(math.pi * p) ** 0.6) * 0.25
+    pal = palmas(dur * 0.9)[:n]
+    galera[:len(pal)] += pal * 0.6
+    return out + galera
+
+
 def _somar(bed, s, t, ganho, pan=0.0):
     i = int(t * R)
     if i < 0 or i >= len(bed):
@@ -230,6 +361,32 @@ def cama(eventos: list[dict], duracao: float, destino: str) -> tuple[str, dict]:
                 _somar(bed, brilho(9, (91, 96, 100)), t, 0.3)
         elif tp == "tremor":
             _somar(bed, baque(1.2), t, 0.6)
+        elif tp == "sorteio":
+            _somar(bed, sorteio_tique(int(t * 100)), t, 0.55)
+        elif tp == "revelacao":
+            _somar(bed, subida(0.6, 4), t - 0.6, 0.45)
+            _somar(bed, revelacao(), t, 0.75)
+        elif tp == "interface":
+            est = e.get("estilo")
+            if est == "notificacao":
+                _somar(bed, notificacao_som(), t + 0.05, 0.55)
+                if e.get("icone", "dinheiro") == "dinheiro":
+                    _somar(bed, caixa_registradora(), t + 0.35, 0.5)
+            elif est == "painel":
+                _somar(bed, painel_magico(), t, 0.6)
+            elif est == "alerta":
+                _somar(bed, alarme(1.6), t, 0.55)
+            elif est == "celular_foto":
+                _somar(bed, whoosh(0.5, 31), t + 0.2, 0.45)
+                _somar(bed, subida(1.0, 7), t + 0.2, 0.3)
+        elif tp == "final":
+            _somar(bed, final_suspense(), t, 0.9)
+        elif tp == "som":
+            nome = e.get("som")
+            som = {"buzina": buzina, "torcida": torcida, "cha_ching": caixa_registradora, "revelacao": revelacao, "subida": subida,
+                   "boing": boing, "whoosh": whoosh, "baque": baque, "notificacao": notificacao_som}.get(nome)
+            if som is not None:
+                _somar(bed, som(), t, float(e.get("volume", 0.55)))
     bed = bed[: int(duracao * R)]
     pico = float(np.max(np.abs(bed))) or 1.0
     if pico > 0.95:

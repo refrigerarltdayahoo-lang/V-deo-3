@@ -50,7 +50,7 @@ export class Legendas {
     let x = -L / 2;
     for (const p of palavras) {
       const w = g.measureText(p.txt).width;
-      textoContorno(g, p.txt, x, 0, { tam, fonte: E.fonte, peso: E.peso, cor: p.destaque ? E.destaque : E.cor, contorno: E.contorno, larguraContorno: E.larguraContorno, sombra: 0.06, alinhar: 'left' });
+      textoContorno(g, p.txt, x, 0, { tam, fonte: E.fonte, peso: E.peso, cor: p.destaque ? E.destaque : ((E.cores && gr.quem && E.cores[gr.quem]) || E.cor), contorno: E.contorno, larguraContorno: E.larguraContorno, sombra: 0.06, alinhar: 'left' });
       x += w + esp;
     }
     g.restore();
@@ -70,11 +70,23 @@ export const TEMAS = {
   felicidade: { fundo: 'rgba(240,180,30,0.95)', borda: '#6a4a00', texto: '#ffffff', contornoTexto: '#5a3c00', icone: 'sorriso' },
 };
 
+// SORTEIO: os números giram rápido (como roleta) e vão freando até cair no valor final (pode ser "∞")
+function passosSorteio(dur) { const n = Math.max(6, Math.round(dur * 11)); const out = []; for (let j = 1; j <= n; j++) out.push(dur * (1 - Math.pow(1 - j / n, 0.55))); return out; }
+function valorSorteio(op, tk, j) { const a = op.de ?? 1, b = op.ate_n ?? 999; return Math.round(a + hash(tk * 13.7 + j * 7.31) * (b - a)); }
+
 function valorEm(ind, t) {
   const vs = ind.valores; if (!vs || !vs.length) return null;
   let k = -1; for (let i = 0; i < vs.length; i++) if (t >= vs[i][0]) k = i;
   if (k < 0) return { v: vs[0][1], mud: 0, dir: 0, pop: 0, ini: vs[0][1] };
-  const [tk, v, durK] = vs[k]; const ant = k > 0 ? vs[k - 1][1] : v;
+  const [tk, v, durK, op] = vs[k]; const ant = k > 0 ? vs[k - 1][1] : v;
+  if (op?.sorteio) {
+    const dur = durK ?? 2.2;
+    if (t < tk + dur) {
+      const ps = passosSorteio(dur); let j = 0; while (j < ps.length && t - tk >= ps[j]) j++;
+      return { v: valorSorteio(op, tk, j), mud: 1, dir: 0, pop: 0.35 * (1 - (t - tk - (ps[j - 1] || 0)) / 0.08), rolando: true };
+    }
+    return { v, mud: 0, dir: 0, pop: 1 - fase(t, tk + dur, tk + dur + 0.45), revelado: fase(t, tk + dur, tk + dur + 1.6), tRev: tk + dur };
+  }
   if (typeof v !== 'number' || typeof ant !== 'number' || k === 0) { const pop = k > 0 ? 1 - fase(t, tk, tk + 0.3) : 0; return { v, mud: 0, dir: 0, pop }; }
   const dur = durK ?? Math.min(1.4, 0.35 + Math.abs(v - ant) * 0.07);
   const u = fase(t, tk, tk + dur); const atual = Math.round(lerp(ant, v, easeOut(u)));
@@ -89,7 +101,13 @@ export class Indicadores {
     for (const ind of this.lista) {
       const vs = ind.valores || [];
       for (let k = 1; k < vs.length; k++) {
-        const [tk, v, durK] = vs[k]; const ant = vs[k - 1][1];
+        const [tk, v, durK, op] = vs[k]; const ant = vs[k - 1][1];
+        if (op?.sorteio) {
+          const dur = durK ?? 2.2;
+          for (const ps of passosSorteio(dur)) { const te = tk + ps; if (te > t0 && te <= t1 && ps < dur - 1e-6) ev.push({ t: te, tipo: 'sorteio', quem: ind.quem }); }
+          if (tk + dur > t0 && tk + dur <= t1) ev.push({ t: tk + dur, tipo: 'revelacao', quem: ind.quem, valor: v });
+          continue;
+        }
         if (typeof v !== 'number' || typeof ant !== 'number') { if (tk > t0 && tk <= t1) ev.push({ t: tk, tipo: 'contador', quem: ind.quem, valor: v, dir: 0 }); continue; }
         const dur = durK ?? Math.min(1.4, 0.35 + Math.abs(v - ant) * 0.07); const n = Math.abs(v - ant);
         // cada passo inteiro: tempo em que round(lerp(...easeOut)) muda
@@ -114,13 +132,17 @@ export class Indicadores {
       const alt = larg * 0.66;
       itens.push({ ind, pj, val, larg, alt, cx: pj.x, cy: pj.y - alt * 0.62 - larg * 0.06 });
     }
-    itens.sort((a, b) => b.larg - a.larg);          // a mais perto da câmera manda
+    // a mais perto da câmera manda (pela escala real: no close as duas placas batem no tamanho máximo, e
+    // a de quem está atrás não pode tomar o lugar de quem está na frente)
+    // quem está com o rosto cortado na borda do quadro (só um pedaço aparece) vem depois
+    const prio = (o) => o.pj.pxPorMetro * (o.ind.escala || 1) * (o.pj.rx === undefined || (o.pj.rx > W * 0.12 && o.pj.rx < W * 0.88) ? 1 : 0.45);
+    itens.sort((a, b) => prio(b) - prio(a));
     const postas = [];
     for (const it of itens) {
       const { larg, alt } = it;
       if (postas.length) {
         if (postas.some((o) => Math.abs(o.cx - it.cx) < (o.larg + larg) / 2 + 8 && Math.abs(o.cy - it.cy) < (o.alt + alt) / 2 + 8)) {
-          it.larg *= 0.72; it.alt *= 0.72;      // a de trás fica menor e vai para o lado
+          it.larg *= 0.72; it.alt *= 0.72; it.encolhida = true;      // a de trás fica menor e vai para o lado
           for (const o of postas) {
             const dx = it.cx - o.cx; const sep = (o.larg + it.larg) / 2 + W * 0.02;
             if (Math.abs(dx) < sep && Math.abs(o.cy - it.cy) < (o.alt + it.alt) / 2 + 8) it.cx = o.cx + (dx >= 0 ? 1 : -1) * sep;
@@ -139,20 +161,27 @@ export class Indicadores {
       const area = (a, b) => Math.max(0, Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0)) * Math.max(0, Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0));
       const caixaDe = (o) => ({ x0: o.cx - o.larg / 2, x1: o.cx + o.larg / 2, y0: o.cy - o.alt / 2, y1: o.cy + o.alt / 2 });
       const cobre = (x, y) => { const r = ret(x, y); return outros.reduce((s2, f) => s2 + 3 * area(r, f), 0) + postas.reduce((s2, o) => s2 + 2 * area(r, caixaDe(o)), 0); };
-      if (cobre(it.cx, it.cy) > 0) {
-        const y00 = it.cy; const custo = (x, y) => cobre(x, y) + (Math.abs(x - it.pj.x) + Math.abs(y - y00)) * it.larg * 0.3;
+      const y00 = it.cy;
+      const procurar = () => {
+        const custo = (x, y) => cobre(x, y) + (Math.abs(x - it.pj.x) + Math.abs(y - y00)) * it.larg * 0.3;
         const cands = [[it.cx, it.cy]]; const gap = W * 0.012;
         for (const b of [...outros, ...postas.map(caixaDe)]) cands.push([b.x0 - it.larg / 2 - gap, it.cy], [b.x1 + it.larg / 2 + gap, it.cy], [it.cx, b.y0 - it.alt / 2 - gap], [b.x0 - it.larg / 2 - gap, b.y0 - it.alt / 2 - gap], [b.x1 + it.larg / 2 + gap, b.y0 - it.alt / 2 - gap]);
+        // embaixo de uma interface (a notificação desce do topo e ocupa a largura toda)
+        for (const b of outros) if (b.ui) cands.push([it.cx, b.y1 + it.alt / 2 + gap]);
         let melhor = null;
         for (const [x0, y0] of cands) {
           const x = clamp(x0, it.larg / 2 + W * 0.03, W - it.larg / 2 - W * 0.03), y = clamp(y0, it.alt / 2 + H * 0.04, H * 0.62);
           const c = custo(x, y); if (!melhor || c < melhor[0]) melhor = [c, x, y];
         }
         it.cx = melhor[1]; it.cy = melhor[2];
-      }
+      };
+      if (cobre(it.cx, it.cy) > 0) procurar();
+      // ainda em cima de outra placa (sem espaço para as duas no tamanho cheio): a de trás encolhe e procura de novo
+      const sobra = postas.reduce((s2, o) => s2 + area(ret(it.cx, it.cy), caixaDe(o)), 0);
+      if (sobra > 0.12 * it.larg * it.alt && !it.encolhida) { it.larg *= 0.72; it.alt *= 0.72; it.encolhida = true; procurar(); }
       postas.push(it);
     }
-    for (const it of postas) {
+    for (const it of [...postas].reverse()) {          // a principal por último (por cima)
       const { ind, val, larg, alt, cx, cy } = it;
       const tema = { ...TEMAS[ind.tipo] || TEMAS.idade, ...(ind.estilo || {}) };
       const txt = `${ind.prefixo ?? tema.prefixo ?? ''}${val.v}${ind.sufixo ?? ''}`;
@@ -160,24 +189,47 @@ export class Indicadores {
       const entrada = ind.t_ini !== undefined ? backOut(fase(t, ind.t_ini, ind.t_ini + 0.3)) : 1;
       g.save(); g.translate(cx, cy); g.scale(pop * entrada, pop * entrada);
       // cor pisca na mudança: subir = vermelho (ruim), descer = verde (bom), invertido com ind.bom = 'subir'
-      let fundo = tema.fundo;
+      let fundo = tema.fundo;   // (pode virar gradiente no ∞)
       if (val.mud > 0 && val.dir) { const bom = (ind.bom === 'subir') === (val.dir > 0); fundo = bom ? `rgba(60,190,90,${0.94})` : `rgba(225,60,50,${0.94})`; }
       g.globalAlpha = 1;
+      if (val.revelado !== undefined && String(val.v) === '∞') {        // aura dourada pulsando + raios
+        const k = 1 - 0.55 * val.revelado; const pul = 0.75 + 0.25 * Math.sin(t * 7);
+        g.save(); g.globalCompositeOperation = 'lighter';
+        for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6 + t * 0.8; g.fillStyle = `rgba(255,214,10,${0.12 * k * pul})`; g.beginPath(); g.moveTo(0, 0);
+          g.arc(0, 0, larg * (0.95 + 0.25 * k), a - 0.09, a + 0.09); g.closePath(); g.fill(); }
+        g.restore();
+        g.shadowColor = `rgba(255,200,40,${0.9 * pul})`; g.shadowBlur = larg * (0.18 + 0.2 * k);
+      }
+      if (val.rolando) { g.shadowColor = 'rgba(255,240,150,0.9)'; g.shadowBlur = larg * 0.12; }
       retArred(g, -larg / 2, -alt / 2, larg, alt, alt * 0.22);
-      g.fillStyle = fundo; g.fill();
+      if (String(val.v) === '∞') { const gi = g.createLinearGradient(-larg / 2, -alt / 2, larg / 2, alt / 2); gi.addColorStop(0, '#7b2ff7'); gi.addColorStop(0.5, '#c13cff'); gi.addColorStop(1, '#ff8a00'); fundo = gi; }
+      g.fillStyle = fundo; g.fill(); g.shadowBlur = 0; g.shadowColor = 'transparent';
       if (val.mud > 0 && val.dir) { g.globalAlpha = 1 - val.mud; g.fillStyle = tema.fundo; g.fill(); g.globalAlpha = 1; }
       // brilho de vidro no topo
       const lg = g.createLinearGradient(0, -alt / 2, 0, 0); lg.addColorStop(0, 'rgba(255,255,255,0.28)'); lg.addColorStop(1, 'rgba(255,255,255,0)');
       g.fillStyle = lg; retArred(g, -larg / 2 + 4, -alt / 2 + 4, larg - 8, alt * 0.45, alt * 0.18); g.fill();
       retArred(g, -larg / 2, -alt / 2, larg, alt, alt * 0.22); g.lineWidth = Math.max(2, larg * 0.012); g.strokeStyle = tema.borda; g.stroke();
       const temRot = !!ind.rotulo; const tamN = alt * (temRot ? 0.46 : 0.52);
-      g.font = `700 ${tamN}px "Fredoka", sans-serif`; let tn = tamN; while (g.measureText(txt).width > larg * 0.86 && tn > 8) { tn *= 0.92; g.font = `700 ${tn}px "Fredoka", sans-serif`; }
-      textoContorno(g, txt, 0, temRot ? -alt * 0.08 : alt * 0.02, { tam: tn, fonte: 'Fredoka', peso: 700, cor: tema.texto, contorno: tema.contornoTexto, larguraContorno: 0.16, sombra: 0.04 });
+      if (String(val.v) === '∞') desenharInfinito(g, 0, temRot ? -alt * 0.08 : alt * 0.02, larg * 0.6, alt * 0.36, tema, t);
+      else {
+        g.font = `700 ${tamN}px "Fredoka", sans-serif`; let tn = tamN; while (g.measureText(txt).width > larg * 0.86 && tn > 8) { tn *= 0.92; g.font = `700 ${tn}px "Fredoka", sans-serif`; }
+        textoContorno(g, txt, 0, temRot ? -alt * 0.08 : alt * 0.02, { tam: tn, fonte: 'Fredoka', peso: 700, cor: val.rolando ? '#fff6b0' : tema.texto, contorno: tema.contornoTexto, larguraContorno: 0.16, sombra: 0.04 });
+      }
       if (temRot) textoContorno(g, String(ind.rotulo).toUpperCase(), 0, alt * 0.3, { tam: alt * 0.17, fonte: 'Fredoka', peso: 700, cor: '#fff7e0', contorno: tema.contornoTexto, larguraContorno: 0.18, sombra: 0 });
       g.restore();
       caixas?.push({ x0: cx - larg / 2, x1: cx + larg / 2, y0: cy - alt / 2, y1: cy + alt / 2 });
     }
   }
+}
+
+// símbolo de infinito (lemniscata grossa com contorno), do tamanho do número
+function desenharInfinito(g, x, y, w, h, tema, t) {
+  const lemn = () => { g.beginPath(); for (let i = 0; i <= 64; i++) { const a = i / 64 * Math.PI * 2; const d = 1 + Math.sin(a) ** 2;
+    g.lineTo(x + (w / 2) * Math.cos(a) / d, y + (h / 2) * 1.9 * Math.sin(a) * Math.cos(a) / d); } g.closePath(); };
+  g.save(); g.lineJoin = 'round'; g.lineCap = 'round';
+  lemn(); g.lineWidth = h * 0.62; g.strokeStyle = tema.contornoTexto || '#2a1260'; g.stroke();
+  lemn(); g.lineWidth = h * 0.36; const gr = g.createLinearGradient(x - w / 2, 0, x + w / 2, 0); gr.addColorStop(0, '#ffffff'); gr.addColorStop(0.5 + 0.3 * Math.sin(t * 3), '#fff3a0'); gr.addColorStop(1, '#ffffff');
+  g.strokeStyle = gr; g.stroke(); g.restore();
 }
 
 // ------------------------------------------------------------------ onomatopeias e ícones 2D

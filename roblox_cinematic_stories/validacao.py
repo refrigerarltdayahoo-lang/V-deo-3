@@ -16,7 +16,7 @@ ACOES = {"andar", "correr", "ir", "virar", "sentar", "deitar", "cair_sentado", "
          "facepalm", "encolher", "bocejar", "dancar", "bater_palmas", "acenar_sim", "negar", "olhar_cima", "careta", "cansado", "bravo",
          "comer", "entregar", "abracar", "tocar", "alcancar", "abrir", "fechar"}
 EFEITOS = {"puf", "confete", "dinheiro", "lagrimas", "onomatopeia", "tremor", "interrogacao", "exclamacao", "coracoes", "suor", "brilhos",
-           "zzz", "raiva", "lampada", "tontura"}
+           "zzz", "raiva", "lampada", "tontura", "som"}
 # tipos de problema do render: (gravidade, quadros tolerados antes de virar erro)
 RENDER = {
     "pe_deslizando": ("erro", 3), "perna_esticada": ("aviso", 6), "teletransporte": ("erro", 0), "aparencia_mudou_sem_efeito": ("erro", 0),
@@ -26,11 +26,12 @@ RENDER = {
 }
 
 
-def storyboard(sb: dict, catalogo: dict | None = None) -> dict:
+def storyboard(sb: dict, catalogo: dict | None = None, duracao_alvo=None) -> dict:
     erros, avisos = [], []
     dur = sb["meta"]["duracao"]
-    if not (PAR.DURACAO_ALVO[0] <= dur <= PAR.DURACAO_ALVO[1]):
-        avisos.append(f"duração {dur:.1f}s fora de {PAR.DURACAO_ALVO[0]:.0f}–{PAR.DURACAO_ALVO[1]:.0f}s")
+    alvo = tuple(duracao_alvo or PAR.DURACAO_ALVO)
+    if not (alvo[0] <= dur <= alvo[1]):
+        avisos.append(f"duração {dur:.1f}s fora de {alvo[0]:.0f}–{alvo[1]:.0f}s")
     seqs = {s["id"]: s for s in sb["sequencias"]}
     cats = (catalogo or {}).get("cenarios", {})
     objs_cat = set((catalogo or {}).get("objetos", []))
@@ -91,7 +92,8 @@ def storyboard(sb: dict, catalogo: dict | None = None) -> dict:
             avisos.append(f"plano {i} ({p['t0']:.2f}s): câmera parada por {d:.1f}s")
         if i and abs(pl[i - 1]["t1"] - p["t0"]) > 1e-3:
             erros.append(f"planos {i - 1}/{i} não emendam ({pl[i - 1]['t1']} → {p['t0']})")
-    if pl and (abs(pl[0]["t0"]) > 1e-3 or abs(pl[-1]["t1"] - dur) > 1e-3):
+    fim_planos = (sb["meta"].get("final") or {}).get("t0", dur)     # tela final (CONTINUA...) não tem plano: é só o cartão
+    if pl and (abs(pl[0]["t0"]) > 1e-3 or abs(pl[-1]["t1"] - fim_planos) > 1e-3):
         erros.append("os planos não cobrem o vídeo inteiro")
     # gancho: algo acontece nos 2 primeiros segundos
     cedo = any(e["t"] < 2.2 for s in sb["sequencias"] for e in s["efeitos"]) or any(

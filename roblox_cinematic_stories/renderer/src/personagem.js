@@ -177,6 +177,8 @@ export class Personagem {
     const mCamisa = mat(roupa.camisa, tipoTecido);
     const mCalca = mat(roupa.calca, roupa.tipo_calca === 'jeans' || !roupa.tipo_calca ? 'jeans' : 'tecido');
     const mSapato = mat(roupa.sapato, 'liso');
+    const hslS = {}; cor(roupa.sapato).getHSL(hslS);
+    const mSola = mat(roupa.sola || (hslS.l < 0.6 ? '#f2f2f2' : '#3a3a3a'), 'liso');
     this.mats = { pele: mPele, camisa: mCamisa, calca: mCalca };
 
     this.raiz = new THREE.Group(); this.raiz.name = cfg.id;
@@ -186,6 +188,21 @@ export class Personagem {
     this.tronco.add(corpo);
     const tex = texturaRoupa(roupa, pele);
     this.tronco.add(decalque(tw * 0.98, th * 0.98, tex, td / 2 + 0.004, th / 2));
+    const escCamisa = mat(clarear(roupa.camisa, -0.12).getStyle(), tipoTecido);
+    if (roupa.tipo === 'moletom' && roupa.capuz !== false) {          // capuz caído nas costas
+      this.tronco.add(rb(tw * 0.74, th * 0.24, td * 0.46, escCamisa, 0, th * 0.9, -td * 0.42, td * 0.12));
+    }
+    if (['camisa', 'polo', 'uniforme', 'jaqueta', 'terno'].includes(roupa.tipo)) {   // gola
+      const gl = roupa.tipo === 'jaqueta' || roupa.tipo === 'terno' ? escCamisa : mat(roupa.tipo === 'uniforme' ? roupa.camisa : (roupa.detalhe || roupa.camisa), tipoTecido);
+      this.tronco.add(rb(tw * 0.62, th * 0.07, td * 0.3, gl, 0, th * 0.985, -td * 0.33, 0.012));
+      for (const sx of [-1, 1]) { const lp = rb(tw * 0.2, th * 0.07, td * 0.62, gl, sx * tw * 0.24, th * 0.985, td * 0.04, 0.012); lp.rotation.y = sx * 0.25; this.tronco.add(lp); }
+    }
+    const temCinto = roupa.cinto ?? (['camiseta', 'polo', 'camisa', 'regata', 'uniforme'].includes(roupa.tipo) && roupa.tipo_calca !== 'saia');
+    if (temCinto) {
+      const mc = mat(roupa.cinto && roupa.cinto !== true ? roupa.cinto : '#2b1d16', 'liso');
+      this.tronco.add(rb(tw * 1.015, th * 0.075, td * 1.03, mc, 0, th * 0.04, 0, 0.01));
+      this.tronco.add(rb(tw * 0.13, th * 0.06, 0.02, mat('#d8b24a', 'metal'), 0, th * 0.04, td * 0.52, 0.006));
+    }
     if (roupa.tipo === 'vestido' || roupa.tipo_calca === 'saia') {
       const saia = new THREE.Mesh(gCil(tw * 0.5, tw * 0.66, coxa * 0.8, 4), roupa.tipo === 'vestido' ? mCamisa : mCalca);
       saia.rotation.y = Math.PI / 4; saia.scale.set(1, 1, td / tw * 1.25); saia.position.y = -coxa * 0.4 + 0.02; saia.castShadow = true; this.pelve.add(saia);
@@ -224,6 +241,9 @@ export class Personagem {
       j.add(rb(lw * 0.97, canela, ld * 0.97, bermuda ? mPele : mCalca, 0, -canela / 2 + 0.01, 0, ld * 0.14));
       const t = new THREE.Group(); t.position.y = -canela; j.add(t);
       t.add(rb(lw * 1.0, pe, ld * 1.18, mSapato, 0, -pe / 2, ld * 0.1, pe * 0.4));
+      // tênis com sola de outra cor e bico (detalhe que dá cara de avatar de jogo)
+      t.add(rb(lw * 1.05, pe * 0.34, ld * 1.24, mSola, 0, -pe * 0.83, ld * 0.11, pe * 0.12));
+      t.add(rb(lw * 0.9, pe * 0.42, ld * 0.22, mSola, 0, -pe * 0.62, ld * 0.66, pe * 0.1));
       this.quadril[lado] = q; this.joelho[lado] = j; this.tornozelo[lado] = t;
     }
     // acessórios
@@ -245,6 +265,7 @@ export class Personagem {
   definirRosto({ expressao = 'neutro', gx = 0, gy = 0, piscar = 0, visema = null, extras = [] }) {
     const e = EXPRESSOES[expressao] || EXPRESSOES.neutro;
     const ex = [...(e.extras || []), ...(this.cfg.rosto?.extras || []), ...extras];
+    if (this.cfg.rosto?.cilios ?? ['longo', 'bob', 'rabo', 'coque', 'chiquinhas'].includes(this.cfg.cabelo?.estilo)) ex.push('cilios');
     if (this.cfg.idade === 'idoso' && !ex.includes('rugas')) ex.push('rugas');
     let olhos = e.olhos;
     if (piscar > 0.5 && !['feliz', 'fechado', 'fechado_triste', 'coracao'].includes(olhos)) olhos = 'fechado';

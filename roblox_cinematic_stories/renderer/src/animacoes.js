@@ -6,7 +6,7 @@
 // Camadas: locomoção/postura (pernas, quadril) > gestos (braços, tronco) > olhar (cabeça, olhos) > rosto.
 import * as THREE from 'three';
 import { clamp, lerp, smooth, smoother, janela, fase, hash, ruido, angDif, easeOut, easeInOut, backOut } from './nucleo.js';
-import { EMOCAO_PARA_EXPRESSAO, visemaFala } from './rostos.js';
+import { EMOCAO_PARA_EXPRESSAO, visemaFala, visemaEnergia, aberturaEm } from './rostos.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const lado = (yaw) => ({ x: Math.cos(yaw), z: -Math.sin(yaw) });     // esquerda do personagem
@@ -105,7 +105,18 @@ export class Ator {
     if (ini.assento || ini.deitado) {
       const as = mundo.assento(ini.assento || ini.deitado, ini.deitado ? 'deitar' : 'sentar');
       const fr = frente(as.yaw);
-      if (ini.deitado) { const px = as.x + fr.x * this.d.coxa, pz = as.z + fr.z * this.d.coxa; this.pos0 = { x: px, z: pz, yaw: as.yaw }; this.inicioPostura = { tipo: 'deitado', t0: -100, t1: 1e9, assento: as, deitar: { de: { ...this.pos0 }, para: { ...this.pos0 } }, dur: 0.8 }; }
+      if (ini.deitado) {
+        // começa deitado: ao levantar, sai pela lateral livre da cama que fica mais para dentro do cômodo,
+        // virado para fora (antes ficava em pé dentro da cama)
+        const px = as.x + fr.x * this.d.coxa, pz = as.z + fr.z * this.d.coxa; const para = { x: px, z: pz, yaw: as.yaw };
+        const l = lado(as.yaw); const ob = as.obst;
+        const fora = (q) => !ob || q.x < ob.x0 - 0.3 || q.x > ob.x1 + 0.3 || q.z < ob.z0 - 0.3 || q.z > ob.z1 + 0.3;
+        const c0 = mundo.B?.centro || { x: 0, z: 0 };
+        const lados = [1, -1].map((sg) => { let k = 0.3; while (k < 3 && !fora({ x: as.x + l.x * k * sg, z: as.z + l.z * k * sg })) k += 0.05; const q = { x: as.x + l.x * k * sg, z: as.z + l.z * k * sg }; return { q, livre: !mundo.dentroDeObstaculo(q.x, q.z, 0.2), d: Math.hypot(q.x - c0.x, q.z - c0.z) }; });
+        lados.sort((a, b) => (b.livre - a.livre) || (a.d - b.d));
+        const ap = lados[0].q; const de = { x: ap.x, z: ap.z, yaw: Math.atan2(ap.x - as.x, ap.z - as.z) };
+        this.pos0 = { ...de }; this.inicioPostura = { tipo: 'deitado', t0: -100, t1: 1e9, assento: as, deitar: { de, para }, dur: 0.8 };
+      }
       else { this.pos0 = { x: as.x + fr.x * this.d.coxa * 0.95, z: as.z + fr.z * this.d.coxa * 0.95, yaw: as.yaw }; this.inicioPostura = { tipo: 'sentado', t0: -100, t1: 1e9, assento: as, dur: 0.55 }; }
     }
   }
@@ -404,6 +415,7 @@ export class Ator {
       pose.pelveY = Math.min(pelveY, maxY);
     }
     this._gestos(t, pose, loc, ctx);
+    this._falaCorpo(t, pose);
     this._olhar(t, pose, ctx);
     return pose;
   }
@@ -467,6 +479,20 @@ export class Ator {
       if (!this.gestos.some((g) => t >= g.t0 && t <= (g.t1 ?? g.t0 + 1.5) && ['ler', 'mostrar', 'entregar', 'comer', 'digitar', 'acenar'].includes(g.tipo))) {
         const b = pose['braco' + lad]; b.x = Math.max(b.x, 0.75); pose['cotovelo' + lad] = Math.max(pose['cotovelo' + lad], 1.05);
       }
+    }
+  }
+
+  // corpo acompanha a voz: a cabeça marca as sílabas fortes (sobe um pouco no pico de energia) e o tronco
+  // respira com a frase; gritos jogam a cabeça para trás
+  _falaCorpo(t, pose) {
+    for (const f of this.falas) {
+      if (!f.env || t < f.t0 - 0.05 || t > f.t1 + 0.1) continue;
+      const o = aberturaEm(f.env, t), o2 = aberturaEm(f.env, t - 0.12);
+      const pico = Math.max(0, o - o2);
+      const w = janela(t, f.t0, f.t1, 0.2);
+      pose.cabeca.x += (-0.05 * o - 0.12 * pico) * w;
+      pose.cabeca.z += 0.035 * Math.sin((t - f.t0) * 3.3 + this.semente) * w;
+      pose.tronco.x += -0.025 * o * w;
     }
   }
 
@@ -546,7 +572,7 @@ export class Ator {
       const tb = k * 2.5 + hash(k + sem) * 2.2; if (t >= tb && t <= tb + 0.13) piscar = 1;
     }
     let visema = null;
-    for (const f of this.falas) if (t >= f.t0 - 0.05 && t <= f.t1 + 0.05) visema = visemaFala(t, f.palavras || [{ t0: f.t0, t1: f.t1, texto: 'aaaa' }]);
+    for (const f of this.falas) if (t >= f.t0 - 0.05 && t <= f.t1 + 0.05) visema = f.env ? visemaEnergia(t, f.env, f.palavras) : visemaFala(t, f.palavras || [{ t0: f.t0, t1: f.t1, texto: 'aaaa' }]);
     const g = this._gaze || { gx: 0, gy: 0 };
     return { expressao: expr, gx: g.gx, gy: g.gy, piscar, visema };
   }

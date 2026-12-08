@@ -188,10 +188,15 @@ export class Diretor {
       const dxz = Math.hypot(pos.x - pa.x, pos.z - pa.z);
       if (dxz < a.d.tw * 0.75 + 0.25 && pos.y < a.d.altura + 0.15) penal += 30;
       // alguém tapando o rosto de um sujeito (inclusive o outro sujeito: abraço visto pelas costas de um deles)
+      // a caixa inclui ombros e braços (meia largura = tronco/2 + braço) e vale para qualquer giro do corpo;
+      // testa o centro do rosto e o alto da cabeça (onde fica a placa de número)
+      const rr = Math.max(a.d.tw / 2 + a.d.aw, a.d.td) + 0.04;
+      const cx = { x0: pa.x - rr, x1: pa.x + rr, z0: pa.z - rr, z1: pa.z + rr, y0: 0, y1: a.d.altura + 0.05 };
       for (const s of ss) {
         if (s.ator === a) continue;
-        const cx = { x0: pa.x - a.d.tw / 2, x1: pa.x + a.d.tw / 2, z0: pa.z - a.d.td, z1: pa.z + a.d.td, y0: 0, y1: a.d.altura };
-        if (segCruzaCaixa(pos, s.p, cx)) penal += ss.some((q) => q.ator === a) ? 12 : 35;
+        const topo = s.ator ? s.p.clone().add(new THREE.Vector3(0, s.ator.d.s * 0.75, 0)) : null;
+        const tampa = segCruzaCaixa(pos, s.p, cx) || (topo && segCruzaCaixa(pos, topo, cx));
+        if (tampa) penal += ss.some((q) => q.ator === a) ? 12 : 35;
       }
     }
     return { pos, olhar, fov, penal, dist: pos.distanceTo(olhar), H };

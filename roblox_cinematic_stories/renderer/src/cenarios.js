@@ -140,7 +140,7 @@ function arredores(B, { semente = 3, raio = 34, n = 22, cores = ['#4caf50', '#66
 }
 
 // rua de bairro: casas dos dois lados, calçadas, postes, árvores, carros estacionados
-def('rua', ({ semente = 11 } = {}) => {
+def('rua', ({ semente = 11, comercio = false, vazia = false } = {}) => {
   const B = new Construtor(); const R = rng(semente);
   B.pecaChao(220, 220, '#6cc04a', 'grama', { y: -0.02, h: 0.05 });
   B.pecaChao(90, 7, '#55565c', 'asfalto', { y: -0.01, h: 0.05 });
@@ -151,7 +151,9 @@ def('rua', ({ semente = 11 } = {}) => {
   for (const lado of [-1, 1]) for (let i = -2; i <= 2; i++) {
     const x = i * 9 + (lado > 0 ? 4.5 : 0), z = lado * 11.2;
     const ry = lado < 0 ? 0 : 180; const id = lado < 0 && i === 0 ? 'casa' : null;
+    const lojas = { '-1,-2': ['PADARIA', '#fb8c00'], '-1,1': ['LANCHES', '#43a047'], '1,-1': ['SORVETES', '#ec407a'], '1,1': ['MODAS', '#7e57c2'] };
     if (lado < 0 && i === 2) B.por('loja', x, z + 0.4, ry, { nome: 'MERCADINHO', toldo: '#e53935' }, 'loja');
+    else if (comercio && lojas[`${lado},${i}`]) B.por('loja', x, z - lado * 0.4, ry, { nome: lojas[`${lado},${i}`][0], toldo: lojas[`${lado},${i}`][1], parede: paredes[(k + 2) % 6] });
     else B.por('casa', x, z, ry, { parede: paredes[k % 6], telhado: tel[(k * 2 + 1) % 6], semente: k, andares: (k % 4 === 3) ? 2 : 1 }, id);
     // jardim da frente: cerca, arbustos, caixa de correio
     const zf = z - lado * 4.6;
@@ -163,13 +165,56 @@ def('rua', ({ semente = 11 } = {}) => {
   }
   for (let x = -40; x <= 40; x += 10) { B.por('poste', x, -6.2, 0, {}, null, { camera: true }); B.por('poste', x + 5, 6.2, 180, {}); }
   B.por('hidrante', 3.2, -6.0); B.por('lixeira', -6.5, -6.1); B.por('banco_praca', -3.2, -6.2, 0, {}, 'banco');
-  B.por('carro', 12, 2.0, 90, { cor: '#e53935' }); B.por('carro', -15, -2.0, -90, { cor: '#1e88e5' });
+  if (!vazia) { B.por('carro', 12, 2.0, 90, { cor: '#e53935' }); B.por('carro', -15, -2.0, -90, { cor: '#1e88e5' }); }
+  else { // cidade abandonada: sem carros, papéis e folhas pelo chão
+    for (let i = 0; i < 26; i++) B.por('papel', -18 + R() * 36, -5.5 + R() * 11, R() * 360, {}, null, { y: 0.02, solido: false, camera: false }).obj.rotation.x = -Math.PI / 2;
+  }
   B.por('arvore', -9.5, -6.3, 0, { semente: 7 }, null, {});
+  if (comercio) for (let i = 0; i < 7; i++) B.por('predio', -33 + i * 11, -26 - (i % 2) * 4, 0, { cor: ['#c9d6e8', '#e8d6c9', '#d6e8c9', '#e0c9e8'][i % 4], andares: 4 + (i * 3) % 4, semente: i }, null, { solido: false });
   arredores(B, { raio: 40, semente });
   B.marca('calcada', 0, -4.6, 90); B.marca('calcada_esq', -5, -4.6, 90); B.marca('calcada_dir', 5, -4.6, -90);
   B.marca('calcada_frente', 0, 4.6, 90); B.marca('meio_rua', 0, 0, 0); B.marca('porta_casa', 0, -6.9, 180); B.marca('frente_casa', 0, -6.3, 0);
   B.marca('jardim', -1.6, -7.6, 0); B.marca('loja', 18, -5.6, 180);
   B.centro = { x: 0, z: -4 }; B.raioSombra = 16; B.luzPadrao = 'dia';
+  return B;
+});
+
+// frente da escola: prédio de 2 andares, pátio com mastro e bancos, grade com portão, rua com ônibus escolar,
+// estacionamento ao lado (vaga livre para um carro aparecer)
+def('escola_fora', ({ semente = 21, nome = 'ESCOLA ESTRELA' } = {}) => {
+  const B = new Construtor(); const R = rng(semente);
+  B.pecaChao(220, 220, '#6cc04a', 'grama', { y: -0.02, h: 0.05 });
+  B.pecaChao(26, 9.2, '#d8cdb8', 'calcada', { z: -1.6, h: 0.05 });                               // pátio
+  B.pecaChao(90, 2.2, '#cfc8bd', 'calcada', { z: 4.1, h: 0.06 });                                  // calçada
+  B.pecaChao(90, 7, '#55565c', 'asfalto', { z: 8.7, y: -0.01, h: 0.05 });                         // rua
+  for (let x = -44; x < 44; x += 4) B.g.add(caixa(2, 0.01, 0.18, '#f5f5f0', { x, z: 8.7, y: -0.006, r: 0, sombra: false }));
+  for (let i = 0; i < 6; i++) B.g.add(caixa(0.5, 0.012, 2.4, '#f5f5f0', { x: -3.2 + i * 1.0 + 0.25, z: 8.7, y: -0.004, r: 0, sombra: false })); // faixa de pedestre
+  B.g.add(caixa(90, 0.06, 0.2, '#b9b2a6', { z: 5.2, y: -0.04, r: 0, sombra: false }));
+  // estacionamento: asfalto, vagas com faixas brancas
+  B.pecaChao(13, 10, '#5a5b61', 'asfalto', { x: 18.5, z: -3.2, y: 0.0, h: 0.05 });
+  for (const x of [12.6, 15.6, 18.6, 21.6, 24.6]) B.g.add(caixa(0.14, 0.012, 5.2, '#f5f5f0', { x, z: -4.9, y: 0.003, r: 0, sombra: false }));
+  B.g.add(caixa(12.2, 0.012, 0.14, '#f5f5f0', { x: 18.6, z: -7.5, y: 0.003, r: 0, sombra: false }));
+  B.por('carro', 17.1, -4.9, 180, { cor: '#1e88e5' }); B.por('carro', 20.1, -4.9, 180, { cor: '#eceff1' }); B.por('carro', 23.1, -4.9, 0, { cor: '#e53935' });
+  // prédio
+  B.por('escola_predio', 0, -12.2, 0, { nome }, 'escola');
+  // grade com portão aberto no meio, mastro, bancos, árvores, canteiros, lixeiras
+  for (const x of [-8, 8]) B.por('cerca', x, 3.0, 0, { w: 10, cor: '#37474f' }, null, { camera: false });
+  for (const x of [-2.4, 2.4]) B.g.add(caixa(0.3, 1.6, 0.3, '#eceff1', { x, z: 3.0, r: 0.03 }));
+  B.por('mastro', -8.6, -4.0, 0, { cor: '#1e88e5' }, 'mastro');
+  B.por('banco_praca', -10.4, 0.6, 90, { cor: '#1e88e5' }, 'banco'); B.por('banco_praca', -10.4, -2.4, 90, { cor: '#1e88e5' }, 'banco2');
+  for (const [x, z] of [[-12.6, -4.4], [12.8, 2.2], [-12.6, 2.4]]) B.por('arvore', x, z, R() * 360, { semente: Math.round(x * 3 + z), copa: ['#4caf50', '#66bb6a'][Math.abs(Math.round(x)) % 2], h: 4 + R() });
+  for (const x of [-5.4, 5.4]) B.por('flores', x, -5.0, 0, { w: 3.6 });
+  B.por('lixeira', 3.4, 2.3, 0, { cor: '#1e88e5' }); B.por('lixeira', -3.4, 2.3, 0, { cor: '#43a047' });
+  B.por('poste', -12, 4.6, 0); B.por('poste', 0, 4.8, 0); B.por('poste', 12, 4.6, 0);
+  B.por('onibus_escolar', -9.5, 7.2, 90, {}, 'onibus');
+  // outro lado da rua: casas e prédios
+  const paredes = ['#f4e2c0', '#cfe3f5', '#f6d0d0', '#e3f0c8', '#f9e7a8'];
+  for (let i = -3; i <= 3; i++) B.por(i % 2 ? 'casa' : 'predio', i * 10 + 2, 18.5, 180, { parede: paredes[(i + 3) % 5], cor: paredes[(i + 4) % 5], telhado: ['#3f6fb5', '#b5523f', '#5a8f3f'][(i + 3) % 3], semente: i + 3, andares: 1 + ((i + 3) % 2), }, null, { solido: false });
+  arredores(B, { raio: 36, semente, n: 20 });
+  B.marca('entrada', 0, -3.6, 0); B.marca('porta_escola', 0, -4.6, 180); B.marca('patio', 0, -1.0, 0); B.marca('patio_esq', -3.6, -1.6, 60);
+  B.marca('patio_dir', 3.6, -1.6, -60); B.marca('portao', 0, 3.0, 180); B.marca('calcada', 0, 4.2, 90); B.marca('rua', 0, 7.5, 180);
+  B.marca('estacionamento', 12.2, 0.6, 152); B.marca('vaga', 14.1, -4.9, 0); B.marca('mastro', -7.6, -2.8, 0); B.marca('centro', 0, 0.5, 0);
+  B.centro = { x: 4, z: -2 }; B.raioSombra = 20; B.luzPadrao = 'dia';
   return B;
 });
 

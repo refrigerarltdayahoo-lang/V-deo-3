@@ -41,6 +41,20 @@ const LIMITE = 160;
 
 function linha(g, lw, cor = '#1b1410') { g.lineWidth = lw; g.strokeStyle = cor; g.lineCap = 'round'; g.lineJoin = 'round'; }
 
+// cílios: três traços no canto de fora do olho (aberto: na borda de cima; fechado/feliz: na ponta da linha)
+function cilios(g, x, y, tipo, lado, S) {
+  const k = S / 512; linha(g, 7 * k);
+  if (['coracao'].includes(tipo)) return;
+  const fechado = ['fechado', 'fechado_triste', 'feliz', 'piscando_fechado'].includes(tipo);
+  const grande = tipo === 'grande'; const rx = (grande ? 48 : 38) * k, ry = (grande ? 54 : 48) * k;
+  for (let i = 0; i < 3; i++) {
+    const a = fechado ? null : -Math.PI / 2 + lado * (0.55 + i * 0.32);
+    const bx = fechado ? x + lado * 34 * k : x + Math.cos(a) * rx, by = fechado ? y + (tipo === 'feliz' ? 8 : 4) * k : y + Math.sin(a) * ry;
+    const ang = fechado ? -Math.PI / 2 + lado * (0.5 + i * 0.35) : a;
+    g.beginPath(); g.moveTo(bx, by); g.lineTo(bx + Math.cos(ang) * 16 * k + lado * 6 * k, by + Math.sin(ang) * 16 * k); g.stroke();
+  }
+}
+
 function olho(g, x, y, tipo, gx, gy, lado, pele, S) {
   const k = S / 512;
   const contorno = 9 * k;
@@ -126,6 +140,10 @@ function boca(g, x, y, tipo, S, lado = 1) {
     case 'fala_a': fill(() => { g.beginPath(); g.ellipse(x, y + 10 * k, 38 * k, 30 * k, 0, 0, 7); }); g.save(); g.beginPath(); g.ellipse(x, y + 10 * k, 38 * k, 30 * k, 0, 0, 7); g.clip(); g.fillStyle = lingua; g.beginPath(); g.ellipse(x, y + 38 * k, 26 * k, 14 * k, 0, 0, 7); g.fill(); g.restore(); break;
     case 'fala_e': fill(() => { g.beginPath(); g.ellipse(x, y + 6 * k, 46 * k, 18 * k, 0, 0, 7); }); g.save(); g.beginPath(); g.ellipse(x, y + 6 * k, 46 * k, 18 * k, 0, 0, 7); g.clip(); g.fillStyle = dente; g.fillRect(x - 50 * k, y - 16 * k, 100 * k, 12 * k); g.restore(); break;
     case 'fala_o': fill(() => { g.beginPath(); g.ellipse(x, y + 10 * k, 22 * k, 26 * k, 0, 0, 7); }); break;
+    case 'fala_a2': fill(() => { g.beginPath(); g.moveTo(x - 50 * k, y - 8 * k); g.quadraticCurveTo(x, y - 18 * k, x + 50 * k, y - 8 * k); g.quadraticCurveTo(x + 46 * k, y + 66 * k, x, y + 70 * k); g.quadraticCurveTo(x - 46 * k, y + 66 * k, x - 50 * k, y - 8 * k); g.closePath(); });
+      g.save(); g.clip(); g.fillStyle = dente; g.fillRect(x - 52 * k, y - 20 * k, 104 * k, 18 * k); g.fillStyle = lingua; g.beginPath(); g.ellipse(x, y + 62 * k, 34 * k, 20 * k, 0, 0, 7); g.fill(); g.restore(); break;
+    case 'fala_u': fill(() => { g.beginPath(); g.ellipse(x, y + 8 * k, 15 * k, 17 * k, 0, 0, 7); }); break;
+    case 'fala_i': fill(() => { g.beginPath(); g.ellipse(x, y + 4 * k, 40 * k, 11 * k, 0, 0, 7); }); g.save(); g.beginPath(); g.ellipse(x, y + 4 * k, 40 * k, 11 * k, 0, 0, 7); g.clip(); g.fillStyle = dente; g.fillRect(x - 44 * k, y - 10 * k, 88 * k, 9 * k); g.restore(); break;
     case 'fala_m': linha(g, 11 * k); g.beginPath(); g.moveTo(x - 32 * k, y + 6 * k); g.quadraticCurveTo(x, y + 12 * k, x + 32 * k, y + 6 * k); g.stroke(); break;
     default: linha(g, 10 * k); g.beginPath(); g.moveTo(x - 40 * k, y); g.quadraticCurveTo(x, y + 20 * k, x + 40 * k, y); g.stroke();
   }
@@ -169,6 +187,7 @@ export function texturaRosto(est) {
   sobrancelha(g, 352 * k, 236 * k, est.sobr, 1, est.corSobr, S);
   olho(g, 160 * k, 236 * k, tipoE, gx, gy, -1, est.pele, S);
   olho(g, 352 * k, 236 * k, tipoD, gx, gy, 1, est.pele, S);
+  if ((est.extras || []).includes('cilios')) { cilios(g, 160 * k, 236 * k, tipoE, -1, S); cilios(g, 352 * k, 236 * k, tipoD, 1, S); }
   extras(g, (est.extras || []).filter((e) => e === 'bigode'), S, est.pele);
   boca(g, 256 * k, 350 * k, est.boca, S, est.ladoBoca || 1);
   extras(g, (est.extras || []).filter((e) => ['lagrimas', 'lagrima_riso', 'suor'].includes(e)), S, est.pele);
@@ -176,6 +195,28 @@ export function texturaRosto(est) {
   cache.set(chave, t);
   if (cache.size > LIMITE) { const [velha, tv] = cache.entries().next().value; tv.dispose(); cache.delete(velha); }
   return t;
+}
+
+// boca pela ENERGIA da voz (sincronização labial): a abertura vem do envelope do áudio da fala (50 Hz) e o
+// formato vem da vogal da palavra naquele instante (a → aberta, e/i → larga, o/u → redonda); pausas fecham.
+const VOGAIS = { a: 'a', á: 'a', â: 'a', ã: 'a', à: 'a', e: 'e', é: 'e', ê: 'e', i: 'i', í: 'i', o: 'o', ó: 'o', ô: 'o', õ: 'o', u: 'u', ú: 'u' };
+export function aberturaEm(env, t) {
+  const x = (t - env.t0) * env.hz; const i = Math.floor(x); const v = env.v;
+  if (i < 0 || i >= v.length) return 0;
+  const a = v[i], b = v[Math.min(v.length - 1, i + 1)]; return a + (b - a) * (x - i);
+}
+export function visemaEnergia(t, env, palavras) {
+  const o = aberturaEm(env, t);
+  let p = null; for (const q of palavras || []) if (t >= q.t0 - 0.03 && t <= q.t1 + 0.03) { p = q; break; }
+  if (o < 0.1) return p ? 'fala_m' : null;          // pausa entre palavras: volta a boca da expressão
+  let vog = 'a';
+  if (p) {
+    const vs = [...String(p.texto).toLowerCase()].map((c) => VOGAIS[c]).filter(Boolean);
+    if (vs.length) { const u = Math.min(0.999, Math.max(0, (t - p.t0) / Math.max(0.05, p.t1 - p.t0))); vog = vs[Math.floor(u * vs.length)]; }
+  }
+  if (vog === 'o' || vog === 'u') return o < 0.45 ? 'fala_u' : 'fala_o';
+  if (vog === 'e' || vog === 'i') return o < 0.35 ? 'fala_i' : o < 0.75 ? 'fala_e' : 'fala_a';
+  return o < 0.3 ? 'fala_e' : o < 0.82 ? 'fala_a' : 'fala_a2';
 }
 
 // boca de fala: escolhe um visema por instante dentro de cada palavra (abre nas vogais, fecha nas pausas)

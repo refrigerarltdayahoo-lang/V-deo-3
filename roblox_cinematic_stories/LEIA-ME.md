@@ -124,7 +124,39 @@ se a voz muda de velocidade, ações, números, PUFs e cortes acompanham.
 - `"fala": "davi"`: o personagem mexe a boca com a narração (vira a voz dele).
 - `"planos"`: força os planos do trecho (opcional; o diretor decide sozinho):
   `[{"tipo": "medio", "mov": "push", "sujeitos": ["davi"]}, {"em": "careta", "tipo": "close", "mov": "zoom_rapido", "sujeitos": ["davi"], "angulo": 0}]`
-- `"aparecer"` / `"sumir"`: `[{"id": "bolo", "em": "surpresa"}]` para objetos da cena.
+- `"aparecer"` / `"sumir"`: `[{"id": "bolo", "em": "surpresa"}]` para objetos da cena **e para atores**
+  (quem começa escondido: `"visivel": [[-1, 0]]` na cena). Ator aparece com nuvem PUF + "PUF!" (desligue
+  com `"puf": false`, ex.: a mãe que entra pela porta); objeto só faz PUF com `"puf": true` (`"altura"` da nuvem).
+- `"trilha": "misterio"`: força o humor da música a partir deste trecho (`alegre, comico, tensao, misterio…`).
+- `"pausa_antes": 0.5`: respiro antes do trecho (ex.: 2,9 s para o sorteio rodar antes da próxima fala).
+
+### Diálogo com várias vozes
+
+Sem `"vozes"`, a história é narrada por uma voz só (como a demonstração). Com `"vozes"`, cada trecho com
+`"fala"` é dito pela voz daquele personagem e os demais pelo `narrador`:
+
+```jsonc
+"vozes": {
+  "narrador": {"voz": "pt-BR-AntonioNeural", "velocidade": "+12%", "tom": "+6Hz"},
+  "lucas":    {"voz": "en-US-BrianMultilingualNeural", "velocidade": "+12%", "tom": "+30Hz"},
+  "mae":      {"voz": "pt-BR-FranciscaNeural", "tom": "-8Hz"},
+  "sistema":  {"voz": "en-US-AvaMultilingualNeural", "efeito": "digital"}     // ou "radio" (telefone)
+},
+"dialogo": {"pausa": 0.14, "pausa_mesma_voz": 0.08, "pausa_cena": 0.3},
+"final": {"texto": "CONTINUA...", "pausa": 0.22, "dur": 2.8}               // corte seco para a tela preta
+```
+
+- Cada fala é sintetizada separada (com cache), a boca de quem fala segue a energia do áudio dela, e a
+  pausa entre falas é a do `dialogo` (o ritmo fica de conversa, sem buracos).
+- Vozes "Multilingual" de outro idioma liam frases curtas em inglês ("Eu recebi infinito" saía com
+  sotaque). O motor põe "Bom," antes do texto, sintetiza e corta o prefixo do áudio e das palavras:
+  a voz entra em português. `"prefixo": null` na voz ou no trecho desliga.
+- Frase em MAIÚSCULAS ou com "!" vira grito (mais volume, tom e velocidade).
+- Legenda: um grupo nunca junta duas falas; `"legenda": false` no trecho tira a fala da legenda (a voz do
+  sistema, cujo texto já aparece na interface). `"estilo_legenda": {"cores": {"sistema": "#7ff9ff"}}`
+  pinta a legenda de cada personagem.
+- `"final"`: depois da última fala, corte seco para tela preta com o texto; a música corta junto (sem
+  acorde final) e entra o som de suspense.
 
 ### Elenco
 
@@ -153,9 +185,47 @@ se a voz muda de velocidade, ações, números, PUFs e cortes acompanham.
 | `escola` | quadro, professor, porta, centro, corredor | carteira1…6 |
 | `praia` | agua, guarda_sol, castelo, centro, areia | — |
 | `escritorio` | porta, centro, balcao | cadeira_mesa, cliente_mesa, cadeira_mesa2, cliente_mesa2 |
+| `escola_fora` | entrada, porta_escola, patio, patio_esq, patio_dir, portao, calcada, rua, estacionamento, vaga, mastro, centro | prédio de 2 andares com letreiro e relógio, pátio, cerca com portão, mastro, bancos, ônibus escolar, estacionamento com carros e uma vaga livre |
+
+`rua` aceita `"opcoes": {"comercio": true}` (lojas e postes) e `{"vazia": true}` (cidade abandonada: sem
+carros, sem gente). Objetos novos: `carro_esportivo` (`cor`), `onibus_escolar`, `escola_predio`, `mastro`,
+`celular` (a tela pode mostrar uma foto de outra cena, veja Interfaces).
 
 `"hora"`: `dia, tarde, noite` (luz e cor mudam; em interiores, noite acende abajures).
 Posição livre: `"inicio": {"pos": [x, z], "yaw": graus}`; `"para": [x, z]` nas ações.
+
+### Figurantes (cidade movimentada)
+
+Na cena, `"figurantes"` gera moradores com avatar aleatório (pele, cabelo, roupa, estampa, acessórios),
+parados ou andando em faixas, cada um com sua placa:
+
+```jsonc
+"figurantes": {"n": 9, "semente": 3, "idades": ["adolescente", "adulto", "idoso"],
+               "parados": [[9.3, -4.0, 90]],                       // [x, z, yaw]
+               "faixas": [[[-24, -5.4], [24, -5.4]]],                 // quem anda vai de uma ponta à outra
+               "indicador": {"tipo": "contador", "valores": [12, 87, 3]}, "expressao": "feliz", "vel": 1.05}
+```
+
+Quem anda nunca chega ao fim da faixa durante a cena e não tromba no da frente. A câmera não escolhe
+figurante como protagonista. No trecho, `"figurantes": [{"tipo": "comemorar", "em": "semana", "dur": 2.6,
+"expressao": "rindo"}]` faz todos reagirem juntos (com atraso aleatório de até 0,3 s).
+Cena só de cenário (sem ninguém, ex.: a cidade vazia na foto): `"sem_personagem": true`.
+
+### Interfaces de sistema
+
+`"interfaces"` no trecho desenha telas por cima do 3D, presas às palavras como tudo:
+
+- `notificacao`: faixa de celular que desce do topo (`app, titulo, texto, quando, icone: dinheiro|mensagem|alerta, cor`).
+  Com ícone de dinheiro toca "ding" + caixa registradora.
+- `painel`: painel holográfico (`titulo`, `estilo: misterio|sucesso|alerta`, `icone: estrela|cadeado`, `destaques`);
+  com `"sincronizar": true` o texto é o da fala e cada palavra aparece quando é dita.
+- `alerta`: painel vermelho com falha de imagem, vinheta pulsando e alarme.
+- `celular_foto`: `{"cena": "cidade_vazia", "objeto": "cel_garota"}` — o celular na mão mostra uma foto de
+  outra cena, que cresce até a tela inteira e corta para ela.
+
+Painel e alerta ficam "diante" do personagem, nunca em cima do rosto: em cada plano a altura é a que menos
+cobre rostos e placas (só muda no corte). As placas descem para debaixo da notificação, e a legenda desvia
+das interfaces. `"y": 0.6` fixa a altura.
 
 ### Ações
 
@@ -176,17 +246,24 @@ cansado, determinado, envergonhado, apaixonado, careta, piscando, dormindo, choc
 felicidade`; opções `rotulo`, `prefixo`, `sufixo`, `bom: "subir"` (verde quando sobe), `escala`.
 Mudanças no trecho: `{"quem": "pai", "valor": 49, "em": "mais dez", "dur": 0.8}` (conta de um valor ao
 outro, pisca vermelho/verde, faz "tique" no som). A placa segue a cabeça, cresce no close, nunca cobre
-o rosto, e duas placas próximas se afastam.
+o rosto, e duas placas próximas se afastam (a de quem está mais perto da câmera fica por cima; a de quem
+está atrás ou cortado na borda encolhe e vai para o lado).
+Sorteio: `{"quem": "lucas", "valor": "∞", "em": "recebi", "sorteio": true, "dur": 2.6, "de": 1, "ate_n": 9999}`
+faz os números rolarem até parar no valor (o "∞" ganha placa dourada com raios e som de revelação).
 
 ### Efeitos
 
 `puf, confete, dinheiro, lagrimas, onomatopeia (texto), tremor` e ícones sobre a cabeça
 `interrogacao, exclamacao, coracoes, suor, brilhos, zzz, raiva, lampada, tontura`.
+Som avulso: `{"tipo": "som", "som": "buzina", "em": "lamborghini", "volume": 0.6}` — `buzina, torcida,
+cha_ching, revelacao, subida, boing, whoosh, baque, notificacao`. Os sons de interface, sorteio,
+revelação e tela final entram sozinhos.
 
 ### Música
 
 Sem `musica.arquivo`, o motor **compõe** uma trilha original que segue o arco emocional (a emoção de
 cada trecho escolhe progressão e instrumentos; a energia sobe até o clímax; batida nos `impacto`).
+Com `"trilha"` nos trechos, o humor muda onde o roteiro pede (ex.: misterioso quando a garota aparece).
 Para usar uma música sua: `"musica": {"arquivo": "minha_trilha.mp3", "autorizada": true}` — só música
 que você tem direito de usar. A trilha abaixa sozinha quando a voz fala.
 
@@ -222,7 +299,9 @@ que você tem direito de usar. A trilha abaixa sozinha quando a voz fala.
   `aparencia_mudou_sem_efeito`, `atravessando_objeto`, `personagens_se_atravessando`,
   `camera_dentro_de_objeto`, `camera_fora_do_comodo`, `camera_dentro_de_personagem`,
   `camera_parada_longa`, `quadro_sem_personagem`, `legenda_sobre_rosto`, `camera_sem_angulo_livre`.
-- Arquivo final: resolução, fps, duração, trechos pretos, loudness.
+- Arquivo final: resolução, fps, duração, trechos pretos, loudness. `"fps": 60` na história renderiza a 60 quadros
+  (padrão 30; o dobro do tempo de render).
+- `window.depurarInterfaces()` mostra, para cada painel/alerta, a altura escolhida em cada plano.
 
 ## Gerador de histórias
 
@@ -238,12 +317,16 @@ edite o texto, troque piadas, acrescente cenas.
 
 - `historia.py` formato e âncoras · `narracao.py` voz + tempos · `legendas.py` · `diretor.py` storyboard e
   planos · `validacao.py` · `trilha.py` trilha original · `sfx.py` efeitos sintetizados · `pipeline.py` etapas ·
-  `gerador.py` · `parametros.py` números medidos na referência (mude aqui o "padrão" do formato).
-- `renderer/src/`: `personagem.js` (modelo de blocos articulado), `rostos.js` (expressões e boca),
+  `gerador.py` · `dialogo.py` várias vozes, prefixo, efeito digital, energia da boca ·
+  `figurantes.py` moradores aleatórios · `parametros.py` números medidos na referência (mude aqui o "padrão" do formato).
+- `renderer/src/`: `personagem.js` (modelo de blocos articulado: capuz, gola, cinto, sola de duas cores, cílios),
+  `interfaces.js` (notificação, painel, alerta, celular com foto, tela final), `rostos.js` (expressões e boca),
   `animacoes.js` (andar sem deslizar, sentar, abraço, gestos, IK de mãos e pés), `props.js` (objetos),
   `cenarios.js` (cenários, luzes, colisão), `camera.js` (diretor de câmera), `overlays.js` (legendas,
   indicadores, onomatopeias, ícones), `efeitos.js` (PUF, confete, lágrimas), `pos.js` (bloom, foco,
   cor, borrão de chicote), `main.js` (monta tudo e valida quadro a quadro).
 - `renderer/teste.html`: folha de personagens/expressões para conferir o visual.
 - Fontes (OFL, licenças em `renderer/fontes/`): Montserrat (legendas), Fredoka (números), Lilita One (onomatopeias).
+  O servidor do render manda `fontes/fontes.css` como `text/css` (antes ia como binário e o navegador caía
+  numa fonte com serifa sem avisar); se alguma fonte não carregar, o render para com erro.
 - `ANALISE_REFERENCIA.md`: a engenharia reversa do vídeo de referência.
