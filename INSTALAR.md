@@ -26,3 +26,14 @@ O que fica instalado:
    *"edita o vídeo video_bruto/meu_video.mp4 no estilo reels_vidro"*.
 3. O vídeo sai em `video_pronto/`. Não gostou de algo? É só pedir para ajustar
    ("segura esse plano mais um segundo", "troca essa palavra da legenda", "tira essa parte").
+
+## Histórias animadas 3D (Roblox Cinematic Stories)
+
+Opcional, só para gerar animação a partir de roteiro (precisa de Node.js 18+):
+
+```bash
+python3 -m roblox_cinematic_stories instalar    # three.js, Chromium sem tela (se faltar), edge-tts
+python3 -m roblox_cinematic_stories catalogo    # confere a instalação
+```
+
+Guia: [roblox_cinematic_stories/LEIA-ME.md](roblox_cinematic_stories/LEIA-ME.md).

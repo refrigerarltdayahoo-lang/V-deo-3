@@ -4,6 +4,10 @@ Edita vídeos que já existem: corta, junta, acelera, faz transições, coloca t
 legenda, música, narração, logo e efeitos sobre a filmagem. **Não gera animação.**
 Você descreve a edição em um `.json` (o "projeto") e o motor monta tudo com o ffmpeg.
 
+> Para **gerar** histórias animadas em 3D (personagens de blocos, cenários, câmera, números
+> flutuantes) a partir de um roteiro, use o módulo `roblox_cinematic_stories/`
+> ([guia](roblox_cinematic_stories/LEIA-ME.md)). Ele usa este motor na mixagem final.
+
 ## Instalação
 
 Tudo de uma vez: `./instalar.sh` (FFmpeg, Whisper, Remotion e modelos). Veja [INSTALAR.md](INSTALAR.md),

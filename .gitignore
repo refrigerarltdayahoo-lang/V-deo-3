@@ -15,3 +15,5 @@ materiais/
 remotion/node_modules/
 remotion/out/
 remotion/public/trabalhos/
+# Roblox Cinematic Stories (dependências do renderer; saídas ficam em saida/roblox/)
+roblox_cinematic_stories/renderer/node_modules/

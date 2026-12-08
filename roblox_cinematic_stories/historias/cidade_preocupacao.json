@@ -1,0 +1,1029 @@
+{
+ "nome": "cidade_preocupacao",
+ "titulo": "A cidade onde preocupação envelhece",
+ "_sobre": "História original de demonstração do formato Roblox Cinematic Stories. Cada ação, número e PUF é preso a uma palavra da narração.",
+ "narracao": {
+  "fonte": "edge",
+  "voz": "pt-BR-AntonioNeural",
+  "velocidade": "+14%"
+ },
+ "musica": {
+  "semente": 3
+ },
+ "palavras_chave": [
+  "preocupa",
+  "cinco",
+  "sessenta",
+  "bigode",
+  "riu",
+  "nove",
+  "emergencias"
+ ],
+ "elenco": {
+  "gerente": {
+   "nome": "Gerente",
+   "idade": "adulto",
+   "pele": "#c68c5a",
+   "cabelo": {
+    "estilo": "topete",
+    "cor": "#1d1410"
+   },
+   "roupa": {
+    "camisa": "#37474f",
+    "tipo": "terno",
+    "gravata": "#1565c0",
+    "calca": "#37474f",
+    "tipo_calca": "tecido",
+    "sapato": "#1b1b1b"
+   },
+   "acessorios": [
+    "cracha"
+   ],
+   "variantes": {
+    "velho": {
+     "idade": "idoso",
+     "cabelo": {
+      "estilo": "calvo",
+      "cor": "#dcdcdc"
+     },
+     "acessorios": [
+      "cracha",
+      "oculos:#2a2a2a"
+     ]
+    }
+   }
+  },
+  "palhaco": {
+   "nome": "Palhaço",
+   "idade": "crianca",
+   "pele": "#ffe0bd",
+   "cabelo": {
+    "estilo": "cacheado",
+    "cor": "#ff5722"
+   },
+   "roupa": {
+    "camisa": "#ffeb3b",
+    "tipo": "camiseta",
+    "estampa": "estrela",
+    "detalhe": "#e53935",
+    "calca": "#1e88e5",
+    "tipo_calca": "calca"
+   },
+   "acessorios": [
+    "nariz_palhaco",
+    "chapeu_festa:#e53935"
+   ]
+  },
+  "davi": {
+   "nome": "Davi",
+   "idade": "crianca",
+   "pele": "#f1c27d",
+   "cabelo": {
+    "estilo": "cacheado",
+    "cor": "#2b1a10"
+   },
+   "roupa": {
+    "camisa": "#ff8a1f",
+    "tipo": "camiseta",
+    "estampa": "raio",
+    "detalhe": "#ffe14d",
+    "calca": "#2e4a7a",
+    "tipo_calca": "bermuda"
+   },
+   "variantes": {
+    "bigode": {
+     "idade": "adolescente",
+     "acessorios": [
+      "bigode:#3a2416"
+     ]
+    }
+   }
+  },
+  "pai": {
+   "nome": "Marcos",
+   "idade": "adulto",
+   "pele": "#e0a878",
+   "cabelo": {
+    "estilo": "curto",
+    "cor": "#1d1410"
+   },
+   "roupa": {
+    "camisa": "#3d7be0",
+    "tipo": "camisa",
+    "calca": "#3a3a44",
+    "tipo_calca": "tecido"
+   },
+   "variantes": {
+    "velho": {
+     "idade": "idoso",
+     "cabelo": {
+      "estilo": "calvo",
+      "cor": "#e8e8e8"
+     }
+    }
+   }
+  }
+ },
+ "indicadores": {
+  "gerente": {
+   "tipo": "idade",
+   "inicial": 22
+  },
+  "palhaco": {
+   "tipo": "idade",
+   "inicial": 80
+  },
+  "davi": {
+   "tipo": "idade",
+   "inicial": 9
+  },
+  "pai": {
+   "tipo": "idade",
+   "inicial": 35
+  }
+ },
+ "cenas": {
+  "rua": {
+   "cenario": "rua",
+   "hora": "dia",
+   "atores": {
+    "gerente": {
+     "inicio": {
+      "pos": [
+       -4.4,
+       -4.6
+      ],
+      "yaw": 90
+     }
+    }
+   },
+   "objetos": [
+    {
+     "id": "cel",
+     "tipo": "celular",
+     "pos": [
+      -4.4,
+      -4.2
+     ]
+    }
+   ]
+  },
+  "praca": {
+   "cenario": "parque",
+   "hora": "dia",
+   "atores": {
+    "palhaco": {
+     "inicio": {
+      "marca": "fonte_frente"
+     }
+    }
+   },
+   "objetos": [
+    {
+     "id": "baloes",
+     "tipo": "baloes",
+     "pos": [
+      1.5,
+      4.3
+     ]
+    }
+   ]
+  },
+  "cozinha": {
+   "cenario": "casa",
+   "hora": "dia",
+   "atores": {
+    "pai": {
+     "inicio": {
+      "assento": "cadeira"
+     }
+    },
+    "davi": {
+     "inicio": {
+      "pos": [
+       -1.8,
+       1.5
+      ],
+      "yaw": 120
+     }
+    }
+   },
+   "objetos": [
+    {
+     "id": "contas",
+     "tipo": "pilha_contas",
+     "sobre": "mesa",
+     "dx": -0.35,
+     "dz": -0.15
+    },
+    {
+     "id": "conta",
+     "tipo": "envelope",
+     "sobre": "mesa",
+     "dx": 0.15,
+     "dz": -0.3
+    }
+   ]
+  },
+  "quarto_noite": {
+   "cenario": "quarto",
+   "hora": "noite",
+   "atores": {
+    "davi": {
+     "inicio": {
+      "assento": "cama"
+     }
+    }
+   }
+  },
+  "sala": {
+   "cenario": "casa",
+   "hora": "tarde",
+   "atores": {
+    "pai": {
+     "inicio": {
+      "assento": "sofa"
+     }
+    },
+    "davi": {
+     "inicio": {
+      "pos": [
+       -1.35,
+       -2.5
+      ],
+      "yaw": -115
+     }
+    }
+   }
+  },
+  "quarto": {
+   "cenario": "quarto",
+   "hora": "dia",
+   "atores": {
+    "davi": {
+     "inicio": {
+      "pos": [
+       -0.6,
+       -3.0
+      ],
+      "yaw": -135
+     }
+    }
+   },
+   "objetos": [
+    {
+     "id": "bigode",
+     "tipo": "bigode_falso",
+     "dentro": "criado_mudo"
+    }
+   ]
+  }
+ },
+ "trechos": [
+  {
+   "cena": "rua",
+   "emocao": "gancho",
+   "foco": [
+    "gerente"
+   ],
+   "texto": "Nessa cidade, a sua idade não depende de quando você nasceu.",
+   "acoes": [
+    {
+     "quem": "gerente",
+     "tipo": "segurar",
+     "objeto": "cel",
+     "em": -1
+    },
+    {
+     "quem": "gerente",
+     "tipo": "andar",
+     "para": [
+      -0.8,
+      -4.6
+     ],
+     "em": -0.2
+    },
+    {
+     "quem": "gerente",
+     "tipo": "ler",
+     "em": 0,
+     "ate": "fim"
+    }
+   ],
+   "expressoes": {
+    "gerente": "preocupado"
+   },
+   "indicadores": [
+    {
+     "quem": "gerente",
+     "valor": 70,
+     "em": "idade",
+     "ate": "nasceu"
+    }
+   ],
+   "transformar": [
+    {
+     "quem": "gerente",
+     "para": "velho",
+     "em": "nasceu"
+    }
+   ]
+  },
+  {
+   "emocao": "misterio",
+   "foco": [
+    "gerente"
+   ],
+   "texto": "Depende de quanto você se *preocupa*.",
+   "acoes": [
+    {
+     "quem": "gerente",
+     "tipo": "olhar",
+     "alvo": "camera",
+     "em": "inicio",
+     "ate": "fim"
+    },
+    {
+     "quem": "gerente",
+     "tipo": "cansado",
+     "em": "quanto",
+     "ate": "fim"
+    }
+   ],
+   "expressoes": {
+    "gerente": "cansado"
+   },
+   "efeitos": [
+    {
+     "tipo": "suor",
+     "quem": "gerente",
+     "em": "preocupa"
+    }
+   ]
+  },
+  {
+   "cena": "praca",
+   "emocao": "humor",
+   "foco": [
+    "palhaco"
+   ],
+   "texto": "O palhaço da praça tem oitenta anos e nunca se preocupou na vida. Por isso, tem *cinco*.",
+   "acoes": [
+    {
+     "quem": "palhaco",
+     "tipo": "dancar",
+     "em": "palhaco",
+     "ate": "isso"
+    },
+    {
+     "quem": "palhaco",
+     "tipo": "comemorar",
+     "em": "cinco",
+     "dur": 1.6
+    }
+   ],
+   "expressoes": {
+    "palhaco": "rindo"
+   },
+   "indicadores": [
+    {
+     "quem": "palhaco",
+     "valor": 5,
+     "em": "cinco",
+     "dur": 0.7
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "brilhos",
+     "quem": "palhaco",
+     "em": "cinco"
+    }
+   ]
+  },
+  {
+   "cena": "cozinha",
+   "emocao": "apresentacao",
+   "foco": [
+    "davi"
+   ],
+   "texto": "O Davi tem nove anos de verdade. O problema era o pai dele.",
+   "acoes": [
+    {
+     "quem": "davi",
+     "tipo": "andar",
+     "para": "lado_mesa",
+     "em": "inicio"
+    },
+    {
+     "quem": "davi",
+     "tipo": "olhar",
+     "alvo": "pai",
+     "em": "problema",
+     "ate": 40
+    },
+    {
+     "quem": "pai",
+     "tipo": "ler",
+     "em": "problema",
+     "ate": "fim"
+    }
+   ],
+   "expressoes": {
+    "davi": "feliz",
+    "pai": "preocupado"
+   },
+   "planos": [
+    {
+     "tipo": "corpo",
+     "mov": "seguir",
+     "sujeitos": [
+      "davi"
+     ]
+    },
+    {
+     "em": "problema",
+     "tipo": "medio",
+     "mov": "push",
+     "sujeitos": [
+      "pai"
+     ]
+    }
+   ]
+  },
+  {
+   "emocao": "preocupacao",
+   "foco": [
+    "pai"
+   ],
+   "texto": "Cada conta que chegava deixava ele mais velho. Luz, mais um. Aluguel, mais três.",
+   "acoes": [
+    {
+     "quem": "pai",
+     "tipo": "pegar",
+     "objeto": "conta",
+     "em": "cada",
+     "ate": 60
+    },
+    {
+     "quem": "pai",
+     "tipo": "ler",
+     "em": "chegava",
+     "ate": "fim"
+    }
+   ],
+   "expressoes": {
+    "pai": "preocupado",
+    "davi": "preocupado"
+   },
+   "indicadores": [
+    {
+     "quem": "pai",
+     "valor": 36,
+     "em": "mais um",
+     "dur": 0.35
+    },
+    {
+     "quem": "pai",
+     "valor": 39,
+     "em": "mais tres",
+     "dur": 0.6
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "suor",
+     "quem": "pai",
+     "em": "aluguel"
+    }
+   ]
+  },
+  {
+   "emocao": "reviravolta",
+   "foco": [
+    "pai"
+   ],
+   "impacto": "mais dez",
+   "texto": "Hora extra no sábado? Mais dez!",
+   "acoes": [
+    {
+     "quem": "pai",
+     "tipo": "facepalm",
+     "em": "mais",
+     "dur": 1.6
+    }
+   ],
+   "expressoes": {
+    "pai": "chocado"
+   },
+   "indicadores": [
+    {
+     "quem": "pai",
+     "valor": 49,
+     "em": "mais dez",
+     "dur": 0.8
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "exclamacao",
+     "quem": "pai",
+     "em": "hora"
+    }
+   ]
+  },
+  {
+   "emocao": "surpresa",
+   "foco": [
+    "pai",
+    "davi"
+   ],
+   "texto": "Em um mês, o pai do Davi já tinha *sessenta*.",
+   "acoes": [
+    {
+     "quem": "davi",
+     "tipo": "surpreso",
+     "em": {
+      "palavra": "sessenta",
+      "mais": 0.25
+     },
+     "dur": 1.4
+    }
+   ],
+   "expressoes": {
+    "pai": "cansado",
+    "davi": "chocado"
+   },
+   "indicadores": [
+    {
+     "quem": "pai",
+     "valor": 60,
+     "em": "tinha",
+     "ate": "sessenta"
+    }
+   ],
+   "transformar": [
+    {
+     "quem": "pai",
+     "para": "velho",
+     "em": "sessenta"
+    }
+   ]
+  },
+  {
+   "cena": "quarto_noite",
+   "emocao": "misterio",
+   "foco": [
+    "davi"
+   ],
+   "passagem_de_tempo": true,
+   "texto": "Naquela noite, o Davi pensou: se preocupação envelhece, alguém precisa fazer o pai *rir*.",
+   "acoes": [
+    {
+     "quem": "davi",
+     "tipo": "pensar",
+     "em": "pensou",
+     "ate": "precisa"
+    },
+    {
+     "quem": "davi",
+     "tipo": "levantar",
+     "em": "fazer"
+    },
+    {
+     "quem": "davi",
+     "tipo": "comemorar",
+     "em": "rir",
+     "dur": 1.0
+    }
+   ],
+   "expressoes": {
+    "davi": "pensativo"
+   },
+   "efeitos": [
+    {
+     "tipo": "lampada",
+     "quem": "davi",
+     "em": "rir"
+    }
+   ]
+  },
+  {
+   "cena": "sala",
+   "emocao": "humor",
+   "foco": [
+    "davi",
+    "pai"
+   ],
+   "texto": "Primeiro, a piada do pavê. O pai nem piscou.",
+   "acoes": [
+    {
+     "quem": "davi",
+     "tipo": "falar_gestos",
+     "em": "piada",
+     "ate": "nem"
+    },
+    {
+     "quem": "pai",
+     "tipo": "olhar",
+     "alvo": "davi",
+     "em": -0.5,
+     "ate": 30
+    },
+    {
+     "quem": "davi",
+     "tipo": "olhar",
+     "alvo": "pai",
+     "em": -0.5,
+     "ate": 30
+    }
+   ],
+   "expressoes": {
+    "davi": "alegre",
+    "pai": "cansado"
+   }
+  },
+  {
+   "emocao": "humor",
+   "foco": [
+    "davi"
+   ],
+   "texto": "Depois, a careta mais feia do mundo. Nada.",
+   "acoes": [
+    {
+     "quem": "davi",
+     "tipo": "careta",
+     "em": "careta",
+     "ate": "nada"
+    },
+    {
+     "quem": "davi",
+     "tipo": "expressao",
+     "valor": "careta",
+     "em": "careta",
+     "ate": "nada"
+    }
+   ],
+   "expressoes": {
+    "pai": "cansado"
+   },
+   "planos": [
+    {
+     "tipo": "medio",
+     "mov": "push",
+     "sujeitos": [
+      "davi"
+     ]
+    },
+    {
+     "em": "careta",
+     "tipo": "close",
+     "mov": "zoom_rapido",
+     "sujeitos": [
+      "davi"
+     ]
+    },
+    {
+     "em": "nada",
+     "tipo": "close",
+     "mov": "fixo",
+     "sujeitos": [
+      "pai"
+     ]
+    }
+   ]
+  },
+  {
+   "emocao": "medo",
+   "foco": [
+    "davi",
+    "pai"
+   ],
+   "texto": "Aí ele fingiu um tombo, e o pai, de susto, foi pra *sessenta e cinco*.",
+   "acoes": [
+    {
+     "quem": "davi",
+     "tipo": "cair_sentado",
+     "em": "tombo"
+    },
+    {
+     "quem": "pai",
+     "tipo": "assustado",
+     "em": "susto",
+     "dur": 1.3
+    }
+   ],
+   "expressoes": {
+    "pai": "assustado"
+   },
+   "indicadores": [
+    {
+     "quem": "pai",
+     "valor": 65,
+     "em": "sessenta",
+     "dur": 0.6
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "exclamacao",
+     "quem": "pai",
+     "em": "susto"
+    }
+   ]
+  },
+  {
+   "emocao": "tristeza",
+   "foco": [
+    "davi"
+   ],
+   "texto": "De tanto se preocupar com o pai, o Davi sentiu o próprio número subir.",
+   "acoes": [
+    {
+     "quem": "davi",
+     "tipo": "levantar",
+     "em": "tanto"
+    },
+    {
+     "quem": "davi",
+     "tipo": "triste",
+     "em": "sentiu",
+     "ate": "fim"
+    }
+   ],
+   "expressoes": {
+    "davi": "preocupado",
+    "pai": "preocupado"
+   },
+   "indicadores": [
+    {
+     "quem": "davi",
+     "valor": 19,
+     "em": "sentiu",
+     "ate": {
+      "palavra": "subir",
+      "ponto": "fim"
+     }
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "suor",
+     "quem": "davi",
+     "em": "proprio"
+    }
+   ]
+  },
+  {
+   "emocao": "surpresa",
+   "foco": [
+    "davi"
+   ],
+   "texto": "Dezenove anos. Com *bigode*.",
+   "transformar": [
+    {
+     "quem": "davi",
+     "para": "bigode",
+     "em": "bigode"
+    }
+   ],
+   "expressoes": {
+    "davi": "surpreso"
+   }
+  },
+  {
+   "emocao": "reviravolta",
+   "foco": [
+    "pai",
+    "davi"
+   ],
+   "impacto": "riu",
+   "texto": "Quando o pai viu o filho de nove anos com bigode de tio, ele *riu*.",
+   "acoes": [
+    {
+     "quem": "pai",
+     "tipo": "surpreso",
+     "em": "viu",
+     "dur": 1.0
+    },
+    {
+     "quem": "pai",
+     "tipo": "expressao",
+     "valor": "rindo",
+     "em": "riu",
+     "dur": 7
+    },
+    {
+     "quem": "pai",
+     "tipo": "rir",
+     "em": "riu",
+     "dur": 5
+    }
+   ],
+   "expressoes": {
+    "davi": "envergonhado"
+   }
+  },
+  {
+   "emocao": "alegria",
+   "foco": [
+    "pai"
+   ],
+   "texto": "Riu tanto que foi voltando: cinquenta, quarenta, trinta e cinco!",
+   "indicadores": [
+    {
+     "quem": "pai",
+     "valor": 50,
+     "em": "cinquenta",
+     "dur": 0.35
+    },
+    {
+     "quem": "pai",
+     "valor": 40,
+     "em": "quarenta",
+     "dur": 0.35
+    },
+    {
+     "quem": "pai",
+     "valor": 35,
+     "em": "trinta",
+     "dur": 0.5
+    }
+   ],
+   "transformar": [
+    {
+     "quem": "pai",
+     "para": "base",
+     "em": "trinta"
+    }
+   ],
+   "expressoes": {
+    "davi": "feliz"
+   }
+  },
+  {
+   "emocao": "emocao",
+   "foco": [
+    "davi",
+    "pai"
+   ],
+   "texto": "E o Davi, vendo o pai rir, voltou pros nove. Os dois se *abraçaram*.",
+   "acoes": [
+    {
+     "quem": "pai",
+     "tipo": "levantar",
+     "em": "inicio"
+    },
+    {
+     "quem": "pai",
+     "tipo": "andar",
+     "para": "davi",
+     "distancia": 0.55,
+     "em": "vendo"
+    },
+    {
+     "quem": "davi",
+     "tipo": "rir",
+     "em": "vendo",
+     "dur": 1.6
+    },
+    {
+     "quem": "davi",
+     "tipo": "abracar",
+     "com": "pai",
+     "em": "abracaram",
+     "dur": 4.5
+    },
+    {
+     "quem": "pai",
+     "tipo": "abracar",
+     "com": "davi",
+     "em": "abracaram",
+     "dur": 4.5
+    }
+   ],
+   "expressoes": {
+    "davi": "alegre",
+    "pai": "feliz"
+   },
+   "indicadores": [
+    {
+     "quem": "davi",
+     "valor": 9,
+     "em": "voltou",
+     "ate": "nove"
+    }
+   ],
+   "transformar": [
+    {
+     "quem": "davi",
+     "para": "base",
+     "em": "nove"
+    }
+   ]
+  },
+  {
+   "emocao": "conclusao",
+   "foco": [
+    "davi",
+    "pai"
+   ],
+   "texto": "Agora, nessa casa, sábado é proibido se preocupar.",
+   "expressoes": {
+    "davi": "feliz",
+    "pai": "feliz"
+   },
+   "efeitos": [
+    {
+     "tipo": "coracoes",
+     "quem": "pai",
+     "em": "casa"
+    }
+   ]
+  },
+  {
+   "cena": "quarto",
+   "emocao": "humor",
+   "foco": [
+    "davi"
+   ],
+   "texto": "Mas, por via das dúvidas, o Davi guarda um bigode falso na gaveta. Pra *emergências*.",
+   "acoes": [
+    {
+     "quem": "davi",
+     "tipo": "abrir",
+     "objeto": "criado_mudo",
+     "em": "davi"
+    },
+    {
+     "quem": "davi",
+     "tipo": "pegar",
+     "objeto": "bigode",
+     "em": "bigode"
+    },
+    {
+     "quem": "davi",
+     "tipo": "virar",
+     "para": 0,
+     "em": "falso"
+    },
+    {
+     "quem": "davi",
+     "tipo": "mostrar",
+     "em": "falso",
+     "dur": 5
+    },
+    {
+     "quem": "davi",
+     "tipo": "olhar",
+     "alvo": "camera",
+     "em": "pra",
+     "dur": 3
+    },
+    {
+     "quem": "davi",
+     "tipo": "expressao",
+     "valor": "piscando",
+     "em": "emergencias",
+     "dur": 2
+    }
+   ],
+   "expressoes": {
+    "davi": "esperto"
+   },
+   "planos": [
+    {
+     "tipo": "medio",
+     "mov": "push",
+     "sujeitos": [
+      "davi"
+     ]
+    },
+    {
+     "em": "bigode",
+     "tipo": "plongee",
+     "mov": "push",
+     "sujeitos": [
+      "davi"
+     ]
+    },
+    {
+     "em": "gaveta",
+     "tipo": "close",
+     "mov": "push",
+     "sujeitos": [
+      "davi"
+     ],
+     "angulo": 0
+    }
+   ],
+   "efeitos": [
+    {
+     "tipo": "brilhos",
+     "quem": "davi",
+     "em": "emergencias"
+    }
+   ]
+  }
+ ]
+}

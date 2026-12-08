@@ -1,0 +1,9 @@
+{
+  "name": "roblox-cinematic-stories-renderer",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Renderer 3D (Three.js + Chromium headless) do módulo Roblox Cinematic Stories",
+  "dependencies": {
+    "three": "0.170.0"
+  }
+}

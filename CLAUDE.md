@@ -28,3 +28,9 @@
 - Música de fundo: `"audios": [{"trilha": {"clima": "leve"}, "volume": 0.2}]` (composta pelo motor, sem
   serviço pago; abaixa sozinha com a voz). Mudou só áudio/música? `renderizar ... --so-audio` (não refaz a imagem).
 - Testes: `python3 -m unittest discover -s tests`.
+- Histórias animadas 3D de blocos ("Roblox Cinematic Stories", formato próprio, sem Zé/Nico): módulo
+  `roblox_cinematic_stories/` (guia em `roblox_cinematic_stories/LEIA-ME.md`). Roteiro em
+  `roblox_cinematic_stories/historias/<nome>.json` (exemplo: `cidade_preocupacao.json`; rascunho com
+  `gerar-historia --familia cidade_regra --semente N`). Ordem: `storyboard` → `quadros` (olhe a folha e os
+  quadro_*.json) → `renderizar` → `conferir`. Prenda tudo a palavras do texto; troca de aparência só com
+  `transformar` (PUF). Saída em `video_pronto/<nome>.mp4`; render de 80 s leva ~20 min com 3 workers.

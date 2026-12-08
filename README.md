@@ -23,3 +23,9 @@ python3 -m motor_edicao renderizar projetos/resumo_portas_1e2.json
 ```
 
 Guia completo em [MOTOR_EDICAO.md](MOTOR_EDICAO.md).
+
+## Roblox Cinematic Stories
+
+`roblox_cinematic_stories/` gera histórias animadas em 3D de blocos (personagens originais) a partir de um
+roteiro: narração, cenários, câmera de cinema, números flutuantes, legendas, trilha e efeitos, em MP4
+1080x1920. Guia: [roblox_cinematic_stories/LEIA-ME.md](roblox_cinematic_stories/LEIA-ME.md).
