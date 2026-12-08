@@ -1409,12 +1409,12 @@
     "lucas"
    ],
    "texto": "QUEEEEE?!",
-   "pronuncia": "Quê?!",
+   "pronuncia": "Quéééé?!",
    "alongar": [
     {
-     "palavra": "Quê",
-     "fator": 3.0,
-     "inicio": 0.3
+     "palavra": "Quéééé",
+     "fator": 2.9438,
+     "inicio": 0.45
     }
    ],
    "acoes": [

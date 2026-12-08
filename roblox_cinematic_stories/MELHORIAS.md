@@ -40,3 +40,5 @@ melhoria vai no motor, para valer em todas as histórias, e é conferida nos qua
   abrir um pouco o quadro quando não há altura livre.
 - Vozes: a ElevenLabs estava sem créditos; com créditos, testar vozes mais expressivas para os gritos.
 - Render a 60 fps leva o dobro: reaproveitar quadros parados ajudaria mais aqui.
+- Ouvir cada fala curta com o Whisper já no `storyboard` (o "QUEEEEE?!" saía como "Ué" e só a transcrição
+  do vídeo final mostrou; a correção foi `pronuncia` "Quéééé?!" e alongar a partir de 45% da palavra).
