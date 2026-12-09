@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Envios clientes BH</title>
+<meta name="claude:search" content="Lista de envio para prospectar clientes de sites: um cartão por empresa sem site, com nota no Google, bairro, telefone e um botão grande que abre o WhatsApp com a mensagem pronta. Filtros por prioridade, ramo e situação, contador de envios do dia e marcação de quem respondeu ou fechou. Funciona como um pequeno CRM de vendas pelo celular.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work tool used on the phone between other tasks: quick, clear, nothing to read twice
+   IDEA a salesperson's call sheet: one card per business, the send button big and green
+   PICTURE the list itself, opened on the high-priority businesses still to contact
+   COLOUR white ground, ink #101418, warm yellow slab behind today's count only, WhatsApp green on send buttons, slate secondary
+   TYPE Manrope 800 for names and counts + Manrope
+   LAYOUT sticky header with today's meter and totals; filter rows; cards in 1 column on phone, 2 at 760px, 3 at 1180px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--soft:light-dark(#5b6570,#9aa5b1);--line:light-dark(#e2e6ea,#28313b);--card:light-dark(#ffffff,#161c23);--panel:light-dark(#f3f5f7,#141a20);--chip:light-dark(#ffffff,#1b222a);--wa:#128c4a;--wa-ink:#ffffff;--alta:#14864a;--media:#b77f00;--baixa:#6f7983;--resp:light-dark(#fff3c4,#3a3010);--fech:light-dark(#d8f3e3,#10301e)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #2f6fdf;outline-offset:2px}
+header{position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:1px solid var(--line);padding:12px max(4vw,16px) 12px}
+.hrow{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px}
+h1{font-size:clamp(20px,3vw,26px);font-weight:800;line-height:1.1;letter-spacing:-.02em;margin:0;margin-right:auto}
+.today{display:flex;align-items:center;gap:10px;background:#ffd84a;color:#101418;border-radius:12px;padding:6px 12px}
+.today b{font-size:22px;font-weight:800;white-space:nowrap}
+.today small{font-size:13px;font-weight:600;line-height:1.2}
+.meter{width:72px;height:8px;border-radius:4px;background:rgba(0,0,0,.15);overflow:hidden}
+.meter i{display:block;height:100%;background:#101418;width:0}
+.totals{display:flex;gap:18px;font-size:14px;color:var(--soft)}
+.totals b{color:var(--ink);font-size:17px;font-weight:800;margin-right:4px}
+.aviso{max-width:1240px;margin:10px auto 0;background:var(--resp);border-radius:10px;padding:8px 12px;font-size:14px;font-weight:600}
+main{max-width:1240px;margin:0 auto;padding:16px max(4vw,16px) 64px}
+.how{color:var(--soft);font-size:15px;margin:0 0 14px;max-width:62em}
+.filters{display:grid;gap:10px;margin-bottom:14px}
+.frow{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:thin}
+.frow .lbl{flex:none;align-self:center;font-size:13px;font-weight:700;color:var(--soft);width:76px}
+.f{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--chip);cursor:pointer;font-size:14px;font-weight:600;white-space:nowrap}
+.f.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.search{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#q{flex:1 1 220px;min-height:44px;font:16px Manrope,system-ui,sans-serif;color:var(--ink);background:var(--chip);border:1.5px solid var(--line);border-radius:10px;padding:0 14px}
+#count{font-size:14px;font-weight:700;color:var(--soft);white-space:nowrap}
+#note{font-size:13px;color:var(--soft)}
+#list{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+@media(min-width:760px){#list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1180px){#list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.card.s-respondeu{background:var(--resp)}
+.card.s-fechou{background:var(--fech)}
+.card.s-naoquer{opacity:.6}
+.top{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pri{font-size:12px;font-weight:800;color:#fff;border-radius:6px;padding:2px 8px}
+.p-Alta{background:var(--alta)}
+.p-Média{background:var(--media)}
+.p-Baixa{background:var(--baixa)}
+.tag{font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:6px;padding:1px 8px;color:var(--soft)}
+.card h3{font-size:19px;font-weight:800;line-height:1.2;letter-spacing:-.01em;margin:4px 0 0}
+.meta{margin:0;font-size:15px}
+.star{font-weight:800;white-space:nowrap}
+.soft{color:var(--soft)}
+.obs{margin:0;font-size:14px;font-weight:600;color:var(--alta)}
+.tel{margin:2px 0 4px;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+.send{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:12px;background:var(--wa);color:var(--wa-ink);text-decoration:none;font-weight:800;font-size:17px}
+.send svg{width:22px;height:22px;flex:none}
+.send:active{filter:brightness(.92)}
+.s-enviado .send,.s-respondeu .send,.s-fechou .send,.s-naoquer .send{background:transparent;color:var(--wa);border:2px solid var(--wa);min-height:46px;font-size:15px}
+details{font-size:14px}
+summary{cursor:pointer;color:var(--soft);font-weight:700;padding:6px 0;min-height:32px}
+.msg{margin:4px 0 8px;padding:10px 12px;background:var(--panel);border-radius:10px;line-height:1.45}
+.copy{min-height:40px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--chip);cursor:pointer;font-weight:700;font-size:14px}
+.sts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:4px}
+.sts button{min-height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--chip);cursor:pointer;font-size:13px;font-weight:700;padding:0 4px}
+.sts button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;margin-top:2px}
+.foot a{font-weight:600;padding:6px 0}
+.foot span{padding:6px 0}
+.empty{color:var(--soft);padding:24px 0}
+@media(max-width:600px){.totals{gap:14px}.frow .lbl{width:auto}.today b{font-size:20px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <h1>Clientes sem site · BH</h1>
+    <div class="today" title="Envios de hoje"><b><span id="kHoje">0</span> de 20</b><small>enviados<br>hoje</small><div class="meter"><i id="meter"></i></div></div>
+    <div class="totals"><span><b id="kEnv">0</b>de <span id="kTot">157</span> chamados</span><span><b id="kResp">0</b>responderam</span><span><b id="kFech">0</b>fecharam</span></div>
+  </div>
+  <p class="aviso" id="aviso" hidden>Você já mandou 20 hoje. Pare por aqui e continue amanhã, para o WhatsApp não bloquear seu número.</p>
+</header>
+<main>
+  <p class="how">Toque em <b>Enviar no WhatsApp</b>: a conversa abre com a mensagem pronta e é só apertar enviar. A empresa fica marcada como enviada. Quando ela responder, marque aqui.</p>
+  <div class="filters">
+    <div class="frow" role="group" aria-label="Prioridade"><span class="lbl">Prioridade</span>
+      <button type="button" class="f" data-f="pri" data-v="Alta">Alta</button>
+      <button type="button" class="f" data-f="pri" data-v="Média">Média</button>
+      <button type="button" class="f" data-f="pri" data-v="Baixa">Baixa</button>
+      <button type="button" class="f" data-f="pri" data-v="">Todas</button>
+    </div>
+    <div class="frow" role="group" aria-label="Situação"><span class="lbl">Mostrar</span>
+      <button type="button" class="f" data-f="st" data-v="aenviar">A enviar</button>
+      <button type="button" class="f" data-f="st" data-v="enviados">Já enviados</button>
+      <button type="button" class="f" data-f="st" data-v="respondeu">Responderam</button>
+      <button type="button" class="f" data-f="st" data-v="">Todas</button>
+    </div>
+    <div class="frow" role="group" aria-label="Ramo" id="ramos"><span class="lbl">Ramo</span></div>
+    <div class="search"><input id="q" type="search" placeholder="Buscar empresa ou bairro" autocomplete="off"><span id="count"></span><span id="note"></span></div>
+  </div>
+  <div id="list"><p class="empty">Carregando a lista…</p></div>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const hoje=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const LIM=20;
+const STS=[['enviado','Enviado'],['respondeu','Respondeu'],['fechou','Fechou'],['naoquer','Não quer']];
+const ICON='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>';
+function load(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+const F=Object.assign({pri:'Alta',st:'aenviar',ramo:'',q:''},load('envios-filtros')||{});
+let L=[],ST=load('envios-status')||{},col=null;
+const note=t=>{$('#note').textContent=t};
+
+function card(x){
+  const st=ST[x.p]||{},s=st.s||'novo';
+  const tel=/^\d+$/.test(x.t)?x.t:'';
+  const wa='https://wa.me/'+tel+'?text='+encodeURIComponent(x.m);
+  const nota=x.no?`<span class="star">★ ${esc(Number(x.no).toFixed(1).replace('.',','))}</span> <span class="soft">(${esc(Number(x.av).toLocaleString('pt-BR'))} avaliações)</span>`:'<span class="soft">Ainda sem avaliações</span>';
+  return `<article class="card s-${s}">
+<div class="top"><span class="pri p-${esc(x.pr)}">${esc(x.pr)}</span><span class="tag">${esc(x.si)}</span></div>
+<h3>${esc(x.n)}</h3>
+<p class="meta">${esc(x.r)} · ${esc(x.b)}</p>
+<p class="meta">${nota}</p>
+${x.o?`<p class="obs">${esc(x.o)}</p>`:''}
+<p class="tel">${esc(x.tf)} <span class="soft">· ${x.k?'celular':'fixo, pode não ter WhatsApp'}</span></p>
+<a class="send" href="${esc(wa)}" target="_blank" rel="noopener" data-send="${esc(x.p)}">${ICON}<span>${s==='novo'?'Enviar no WhatsApp':'Abrir a conversa de novo'}</span></a>
+<details><summary>Ver mensagem</summary><p class="msg">${esc(x.m)}</p><button type="button" class="copy" data-copy="${esc(x.p)}">Copiar mensagem</button></details>
+<div class="sts" role="group" aria-label="Situação">${STS.map(([k,l])=>`<button type="button" data-st="${k}" data-p="${esc(x.p)}" class="${s===k?'on':''}" aria-pressed="${s===k}">${l}</button>`).join('')}</div>
+<div class="foot"><a href="https://www.google.com/maps/place/?q=place_id:${esc(encodeURIComponent(x.p))}" target="_blank" rel="noopener">Ver no Google Maps</a>${st.d0?`<span class="soft">Chamado em ${esc(st.d0.slice(8,10)+'/'+st.d0.slice(5,7))}</span>`:''}</div>
+</article>`;
+}
+
+function render(){
+  const t=hoje(),vals=Object.values(ST);
+  const hj=vals.filter(v=>v.d0===t).length;
+  $('#kHoje').textContent=hj;
+  $('#kEnv').textContent=vals.length;
+  $('#kTot').textContent=L.length;
+  $('#kResp').textContent=vals.filter(v=>v.s==='respondeu'||v.s==='fechou').length;
+  $('#kFech').textContent=vals.filter(v=>v.s==='fechou').length;
+  $('#meter').style.width=Math.min(100,hj/LIM*100)+'%';
+  $('#aviso').hidden=hj<LIM;
+  const q=F.q.trim().toLowerCase();
+  const vis=L.filter(x=>{
+    const s=(ST[x.p]||{}).s||'novo';
+    if(F.pri&&x.pr!==F.pri)return false;
+    if(F.ramo&&x.r!==F.ramo)return false;
+    if(F.st==='aenviar'&&s!=='novo')return false;
+    if(F.st==='enviados'&&s==='novo')return false;
+    if(F.st==='respondeu'&&s!=='respondeu'&&s!=='fechou')return false;
+    if(q&&!(x.n+' '+x.b+' '+x.r).toLowerCase().includes(q))return false;
+    return true});
+  $('#count').textContent=vis.length+(vis.length===1?' empresa':' empresas');
+  $('#list').innerHTML=vis.length?vis.map(card).join(''):'<p class="empty">Nenhuma empresa com esses filtros. Troque a prioridade ou o que mostrar.</p>';
+  for(const b of document.querySelectorAll('[data-f]')){const on=F[b.dataset.f]===b.dataset.v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))}
+  save('envios-filtros',F);
+}
+
+function setStatus(p,s,later){
+  const cur=ST[p];
+  if(s==='novo'){delete ST[p];if(col)col.doc(p).delete().catch(()=>note('Não salvou. Tente de novo.'))}
+  else{const v={p,s,d0:(cur&&cur.d0)||hoje(),ts:Date.now()};ST[p]=v;if(col)col.doc(p).set(v).catch(()=>note('Não salvou. Tente de novo.'))}
+  save('envios-status',ST);
+  if(later)setTimeout(render,400);else render();
+}
+
+$('#list').addEventListener('click',e=>{
+  const send=e.target.closest('[data-send]');
+  if(send){const p=send.dataset.send;if(!ST[p])setStatus(p,'enviado',true);return}
+  const b=e.target.closest('[data-st]');
+  if(b){const p=b.dataset.p,k=b.dataset.st;setStatus(p,(ST[p]&&ST[p].s===k)?'novo':k);return}
+  const c=e.target.closest('[data-copy]');
+  if(c){const x=L.find(y=>y.p===c.dataset.copy);if(!x)return;
+    Promise.resolve().then(()=>navigator.clipboard.writeText(x.m)).then(()=>{c.textContent='Copiado!'},()=>{c.textContent='Não deu para copiar: segure o texto acima'})}
+});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-f]');if(!b)return;
+  F[b.dataset.f]=b.dataset.v;render();
+});
+$('#q').value=F.q;
+$('#q').addEventListener('input',e=>{F.q=e.target.value;render()});
+
+fetch('leads_bh.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
+  L=Array.isArray(d)?d:[];
+  const ramos=[...new Set(L.map(x=>x.r))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+  const box=$('#ramos');
+  const mk=(v,t)=>{const b=document.createElement('button');b.type='button';b.className='f';b.dataset.f='ramo';b.dataset.v=v;b.textContent=t;box.appendChild(b)};
+  mk('','Todos');ramos.forEach(r=>mk(r,r));
+  if(F.ramo&&!ramos.includes(F.ramo))F.ramo='';
+  render();
+}).catch(()=>{$('#list').innerHTML='<p class="empty">Não consegui carregar a lista de empresas. Recarregue a página.</p>'});
+
+(async()=>{
+  try{
+    if(!window.claude||typeof window.claude.use!=='function')return;
+    const db=await window.claude.use('db');
+    if(!db){note('Salvando só neste aparelho.');return}
+    col=db.collection('status');
+    let ok=false;
+    const tm=setTimeout(()=>{if(!ok)note('Sem conexão: salvando só neste aparelho.')},10000);
+    col.onSnapshot(snap=>{
+      ok=true;clearTimeout(tm);
+      if(snap.metadata&&snap.metadata.fromCache&&!snap.docs.length)return;
+      const n={};
+      for(const d of snap.docs){const x=d.data();const id=(x&&x.p)||d.id;if(id&&x&&x.s)n[id]=Object.assign({},x)}
+      ST=n;save('envios-status',ST);note('');render();
+    },()=>{ok=true;clearTimeout(tm);note('Sem conexão: salvando só neste aparelho.')});
+  }catch(e){note('Salvando só neste aparelho.')}
+})();
+}
+</script>
+</body>
+</html>

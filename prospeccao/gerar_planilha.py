@@ -61,7 +61,7 @@ for nome, ramo, bairro, tel, nota, aval, sit, pid, obs in L:
         tel=fmt_tel(d), tipo='Celular' if cel else 'Fixo (ligar ou tentar WhatsApp)',
         nota=nota, aval=aval, sit=SIT[sit][0], msg=msg,
         wa='https://wa.me/' + d + '?text=' + urllib.parse.quote(msg),
-        maps='https://www.google.com/maps/place/?q=place_id:' + pid, obs=obs))
+        maps='https://www.google.com/maps/place/?q=place_id:' + pid, obs=obs, d=d, pid=pid, cel=cel))
 ordem = {'Alta': 0, 'Média': 1, 'Baixa': 2}
 rows.sort(key=lambda r: (ordem[r['pri']], -(r['aval'] or 0)))
 
@@ -103,6 +103,12 @@ for linha in [
 wi['A1'].font = Font(bold=True, size=14); wi.column_dimensions['A'].width = 120
 out = sys.argv[2]
 wb.save(out)
+if len(sys.argv) > 3:  # lista para a página de envios
+    import json
+    js = [dict(n=r['nome'], r=r['ramo'], b=r['bairro'], t=r['d'], tf=r['tel'], k=r['cel'], no=r['nota'], av=r['aval'],
+               si=r['sit'], m=r['msg'], p=r['pid'], o=r['obs'], pr=r['pri']) for r in rows]
+    with open(sys.argv[3], 'w') as f:
+        f.write('[\n' + ',\n'.join(json.dumps(x, ensure_ascii=False) for x in js) + '\n]\n')
 c = collections.Counter(r['pri'] for r in rows)
 print(out, len(rows), dict(c), 'celulares', sum(r['tipo']=='Celular' for r in rows))
 print(rows[0]['msg']); print(rows[-1]['msg'])
