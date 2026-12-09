@@ -1,0 +1,7 @@
+# Demonstração não oficial: bloqueada para buscadores até a Pulsar autorizar.
+# Na publicação oficial, troque por:
+#   User-agent: *
+#   Allow: /
+#   Sitemap: https://SEU-DOMINIO/sitemap.xml
+User-agent: *
+Disallow: /
