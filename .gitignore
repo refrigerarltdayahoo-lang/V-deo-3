@@ -17,3 +17,5 @@ remotion/out/
 remotion/public/trabalhos/
 # Roblox Cinematic Stories (dependências do renderer; saídas ficam em saida/roblox/)
 roblox_cinematic_stories/renderer/node_modules/
+prospeccao/leads_*.py
+prospeccao/*.xlsx
