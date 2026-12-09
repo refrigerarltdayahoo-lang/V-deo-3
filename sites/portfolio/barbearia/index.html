@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferro &amp; Navalha Barbearia</title>
+<meta name="claude:search" content="Site de demonstração de uma barbearia fictícia em Belo Horizonte: ilustração de uma cadeira de barbeiro diante de um espelho arqueado, tabela de preços em quadro escuro com moldura dourada e agendamento que monta a mensagem pronta para o WhatsApp. Site de uma página para pequeno negócio local, com horários, endereço e botão flutuante de contato.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a neighbourhood barbershop's own website, warm and sure of itself
+   IDEA the enamel shop sign and the painted price board on a barbershop wall
+   PICTURE the shop interior: big barber chair before an arched mirror showing the Serra do Curral at dusk, striped pole turning
+   COLOUR barber-pole red band, white ground, pole blue band, brass only on frames; night: same red deeper on near-black
+   TYPE Alfa Slab One (sign lettering) + Work Sans
+   LAYOUT nav; red band with name and pitch across the top, scene full width beneath; perks; price board; booking with ticket summary; hours and address; footer. Phone: name, scene, pitch, then the rest stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120b0c);--ink:light-dark(#1b1214,#f5eeee);--soft:light-dark(#6b5b5e,#b9abad);--red:light-dark(#b0101f,#8f0d1a);--red2:light-dark(#8a0c18,#5f0811);--blueband:light-dark(#1b3f94,#142d69);--panel:light-dark(#f7f2f2,#1c1315);--line:light-dark(#e3d8d9,#3a2a2d);--tint:light-dark(#fbe9eb,#2c1417);--board:#16171b;--wa:#1a9e52}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+svg{max-width:100%}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,5vw,76px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+h1,h2,h3,.logo,.nm,.pr{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(46px,8.2vw,104px);text-wrap:balance}
+h2{font-size:clamp(30px,4vw,46px);text-wrap:balance}
+h3{font-size:19px;margin-bottom:12px}
+p{margin:0}
+nav{position:sticky;top:0;z-index:5;background:var(--red2);color:#fff;display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;padding:8px max(5vw,16px)}
+.logo{font-size:21px;text-decoration:none;margin-right:auto;white-space:nowrap}
+.links{display:flex;flex-wrap:wrap;gap:2px}
+.links a{text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500}
+.links a:hover{background:rgba(255,255,255,.14)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font:600 16px/1 "Work Sans",sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;white-space:nowrap}
+.btn svg{width:20px;height:20px;flex:none}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #ffc94d;outline-offset:2px}
+.b-white{background:#fff;color:#8a0c18}
+.b-white:hover{background:#ffe9ec}
+.b-line{border-color:rgba(255,255,255,.75);color:#fff}
+.b-line:hover{background:rgba(255,255,255,.12)}
+.b-wa{background:var(--wa);color:#fff}
+.b-wa:hover{filter:brightness(1.08)}
+.hero{background:var(--red);color:#fff;display:grid;grid-template-columns:minmax(max(5vw,16px),1fr) minmax(0,700px) minmax(0,540px) minmax(max(5vw,16px),1fr);grid-template-areas:". t1 t2 ." "sc sc sc sc"}
+.t1{grid-area:t1;padding:clamp(36px,5vw,64px) 40px 30px 0;align-self:end}
+.t2{grid-area:t2;padding:clamp(36px,5vw,64px) 0 32px;align-self:end}
+.t1 small{display:block;font-size:17px;font-weight:600;margin-bottom:10px;opacity:.9}
+.lead{font-size:18px;margin-bottom:22px;max-width:30em}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.facts{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:18px;font-size:15px}
+.facts span{white-space:nowrap}
+.scene{grid-area:sc;position:relative;height:clamp(250px,34vw,440px)}
+.scene svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.spin{animation:spin 2.6s linear infinite}
+@keyframes spin{to{transform:translateY(64px)}}
+.perks{background:var(--blueband);color:#fff;padding-block:26px}
+.perks ul{list-style:none;margin:0 auto;padding:0;max-width:1240px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 32px}
+.perks li{display:flex;gap:14px;align-items:center}
+.perks svg{width:34px;height:34px;flex:none}
+.perks b{display:block;font-size:17px}
+.perks span{font-size:15px;opacity:.88}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 32px;margin-bottom:28px}
+.head p{color:var(--soft);max-width:34em}
+.board{background:var(--board);color:#f4efe6;border:7px solid #c9973f;border-radius:14px;padding:clamp(20px,4vw,44px);box-shadow:inset 0 0 0 2px #6e5222}
+.board ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 56px}
+.board li{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.ln{display:flex;align-items:baseline;gap:10px}
+.nm{font-size:21px}
+.dots{flex:1;border-bottom:3px dotted rgba(255,255,255,.3);transform:translateY(-5px)}
+.pr{font-size:25px;white-space:nowrap}
+.board p{color:#c9c0b6;font-size:15px;margin-top:4px}
+.book{background:var(--panel)}
+.bgrid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:28px 40px;align-items:start}
+.step{margin-bottom:26px}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.chip,.day,.slot{font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;cursor:pointer}
+.chip{text-align:left;padding:10px 14px;min-height:60px}
+.chip b{display:block;font-size:15px;font-weight:600}
+.chip span{font-size:14px;color:var(--soft);white-space:nowrap}
+.chip:hover,.day:hover,.slot:hover:not(:disabled){border-color:var(--red)}
+.chip.on{border-color:var(--red);background:var(--tint)}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.day{flex:none;min-width:82px;min-height:62px;padding:8px 10px;display:grid;place-items:center}
+.day span{font-size:14px}
+.day b{font-size:17px}
+.day.on,.slot.on{background:var(--red);border-color:var(--red);color:#fff}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px}
+.slot{min-height:46px;font-weight:600;font-variant-numeric:tabular-nums}
+.slot:disabled{opacity:.38;text-decoration:line-through;cursor:not-allowed}
+.empty{color:var(--soft)}
+label{display:block;font-weight:600;margin-bottom:8px}
+#nome{width:100%;max-width:380px;min-height:48px;font:16px "Work Sans",sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:0 14px}
+.sum{position:sticky;top:84px;background:var(--red2);color:#fff;border-radius:16px;padding:24px}
+.sum h3{font-size:22px;margin-bottom:14px}
+.sum dl{margin:0 0 20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px}
+.sum dt{opacity:.8}
+.sum dd{margin:0;font-weight:600;text-align:right}
+.sum .total{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;font-size:28px;white-space:nowrap}
+.sum .btn{width:100%}
+.sum .btn.off{opacity:.5;pointer-events:none}
+.sum .note{font-size:13px;opacity:.85;margin-top:12px}
+.mini{display:none}
+.where{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 40px}
+.card{border:2px solid var(--line);border-radius:16px;padding:clamp(20px,3vw,32px)}
+#agora{font-weight:600;margin-bottom:12px}
+#agora i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;background:var(--soft)}
+#agora.aberto i{background:var(--wa)}
+table{width:100%;border-collapse:collapse}
+td{padding:11px 10px;border-bottom:1px solid var(--line)}
+td:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.hoje td{background:var(--tint);font-weight:700}
+tr.hoje td:first-child::after{content:" · hoje";font-weight:500;color:var(--soft)}
+.addr{font-size:19px;font-weight:600;margin:6px 0 4px}
+.card .cta{margin-top:22px}
+.card .cta .b-line{border-color:var(--line);color:var(--ink)}
+.card .cta .b-line:hover{background:var(--panel)}
+.contacts{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.contacts b{display:inline-block;min-width:7.5em}
+footer{background:var(--red2);color:#fff}
+.fgrid{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 40px}
+.fgrid .logo{display:block;margin-bottom:8px;font-size:26px}
+.demo{max-width:1240px;margin:28px auto 0;font-size:13px;opacity:.85}
+.fab{position:fixed;right:16px;bottom:16px;z-index:6;width:60px;height:60px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.28);transition:transform .2s,opacity .2s}
+.fab svg{width:30px;height:30px}
+.fab.hide{opacity:0;transform:scale(.6);pointer-events:none}
+@media(max-width:900px){.perks ul{grid-template-columns:minmax(0,1fr)}.board ul{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){
+.hero{grid-template-columns:16px minmax(0,1fr) 16px;grid-template-areas:". t1 ." "sc sc sc" ". t2 ."}
+.t1{padding:30px 0 20px}
+.t2{padding:24px 0 34px}
+.bgrid,.where{grid-template-columns:minmax(0,1fr)}
+.sum{top:auto;bottom:0;margin-inline:calc(-1 * max(5vw,16px));border-radius:16px 16px 0 0;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;box-shadow:0 -6px 18px rgba(0,0,0,.2)}
+.sum h3,.sum dl,.sum .note{display:none}
+.mini{display:block;font-size:14px;line-height:1.35}
+.mini b{display:block;font-size:16px}
+.sum .btn{width:auto;padding:0 18px}
+.lg{display:none}
+}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}html{scroll-behavior:auto}.fab{transition:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Principal">
+  <a class="logo" href="#topo">Ferro &amp; Navalha</a>
+  <div class="links"><a href="#precos">Preços</a><a href="#agendar">Agendar</a><a href="#onde">Onde fica</a></div>
+</nav>
+
+<header class="hero" id="topo">
+  <div class="t1">
+    <small>Barbearia na Savassi, Belo Horizonte</small>
+    <h1>Ferro &amp; Navalha</h1>
+  </div>
+  <div class="t2">
+    <p class="lead">Corte na tesoura, barba na toalha quente e um café passado na hora. Escolha o horário aqui e confirme pelo WhatsApp em 30 segundos.</p>
+    <div class="cta">
+      <a class="btn b-white" href="#agendar">Agendar horário</a>
+      <a class="btn b-line" href="#precos">Ver preços</a>
+    </div>
+    <div class="facts"><span>Seg 13h–20h</span><span>Ter a sex 9h–20h</span><span>Sáb 8h–18h</span></div>
+  </div>
+  <div class="scene" aria-hidden="true">
+    <svg viewBox="0 0 1200 430" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="gWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a51222"/><stop offset="1" stop-color="#730a15"/></linearGradient>
+        <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26306f"/><stop offset=".55" stop-color="#b8506b"/><stop offset="1" stop-color="#f4a660"/></linearGradient>
+        <linearGradient id="gChrome" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7f8690"/><stop offset=".45" stop-color="#f1f3f6"/><stop offset="1" stop-color="#8f969f"/></linearGradient>
+        <linearGradient id="gBrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7bd63"/><stop offset="1" stop-color="#9a6b20"/></linearGradient>
+        <linearGradient id="gCone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9bf" stop-opacity=".3"/><stop offset="1" stop-color="#ffe9bf" stop-opacity="0"/></linearGradient>
+        <linearGradient id="gFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".4"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+        <linearGradient id="gLeather" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2c2c33"/><stop offset=".5" stop-color="#17171b"/><stop offset="1" stop-color="#0c0c0f"/></linearGradient>
+        <clipPath id="cMirror"><path d="M476 250V150a124 124 0 0 1 248 0v100z"/></clipPath>
+        <clipPath id="cPole"><rect x="310" y="102" width="40" height="150" rx="6"/></clipPath>
+      </defs>
+      <rect width="1200" height="340" fill="url(#gWall)"/>
+      <g id="paper" fill="#fff" opacity=".05"></g>
+      <rect y="262" width="1200" height="78" fill="#5a0710"/>
+      <g id="panels" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="2"></g>
+      <rect y="256" width="1200" height="8" fill="url(#gBrass)"/>
+      <g id="tiles"></g>
+      <rect y="340" width="1200" height="90" fill="url(#gFloor)"/>
+      <g transform="translate(150 150)">
+        <circle r="38" fill="#f7f2ea" stroke="url(#gBrass)" stroke-width="7"/>
+        <g id="ticks" stroke="#1b1214" stroke-width="3" stroke-linecap="round"></g>
+        <path d="M0 0V-24" stroke="#1b1214" stroke-width="4" stroke-linecap="round"/>
+        <path d="M0 0L17 9" stroke="#1b1214" stroke-width="3" stroke-linecap="round"/>
+        <circle r="4" fill="#b0101f"/>
+      </g>
+      <rect x="322" y="62" width="16" height="22" fill="url(#gBrass)"/>
+      <ellipse cx="330" cy="88" rx="27" ry="10" fill="url(#gBrass)"/>
+      <rect x="304" y="88" width="52" height="16" rx="6" fill="url(#gBrass)"/>
+      <rect x="310" y="102" width="40" height="150" rx="6" fill="#fff"/>
+      <g clip-path="url(#cPole)"><g id="stripes" class="spin"></g></g>
+      <rect x="316" y="104" width="7" height="146" rx="3" fill="#fff" opacity=".45"/>
+      <rect x="340" y="104" width="8" height="146" rx="3" fill="#000" opacity=".18"/>
+      <rect x="304" y="250" width="52" height="16" rx="6" fill="url(#gBrass)"/>
+      <path d="M476 250V150a124 124 0 0 1 248 0v100z" fill="url(#gSky)"/>
+      <g clip-path="url(#cMirror)">
+        <circle cx="652" cy="196" r="22" fill="#ffd99c"/>
+        <path d="M476 250V206l30-9 28 5 30-17 28 8 30-15 32 11 28-7 30 12 12-3v60z" fill="#5d2a4c"/>
+        <g id="city" fill="#35152f"></g>
+        <path d="M500 26H590L476 190V110z" fill="#fff" opacity=".12"/>
+      </g>
+      <path d="M476 250V150a124 124 0 0 1 248 0v100z" fill="none" stroke="url(#gBrass)" stroke-width="12"/>
+      <rect x="800" y="206" width="210" height="10" rx="2" fill="#3a2117"/>
+      <rect x="822" y="216" width="6" height="16" fill="#2a1710"/>
+      <rect x="982" y="216" width="6" height="16" fill="#2a1710"/>
+      <g id="bottles"></g>
+      <polygon points="566,104 634,104 724,340 476,340" fill="url(#gCone)"/>
+      <path d="M600 0V72" stroke="#1a1a1e" stroke-width="3"/>
+      <path d="M556 104Q600 58 644 104Z" fill="#1c1c21"/>
+      <ellipse cx="600" cy="104" rx="22" ry="5" fill="#ffe3a6"/>
+      <ellipse cx="600" cy="412" rx="140" ry="13" fill="#000" opacity=".3"/>
+      <ellipse cx="600" cy="404" rx="80" ry="12" fill="url(#gChrome)"/>
+      <rect x="588" y="340" width="24" height="64" fill="url(#gChrome)"/>
+      <rect x="520" y="370" width="160" height="10" rx="5" fill="url(#gChrome)"/>
+      <rect x="500" y="292" width="10" height="34" fill="url(#gChrome)"/>
+      <rect x="690" y="292" width="10" height="34" fill="url(#gChrome)"/>
+      <rect x="530" y="160" width="140" height="150" rx="26" fill="url(#gLeather)"/>
+      <g id="tufts" fill="#30303a"></g>
+      <rect x="538" y="170" width="7" height="128" rx="3" fill="#fff" opacity=".12"/>
+      <rect x="596" y="148" width="8" height="16" fill="url(#gChrome)"/>
+      <rect x="562" y="126" width="76" height="26" rx="12" fill="url(#gLeather)"/>
+      <rect x="515" y="296" width="170" height="46" rx="16" fill="url(#gLeather)"/>
+      <rect x="527" y="299" width="146" height="5" rx="2.5" fill="#fff" opacity=".14"/>
+      <rect x="484" y="278" width="58" height="16" rx="8" fill="url(#gLeather)"/>
+      <rect x="658" y="278" width="58" height="16" rx="8" fill="url(#gLeather)"/>
+      <rect x="684" y="328" width="44" height="6" rx="3" fill="url(#gChrome)"/>
+    </svg>
+  </div>
+</header>
+
+<section class="perks band" aria-label="Diferenciais">
+  <ul>
+    <li><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="16" cy="16" r="12"/><path d="M16 9v7l5 3"/></svg><div><b>Hora marcada de verdade</b><span>Chegou, sentou. Sem fila.</span></div></li>
+    <li><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h17v7a7 7 0 0 1-7 7h-3a7 7 0 0 1-7-7z"/><path d="M23 14h2a3 3 0 0 1 0 6h-2"/><path d="M11 4v4M16 4v4"/></svg><div><b>Café passado na hora</b><span>E cerveja gelada no sábado.</span></div></li>
+    <li><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="24" height="17" rx="3"/><path d="M4 13h24M9 20h5"/></svg><div><b>Pix, cartão e dinheiro</b><span>Débito, crédito e vale-presente.</span></div></li>
+  </ul>
+</section>
+
+<section class="band" id="precos">
+  <div class="wrap">
+    <div class="head"><h2>Tabela de preços</h2><p>Todos os serviços com lavagem e finalização. O tempo é o que você fica na cadeira.</p></div>
+    <div class="board"><ul id="board"></ul></div>
+  </div>
+</section>
+
+<section class="band book" id="agendar">
+  <div class="wrap">
+    <div class="head"><h2>Agende em 30 segundos</h2><p>Escolha o serviço, o dia e o horário. A mensagem já sai pronta para o WhatsApp da barbearia.</p></div>
+    <div class="bgrid">
+      <div>
+        <div class="step"><h3>Serviço</h3><div class="chips" id="svc"></div></div>
+        <div class="step"><h3>Dia</h3><div class="days" id="days"></div></div>
+        <div class="step"><h3>Horário</h3><div class="slots" id="slots"></div></div>
+        <div class="step"><label for="nome">Seu nome</label><input id="nome" type="text" autocomplete="given-name" placeholder="Como podemos te chamar?"></div>
+      </div>
+      <aside class="sum" aria-live="polite">
+        <h3>Seu horário</h3>
+        <dl>
+          <dt>Serviço</dt><dd id="sSvc"></dd>
+          <dt>Quando</dt><dd id="sWhen"></dd>
+          <dt>Duração</dt><dd id="sDur"></dd>
+          <dt>Total</dt><dd class="total" id="sPr"></dd>
+        </dl>
+        <p class="mini" id="sMini"></p>
+        <a class="btn b-wa" id="zap" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg><span>Confirmar<span class="lg"> no WhatsApp</span></span></a>
+        <p class="note">Nesta demonstração o botão abre o WhatsApp com a mensagem pronta, sem número de destino.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="onde">
+  <div class="wrap">
+    <div class="head"><h2>Onde fica e quando abre</h2></div>
+    <div class="where">
+      <div class="card">
+        <p id="agora"><i></i><span>Horário de funcionamento</span></p>
+        <table>
+          <tbody>
+            <tr data-d="1"><td>Segunda</td><td>13h às 20h</td></tr>
+            <tr data-d="2"><td>Terça</td><td>9h às 20h</td></tr>
+            <tr data-d="3"><td>Quarta</td><td>9h às 20h</td></tr>
+            <tr data-d="4"><td>Quinta</td><td>9h às 20h</td></tr>
+            <tr data-d="5"><td>Sexta</td><td>9h às 20h</td></tr>
+            <tr data-d="6"><td>Sábado</td><td>8h às 18h</td></tr>
+            <tr data-d="0"><td>Domingo</td><td>Fechado</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h3>Endereço</h3>
+        <p class="addr">Rua das Tesouras, 210 · Savassi</p>
+        <p>Belo Horizonte – MG. A duas quadras da Praça da Savassi, com estacionamento conveniado na mesma rua.</p>
+        <ul class="contacts">
+          <li><b>WhatsApp</b>(31) 9 0000-0000</li>
+          <li><b>Instagram</b>@ferroenavalha.bh</li>
+          <li><b>Pagamento</b>Pix, cartão e dinheiro</li>
+        </ul>
+        <div class="cta">
+          <a class="btn b-wa" href="https://wa.me/?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Ferro%20%26%20Navalha." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+          <a class="btn b-line" href="https://www.google.com/maps/search/?api=1&amp;query=Pra%C3%A7a+da+Savassi+Belo+Horizonte" target="_blank" rel="noopener">Como chegar</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap fgrid">
+    <div><span class="logo">Ferro &amp; Navalha</span><p>Rua das Tesouras, 210 · Savassi, Belo Horizonte – MG</p></div>
+    <div><p>WhatsApp (31) 9 0000-0000<br>Instagram @ferroenavalha.bh</p></div>
+  </div>
+  <p class="demo">Site de demonstração: empresa, endereço, telefone e preços são fictícios.</p>
+</footer>
+
+<a class="fab" id="fab" href="https://wa.me/?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Ferro%20%26%20Navalha." target="_blank" rel="noopener" aria-label="Chamar no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const S=[
+  {n:'Corte',p:45,d:40,t:'Tesoura ou máquina, com lavagem e finalização'},
+  {n:'Barba',p:35,d:30,t:'Toalha quente, navalha e balm'},
+  {n:'Corte + barba',p:70,d:70,t:'O combo completo, R$ 10 mais barato'},
+  {n:'Pezinho',p:15,d:15,t:'Contorno na navalha entre um corte e outro'},
+  {n:'Sobrancelha',p:20,d:10,t:'Na navalha ou na pinça'},
+  {n:'Corte infantil',p:40,d:30,t:'Até 10 anos, com paciência de sobra'},
+  {n:'Hidratação',p:30,d:20,t:'Para cabelo e barba ressecados'},
+  {n:'Luzes ou platinado',p:150,d:120,t:'Descoloração, matização e corte'}
+];
+const OPEN=[null,[13,20],[9,20],[9,20],[9,20],[9,20],[8,18]];
+const WD=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+const WS=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+const pad=n=>String(n).padStart(2,'0');
+const brl=v=>'R$ '+v;
+const dur=m=>m<60?m+' min':Math.floor(m/60)+'h'+(m%60?pad(m%60):'');
+const hm=m=>pad(Math.floor(m/60))+':'+pad(m%60);
+const ddmm=d=>pad(d.getDate())+'/'+pad(d.getMonth()+1);
+
+/* scene repeats */
+let h='';
+for(let x=20;x<1200;x+=40)h+=`<rect x="${x}" y="0" width="14" height="256"/>`;
+$('paper').innerHTML=h;h='';
+for(let x=10;x<1200;x+=120)h+=`<rect x="${x}" y="274" width="100" height="54" rx="3"/>`;
+$('panels').innerHTML=h;h='';
+for(let c=0;c<24;c++)for(let r=0;r<2;r++)h+=`<rect x="${c*50}" y="${r?380:340}" width="50" height="${r?50:40}" fill="${(c+r)%2?'#1d1c21':'#efe8e0'}"/>`;
+$('tiles').innerHTML=h;h='';
+for(let i=0;i<12;i++){const a=i*Math.PI/6,c=Math.cos(a),s=Math.sin(a);h+=`<line x1="${(c*28).toFixed(1)}" y1="${(s*28).toFixed(1)}" x2="${(c*33).toFixed(1)}" y2="${(s*33).toFixed(1)}"/>`}
+$('ticks').innerHTML=h;h='';
+const PC=['#c8102e','#ffffff','#1b3f94','#ffffff'];
+for(let j=0;j<26;j++){const y=-40+j*16;h+=`<polygon points="300,${y+30} 360,${y} 360,${y+16} 300,${y+46}" fill="${PC[j%4]}"/>`}
+$('stripes').innerHTML=h;h='';
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+for(let x=478;x<724;x+=12)h+=`<rect x="${x}" y="${(250-12-rnd()*34).toFixed(1)}" width="10" height="60"/>`;
+$('city').innerHTML=h;h='';
+const BC=['#1b3f94','#efe6d8','#b5762a','#8e1a24','#f4f4f4','#2a2a30','#c79a4a'];
+BC.forEach((c,k)=>{const x=812+k*27,hh=22+Math.round(rnd()*20);h+=`<rect x="${x}" y="${206-hh}" width="18" height="${hh}" rx="3" fill="${c}"/><rect x="${x+6}" y="${198-hh}" width="6" height="9" fill="${c}"/><rect x="${x+3}" y="${210-hh}" width="3" height="${hh-8}" fill="#fff" opacity=".25"/>`});
+$('bottles').innerHTML=h;h='';
+for(const y of [200,236,272])for(const x of [565,600,635])h+=`<circle cx="${x}" cy="${y}" r="3.5"/>`;
+$('tufts').innerHTML=h;
+
+/* price board */
+$('board').innerHTML=S.map(s=>`<li><div class="ln"><span class="nm">${s.n}</span><span class="dots"></span><span class="pr">${brl(s.p)}</span></div><p>${s.t} · ${dur(s.d)}</p></li>`).join('');
+
+/* booking */
+const now=new Date();
+const days=[];
+for(let i=0;days.length<7&&i<14;i++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);if(OPEN[d.getDay()])days.push({d,i})}
+const st={s:2,day:0,slot:null};
+function busy(d,m){let x=((d.getFullYear()*372+d.getMonth()*31+d.getDate())*1009+m*7)%2147483647;x=x*16807%2147483647;x=x*16807%2147483647;return x%10<3}
+function slots(k){const {d,i}=days[k];const [a,b]=OPEN[d.getDay()];const len=S[st.s].d;const late=i===0?now.getHours()*60+now.getMinutes()+30:0;const out=[];for(let m=a*60;m+len<=b*60;m+=30)out.push({m,off:m<late||busy(d,m)});return out}
+const dayName=x=>x.i===0?'hoje':x.i===1?'amanhã':WD[x.d.getDay()];
+const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
+for(let k=0;k<days.length;k++){const f=slots(k).filter(o=>!o.off);if(f.length){st.day=k;st.slot=(f.find(o=>o.m>=17*60)||f[0]).m;break}}
+
+function render(){
+  $('svc').innerHTML=S.map((s,k)=>`<button type="button" class="chip${k===st.s?' on':''}" data-s="${k}" aria-pressed="${k===st.s}"><b>${s.n}</b><span>${brl(s.p)} · ${dur(s.d)}</span></button>`).join('');
+  $('days').innerHTML=days.map((x,k)=>`<button type="button" class="day${k===st.day?' on':''}" data-d="${k}" aria-pressed="${k===st.day}"><span>${x.i===0?'Hoje':x.i===1?'Amanhã':WS[x.d.getDay()]}</span><b>${ddmm(x.d)}</b></button>`).join('');
+  const sl=slots(st.day);
+  if(st.slot!==null&&!sl.some(o=>o.m===st.slot&&!o.off))st.slot=null;
+  $('slots').innerHTML=sl.some(o=>!o.off)?sl.map(o=>`<button type="button" class="slot${o.m===st.slot?' on':''}" data-m="${o.m}"${o.off?' disabled':''} aria-pressed="${o.m===st.slot}">${hm(o.m)}</button>`).join(''):'<p class="empty">Sem horários livres neste dia. Escolha outro.</p>';
+  summary();
+}
+function summary(){
+  const s=S[st.s],x=days[st.day],has=st.slot!==null;
+  const when=has?`${dayName(x)}, ${ddmm(x.d)} às ${hm(st.slot)}`:'';
+  $('sSvc').textContent=s.n;
+  $('sWhen').textContent=has?cap(when):'Escolha um horário';
+  $('sDur').textContent=dur(s.d);
+  $('sPr').textContent=brl(s.p);
+  const mini=$('sMini');mini.textContent='';
+  const b=document.createElement('b');b.textContent=s.n+' · '+brl(s.p);mini.append(b,has?cap(when):'Escolha um horário');
+  const nm=$('nome').value.trim();
+  const msg=`Olá! ${nm?'Sou '+nm+' e q':'Q'}uero agendar ${s.n.toLowerCase()} (${brl(s.p).replace(' ',' ')})${has?' para '+when:''}. Pode confirmar?`;
+  const a=$('zap');a.href='https://wa.me/?text='+encodeURIComponent(msg);a.classList.toggle('off',!has);a.setAttribute('aria-disabled',String(!has));
+}
+$('svc').addEventListener('click',e=>{const t=e.target.closest('[data-s]');if(!t)return;st.s=+t.dataset.s;render()});
+$('days').addEventListener('click',e=>{const t=e.target.closest('[data-d]');if(!t)return;st.day=+t.dataset.d;st.slot=null;render()});
+$('slots').addEventListener('click',e=>{const t=e.target.closest('[data-m]');if(!t||t.disabled)return;st.slot=+t.dataset.m;render()});
+$('nome').addEventListener('input',summary);
+render();
+
+/* hours: today and open now */
+const dow=now.getDay(),mins=now.getHours()*60+now.getMinutes();
+const row=document.querySelector(`tr[data-d="${dow}"]`);if(row)row.classList.add('hoje');
+const o=OPEN[dow],ag=$('agora');
+if(o&&mins>=o[0]*60&&mins<o[1]*60){ag.classList.add('aberto');ag.lastElementChild.textContent=`Aberto agora · fecha às ${o[1]}h`}
+else{let k=1;while(k<8&&!OPEN[(dow+k)%7])k++;const n=OPEN[(dow+k)%7];const today=o&&mins<o[0]*60;ag.lastElementChild.textContent=today?`Fechado agora · abre hoje às ${o[0]}h`:`Fechado agora · abre ${k===1?'amanhã':WD[(dow+k)%7]} às ${n[0]}h`}
+
+/* floating button hides over the booking bar */
+const fab=$('fab');
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{for(const en of es)fab.classList.toggle('hide',en.isIntersecting)},{threshold:.15});io.observe($('agendar'))}
+}
+</script>
+</body>
+</html>
